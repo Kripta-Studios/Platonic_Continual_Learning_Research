@@ -1,0 +1,1861 @@
+{
+  "aggregate": {
+    "jepa": {
+      "accuracy": 0.7158203125,
+      "mean_margin": 0.016594910656567662,
+      "ties": 0,
+      "n": 5120
+    },
+    "mpnet": {
+      "accuracy": 0.923828125,
+      "mean_margin": 0.06477552574360743,
+      "ties": 0,
+      "n": 5120
+    },
+    "lexical": {
+      "accuracy": 0.9375,
+      "mean_margin": 0.1468945220361236,
+      "ties": 640,
+      "n": 5120
+    },
+    "jepa_shuffled": {
+      "accuracy": 0.48984375,
+      "mean_margin": 0.00014477722579613327,
+      "ties": 0,
+      "n": 5120
+    },
+    "mpnet_shuffled": {
+      "accuracy": 0.49921875,
+      "mean_margin": 0.0012001447059446946,
+      "ties": 0,
+      "n": 5120
+    }
+  },
+  "by_family_exploratory": {
+    "category": {
+      "jepa": {
+        "accuracy": 0.8796875,
+        "mean_margin": 0.021406211145222186,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet": {
+        "accuracy": 0.9953125,
+        "mean_margin": 0.08421211363747716,
+        "ties": 0,
+        "n": 640
+      },
+      "lexical": {
+        "accuracy": 1.0,
+        "mean_margin": 0.15454545454545454,
+        "ties": 0,
+        "n": 640
+      },
+      "jepa_shuffled": {
+        "accuracy": 0.509375,
+        "mean_margin": 0.0005777020007371903,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet_shuffled": {
+        "accuracy": 0.5046875,
+        "mean_margin": 0.0009592494927346707,
+        "ties": 0,
+        "n": 640
+      }
+    },
+    "opaque_code": {
+      "jepa": {
+        "accuracy": 0.7328125,
+        "mean_margin": 0.008041971642524005,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet": {
+        "accuracy": 0.9453125,
+        "mean_margin": 0.025579309463500975,
+        "ties": 0,
+        "n": 640
+      },
+      "lexical": {
+        "accuracy": 1.0,
+        "mean_margin": 0.13636363636363633,
+        "ties": 0,
+        "n": 640
+      },
+      "jepa_shuffled": {
+        "accuracy": 0.484375,
+        "mean_margin": 3.937315195798874e-05,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet_shuffled": {
+        "accuracy": 0.4859375,
+        "mean_margin": -0.00021254075691103935,
+        "ties": 0,
+        "n": 640
+      }
+    },
+    "integer": {
+      "jepa": {
+        "accuracy": 0.54375,
+        "mean_margin": 0.0012165605090558528,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet": {
+        "accuracy": 0.9625,
+        "mean_margin": 0.07961297803558409,
+        "ties": 0,
+        "n": 640
+      },
+      "lexical": {
+        "accuracy": 1.0,
+        "mean_margin": 0.08974358974358974,
+        "ties": 0,
+        "n": 640
+      },
+      "jepa_shuffled": {
+        "accuracy": 0.471875,
+        "mean_margin": -0.0004027973860502243,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet_shuffled": {
+        "accuracy": 0.5046875,
+        "mean_margin": -0.0005017631221562624,
+        "ties": 0,
+        "n": 640
+      }
+    },
+    "decimal": {
+      "jepa": {
+        "accuracy": 0.596875,
+        "mean_margin": 0.0011561928316950799,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet": {
+        "accuracy": 0.93125,
+        "mean_margin": 0.015251153614372015,
+        "ties": 0,
+        "n": 640
+      },
+      "lexical": {
+        "accuracy": 1.0,
+        "mean_margin": 0.1736332417582418,
+        "ties": 0,
+        "n": 640
+      },
+      "jepa_shuffled": {
+        "accuracy": 0.4953125,
+        "mean_margin": -1.3535842299461366e-06,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet_shuffled": {
+        "accuracy": 0.4546875,
+        "mean_margin": -0.00014964938163757323,
+        "ties": 0,
+        "n": 640
+      }
+    },
+    "unit": {
+      "jepa": {
+        "accuracy": 1.0,
+        "mean_margin": 0.0678497008047998,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet": {
+        "accuracy": 1.0,
+        "mean_margin": 0.1837907166685909,
+        "ties": 0,
+        "n": 640
+      },
+      "lexical": {
+        "accuracy": 1.0,
+        "mean_margin": 0.10606060606060605,
+        "ties": 0,
+        "n": 640
+      },
+      "jepa_shuffled": {
+        "accuracy": 0.4796875,
+        "mean_margin": -0.0007733391597867012,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet_shuffled": {
+        "accuracy": 0.4984375,
+        "mean_margin": 0.002668417990207672,
+        "ties": 0,
+        "n": 640
+      }
+    },
+    "direction": {
+      "jepa": {
+        "accuracy": 0.5375,
+        "mean_margin": 0.0012236506678164004,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet": {
+        "accuracy": 0.6109375,
+        "mean_margin": 0.0024012993089854717,
+        "ties": 0,
+        "n": 640
+      },
+      "lexical": {
+        "accuracy": 0.5,
+        "mean_margin": 0.0,
+        "ties": 640,
+        "n": 640
+      },
+      "jepa_shuffled": {
+        "accuracy": 0.478125,
+        "mean_margin": 7.158741354942321e-05,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet_shuffled": {
+        "accuracy": 0.5453125,
+        "mean_margin": 0.0008136288030073047,
+        "ties": 0,
+        "n": 640
+      }
+    },
+    "negation": {
+      "jepa": {
+        "accuracy": 0.93125,
+        "mean_margin": 0.031847345363348725,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet": {
+        "accuracy": 0.953125,
+        "mean_margin": 0.09946586908772588,
+        "ties": 0,
+        "n": 640
+      },
+      "lexical": {
+        "accuracy": 1.0,
+        "mean_margin": 0.4100477430555555,
+        "ties": 0,
+        "n": 640
+      },
+      "jepa_shuffled": {
+        "accuracy": 0.5234375,
+        "mean_margin": 0.001666499488055706,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet_shuffled": {
+        "accuracy": 0.5390625,
+        "mean_margin": 0.007757983822375536,
+        "ties": 0,
+        "n": 640
+      }
+    },
+    "effective_date": {
+      "jepa": {
+        "accuracy": 0.5046875,
+        "mean_margin": 1.765228807926178e-05,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet": {
+        "accuracy": 0.9921875,
+        "mean_margin": 0.02789076613262296,
+        "ties": 0,
+        "n": 640
+      },
+      "lexical": {
+        "accuracy": 1.0,
+        "mean_margin": 0.10476190476190472,
+        "ties": 0,
+        "n": 640
+      },
+      "jepa_shuffled": {
+        "accuracy": 0.4765625,
+        "mean_margin": -1.9454117864370347e-05,
+        "ties": 0,
+        "n": 640
+      },
+      "mpnet_shuffled": {
+        "accuracy": 0.4609375,
+        "mean_margin": -0.0017341692000627518,
+        "ties": 0,
+        "n": 640
+      }
+    }
+  },
+  "worlds": {
+    "7": {
+      "difference_jepa_minus_mpnet": -0.21875,
+      "metrics": {
+        "jepa": {
+          "accuracy": 0.7177734375,
+          "mean_margin": 0.017830672208219767,
+          "ties": 0,
+          "n": 1024
+        },
+        "mpnet": {
+          "accuracy": 0.9365234375,
+          "mean_margin": 0.066628307569772,
+          "ties": 0,
+          "n": 1024
+        },
+        "lexical": {
+          "accuracy": 0.9375,
+          "mean_margin": 0.14763368684267122,
+          "ties": 128,
+          "n": 1024
+        },
+        "jepa_shuffled": {
+          "accuracy": 0.5205078125,
+          "mean_margin": 0.00191305682528764,
+          "ties": 0,
+          "n": 1024
+        },
+        "mpnet_shuffled": {
+          "accuracy": 0.4921875,
+          "mean_margin": 0.0018598539754748344,
+          "ties": 0,
+          "n": 1024
+        }
+      },
+      "by_family": {
+        "category": {
+          "jepa": {
+            "accuracy": 0.8828125,
+            "mean_margin": 0.022733832243829966,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 1.0,
+            "mean_margin": 0.08348899008706212,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.15454545454545449,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.5546875,
+            "mean_margin": 0.002520547714084387,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.484375,
+            "mean_margin": -0.0030954210087656975,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "opaque_code": {
+          "jepa": {
+            "accuracy": 0.71875,
+            "mean_margin": 0.008891053032130003,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9765625,
+            "mean_margin": 0.02884085476398468,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.1363636363636363,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.4921875,
+            "mean_margin": 0.00010741176083683968,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5,
+            "mean_margin": 0.0025119492784142494,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "integer": {
+          "jepa": {
+            "accuracy": 0.5859375,
+            "mean_margin": 0.0022400561720132828,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.96875,
+            "mean_margin": 0.08083051000721753,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.08974358974358972,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.53125,
+            "mean_margin": 9.159836918115616e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4921875,
+            "mean_margin": -0.003613941604271531,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "decimal": {
+          "jepa": {
+            "accuracy": 0.578125,
+            "mean_margin": 0.0009860140271484852,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9765625,
+            "mean_margin": 0.01691410830244422,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.17791895604395613,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.515625,
+            "mean_margin": -0.00016701966524124146,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.40625,
+            "mean_margin": -0.0011795810423791409,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "unit": {
+          "jepa": {
+            "accuracy": 1.0,
+            "mean_margin": 0.07338457461446524,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 1.0,
+            "mean_margin": 0.18796918471343815,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.10606060606060602,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.53125,
+            "mean_margin": 0.0051210499368608,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.53125,
+            "mean_margin": 0.01067509432323277,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "direction": {
+          "jepa": {
+            "accuracy": 0.546875,
+            "mean_margin": 0.0017835702747106552,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.640625,
+            "mean_margin": 0.003627692349255085,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 0.5,
+            "mean_margin": 0.0,
+            "ties": 128,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.5546875,
+            "mean_margin": 0.0015777675434947014,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5234375,
+            "mean_margin": 0.0013235355727374554,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "negation": {
+          "jepa": {
+            "accuracy": 0.953125,
+            "mean_margin": 0.032594775315374136,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9375,
+            "mean_margin": 0.10263280337676406,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.41167534722222227,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.5546875,
+            "mean_margin": 0.006090539041906595,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5546875,
+            "mean_margin": 0.010114774573594332,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "effective_date": {
+          "jepa": {
+            "accuracy": 0.4765625,
+            "mean_margin": 3.150198608636856e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9921875,
+            "mean_margin": 0.028722316958010197,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.10476190476190475,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.4296875,
+            "mean_margin": -3.744009882211685e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4453125,
+            "mean_margin": -0.0018575782887637615,
+            "ties": 0,
+            "n": 128
+          }
+        }
+      }
+    },
+    "17": {
+      "difference_jepa_minus_mpnet": -0.2099609375,
+      "metrics": {
+        "jepa": {
+          "accuracy": 0.70703125,
+          "mean_margin": 0.015493194048758596,
+          "ties": 0,
+          "n": 1024
+        },
+        "mpnet": {
+          "accuracy": 0.9169921875,
+          "mean_margin": 0.06433153551188298,
+          "ties": 0,
+          "n": 1024
+        },
+        "lexical": {
+          "accuracy": 0.9375,
+          "mean_margin": 0.14619093200636168,
+          "ties": 128,
+          "n": 1024
+        },
+        "jepa_shuffled": {
+          "accuracy": 0.486328125,
+          "mean_margin": -0.0005712282145395875,
+          "ties": 0,
+          "n": 1024
+        },
+        "mpnet_shuffled": {
+          "accuracy": 0.4970703125,
+          "mean_margin": 0.0018217341566924006,
+          "ties": 0,
+          "n": 1024
+        }
+      },
+      "by_family": {
+        "category": {
+          "jepa": {
+            "accuracy": 0.8984375,
+            "mean_margin": 0.022389500867575407,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9921875,
+            "mean_margin": 0.08176652202382684,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.15454545454545449,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.53125,
+            "mean_margin": 0.002316409721970558,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5234375,
+            "mean_margin": -0.0008194325491786003,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "opaque_code": {
+          "jepa": {
+            "accuracy": 0.7109375,
+            "mean_margin": 0.006334289442747831,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9453125,
+            "mean_margin": 0.02405088720843196,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.1363636363636363,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.4921875,
+            "mean_margin": -9.261071681976318e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4765625,
+            "mean_margin": -0.0011153097730129957,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "integer": {
+          "jepa": {
+            "accuracy": 0.546875,
+            "mean_margin": 0.0009419531561434269,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.953125,
+            "mean_margin": 0.07819422264583409,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.08974358974358972,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.546875,
+            "mean_margin": 0.0010950369760394096,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5,
+            "mean_margin": 0.008477081777527928,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "decimal": {
+          "jepa": {
+            "accuracy": 0.5859375,
+            "mean_margin": 0.0011299378238618374,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.8984375,
+            "mean_margin": 0.015261962078511715,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.17256181318681324,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.4453125,
+            "mean_margin": -0.00020522437989711761,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4453125,
+            "mean_margin": 0.0004252311773598194,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "unit": {
+          "jepa": {
+            "accuracy": 1.0,
+            "mean_margin": 0.06427048845216632,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 1.0,
+            "mean_margin": 0.18629739293828607,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.10606060606060602,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.46875,
+            "mean_margin": -0.002106649801135063,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5,
+            "mean_margin": 0.006811572937294841,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "direction": {
+          "jepa": {
+            "accuracy": 0.515625,
+            "mean_margin": 0.0005211983807384968,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.6171875,
+            "mean_margin": 0.0013761399313807487,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 0.5,
+            "mean_margin": 0.0,
+            "ties": 128,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.453125,
+            "mean_margin": -0.00013499567285180092,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5,
+            "mean_margin": -0.0005134246312081814,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "negation": {
+          "jepa": {
+            "accuracy": 0.8984375,
+            "mean_margin": 0.02834516577422619,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.953125,
+            "mean_margin": 0.10059823049232364,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.40549045138888895,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.484375,
+            "mean_margin": -0.005373817402869463,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4921875,
+            "mean_margin": 0.001066058874130249,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "effective_date": {
+          "jepa": {
+            "accuracy": 0.5,
+            "mean_margin": 1.3018492609262466e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9765625,
+            "mean_margin": 0.027106926776468754,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.10476190476190475,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.46875,
+            "mean_margin": -6.797444075345993e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5390625,
+            "mean_margin": 0.0002420954406261444,
+            "ties": 0,
+            "n": 128
+          }
+        }
+      }
+    },
+    "29": {
+      "difference_jepa_minus_mpnet": -0.1884765625,
+      "metrics": {
+        "jepa": {
+          "accuracy": 0.732421875,
+          "mean_margin": 0.016916870546992868,
+          "ties": 0,
+          "n": 1024
+        },
+        "mpnet": {
+          "accuracy": 0.9208984375,
+          "mean_margin": 0.06405351505964063,
+          "ties": 0,
+          "n": 1024
+        },
+        "lexical": {
+          "accuracy": 0.9375,
+          "mean_margin": 0.14679663327124262,
+          "ties": 128,
+          "n": 1024
+        },
+        "jepa_shuffled": {
+          "accuracy": 0.498046875,
+          "mean_margin": 0.0010133074829354882,
+          "ties": 0,
+          "n": 1024
+        },
+        "mpnet_shuffled": {
+          "accuracy": 0.498046875,
+          "mean_margin": 0.003280150136561133,
+          "ties": 0,
+          "n": 1024
+        }
+      },
+      "by_family": {
+        "category": {
+          "jepa": {
+            "accuracy": 0.8828125,
+            "mean_margin": 0.022661699447780848,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 1.0,
+            "mean_margin": 0.09189097722992301,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.15454545454545449,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.5390625,
+            "mean_margin": 0.0015294509939849377,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.546875,
+            "mean_margin": 0.006088871043175459,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "opaque_code": {
+          "jepa": {
+            "accuracy": 0.6953125,
+            "mean_margin": 0.008025813847780228,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.90625,
+            "mean_margin": 0.021044593304395676,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.1363636363636363,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.421875,
+            "mean_margin": -0.0008649886585772038,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4453125,
+            "mean_margin": -0.0026783253997564316,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "integer": {
+          "jepa": {
+            "accuracy": 0.5625,
+            "mean_margin": 0.0014594914391636848,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.953125,
+            "mean_margin": 0.07712643733248115,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.08974358974358972,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.4609375,
+            "mean_margin": 7.792841643095016e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4765625,
+            "mean_margin": -0.001163051463663578,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "decimal": {
+          "jepa": {
+            "accuracy": 0.65625,
+            "mean_margin": 0.0012845410965383053,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9453125,
+            "mean_margin": 0.014364344999194145,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.17122252747252753,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.53125,
+            "mean_margin": 0.0002354755997657776,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5,
+            "mean_margin": 0.0006230617873370647,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "unit": {
+          "jepa": {
+            "accuracy": 1.0,
+            "mean_margin": 0.06823651678860188,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 1.0,
+            "mean_margin": 0.1840471022296697,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.10606060606060602,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.515625,
+            "mean_margin": 0.004878159146755934,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.515625,
+            "mean_margin": 0.017562298802658916,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "direction": {
+          "jepa": {
+            "accuracy": 0.5390625,
+            "mean_margin": 0.0009416574612259865,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.59375,
+            "mean_margin": 0.001973012462258339,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 0.5,
+            "mean_margin": 0.0,
+            "ties": 128,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.4296875,
+            "mean_margin": -0.0013699079863727093,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5078125,
+            "mean_margin": -0.0021635106531903148,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "negation": {
+          "jepa": {
+            "accuracy": 0.9453125,
+            "mean_margin": 0.03265689779073,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9765625,
+            "mean_margin": 0.09505623439326882,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.4116753472222222,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.515625,
+            "mean_margin": 0.003583857323974371,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.546875,
+            "mean_margin": 0.010532088810577989,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "effective_date": {
+          "jepa": {
+            "accuracy": 0.578125,
+            "mean_margin": 6.834650412201881e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9921875,
+            "mean_margin": 0.02692541852593422,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.10476190476190475,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.5703125,
+            "mean_margin": 3.648502752184868e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4453125,
+            "mean_margin": -0.0025602318346500397,
+            "ties": 0,
+            "n": 128
+          }
+        }
+      }
+    },
+    "43": {
+      "difference_jepa_minus_mpnet": -0.1953125,
+      "metrics": {
+        "jepa": {
+          "accuracy": 0.7177734375,
+          "mean_margin": 0.016589750186540186,
+          "ties": 0,
+          "n": 1024
+        },
+        "mpnet": {
+          "accuracy": 0.9130859375,
+          "mean_margin": 0.06382996315369383,
+          "ties": 0,
+          "n": 1024
+        },
+        "lexical": {
+          "accuracy": 0.9375,
+          "mean_margin": 0.14688033862838548,
+          "ties": 128,
+          "n": 1024
+        },
+        "jepa_shuffled": {
+          "accuracy": 0.4912109375,
+          "mean_margin": 2.7502828743308783e-05,
+          "ties": 0,
+          "n": 1024
+        },
+        "mpnet_shuffled": {
+          "accuracy": 0.5185546875,
+          "mean_margin": 0.0019020446052309126,
+          "ties": 0,
+          "n": 1024
+        }
+      },
+      "by_family": {
+        "category": {
+          "jepa": {
+            "accuracy": 0.8984375,
+            "mean_margin": 0.020612424705177546,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.984375,
+            "mean_margin": 0.08058815496042371,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.15454545454545449,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.515625,
+            "mean_margin": 0.0021946546621620655,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.53125,
+            "mean_margin": 0.010628401301801205,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "opaque_code": {
+          "jepa": {
+            "accuracy": 0.765625,
+            "mean_margin": 0.007394187152385712,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.953125,
+            "mean_margin": 0.026557295117527246,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.1363636363636363,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.46875,
+            "mean_margin": -0.0004940899088978767,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4921875,
+            "mean_margin": -0.00013701408170163631,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "integer": {
+          "jepa": {
+            "accuracy": 0.515625,
+            "mean_margin": 0.0009704646654427052,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9609375,
+            "mean_margin": 0.07848196919076145,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.08974358974358972,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.4140625,
+            "mean_margin": -0.0017319782637059689,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5625,
+            "mean_margin": 0.0026553806383162737,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "decimal": {
+          "jepa": {
+            "accuracy": 0.5703125,
+            "mean_margin": 0.0010512042790651321,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.921875,
+            "mean_margin": 0.01588880643248558,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.17189217032967039,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.5703125,
+            "mean_margin": 0.0004615657962858677,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5234375,
+            "mean_margin": 0.0013026376254856586,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "unit": {
+          "jepa": {
+            "accuracy": 1.0,
+            "mean_margin": 0.06734750187024474,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 1.0,
+            "mean_margin": 0.18113269261084497,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.10606060606060602,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.484375,
+            "mean_margin": -0.0022066617384552956,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4765625,
+            "mean_margin": -0.004305954556912184,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "direction": {
+          "jepa": {
+            "accuracy": 0.5234375,
+            "mean_margin": 0.0012322836555540562,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.5390625,
+            "mean_margin": 0.0011509750038385391,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 0.5,
+            "mean_margin": 0.0,
+            "ties": 128,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.46875,
+            "mean_margin": 0.00019920524209737778,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5859375,
+            "mean_margin": 0.0033208660315722227,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "negation": {
+          "jepa": {
+            "accuracy": 0.9296875,
+            "mean_margin": 0.03409205051138997,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9453125,
+            "mean_margin": 0.09779794560745358,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.4116753472222222,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.5234375,
+            "mean_margin": 0.0017867609858512878,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.546875,
+            "mean_margin": 0.005594916176050901,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "effective_date": {
+          "jepa": {
+            "accuracy": 0.5390625,
+            "mean_margin": 1.788465306162834e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 1.0,
+            "mean_margin": 0.029041866306215525,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.10476190476190475,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.484375,
+            "mean_margin": 1.0565854609012604e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4296875,
+            "mean_margin": -0.0038428762927651405,
+            "ties": 0,
+            "n": 128
+          }
+        }
+      }
+    },
+    "71": {
+      "difference_jepa_minus_mpnet": -0.2275390625,
+      "metrics": {
+        "jepa": {
+          "accuracy": 0.7041015625,
+          "mean_margin": 0.016144066292326897,
+          "ties": 0,
+          "n": 1024
+        },
+        "mpnet": {
+          "accuracy": 0.931640625,
+          "mean_margin": 0.06503430742304772,
+          "ties": 0,
+          "n": 1024
+        },
+        "lexical": {
+          "accuracy": 0.9375,
+          "mean_margin": 0.1469710194319569,
+          "ties": 128,
+          "n": 1024
+        },
+        "jepa_shuffled": {
+          "accuracy": 0.453125,
+          "mean_margin": -0.0016587527934461832,
+          "ties": 0,
+          "n": 1024
+        },
+        "mpnet_shuffled": {
+          "accuracy": 0.490234375,
+          "mean_margin": -0.0028630593442358077,
+          "ties": 0,
+          "n": 1024
+        }
+      },
+      "by_family": {
+        "category": {
+          "jepa": {
+            "accuracy": 0.8359375,
+            "mean_margin": 0.01863359846174717,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 1.0,
+            "mean_margin": 0.08332592388615012,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.15454545454545449,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.40625,
+            "mean_margin": -0.005672553088515997,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4375,
+            "mean_margin": -0.008006171323359013,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "opaque_code": {
+          "jepa": {
+            "accuracy": 0.7734375,
+            "mean_margin": 0.009564514737576246,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9453125,
+            "mean_margin": 0.02740291692316532,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.1363636363636363,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.546875,
+            "mean_margin": 0.0015411432832479477,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.515625,
+            "mean_margin": 0.00035599619150161743,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "integer": {
+          "jepa": {
+            "accuracy": 0.5078125,
+            "mean_margin": 0.0004708371125161648,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9765625,
+            "mean_margin": 0.08343175100162625,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.08974358974358972,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.40625,
+            "mean_margin": -0.0015465724281966686,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4921875,
+            "mean_margin": -0.008864284958690405,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "decimal": {
+          "jepa": {
+            "accuracy": 0.59375,
+            "mean_margin": 0.001329266931861639,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.9140625,
+            "mean_margin": 0.013826546259224415,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.1745707417582418,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.4140625,
+            "mean_margin": -0.0003315652720630169,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.3984375,
+            "mean_margin": -0.0019195964559912682,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "unit": {
+          "jepa": {
+            "accuracy": 1.0,
+            "mean_margin": 0.0660094222985208,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 1.0,
+            "mean_margin": 0.17950721085071564,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.10606060606060602,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.3984375,
+            "mean_margin": -0.00955259334295988,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.46875,
+            "mean_margin": -0.017400921555235982,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "direction": {
+          "jepa": {
+            "accuracy": 0.5625,
+            "mean_margin": 0.001639543566852808,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.6640625,
+            "mean_margin": 0.003878676798194647,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 0.5,
+            "mean_margin": 0.0,
+            "ties": 128,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.484375,
+            "mean_margin": 8.586794137954712e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.609375,
+            "mean_margin": 0.0021006776951253414,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "negation": {
+          "jepa": {
+            "accuracy": 0.9296875,
+            "mean_margin": 0.03154783742502332,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 0.953125,
+            "mean_margin": 0.10124413156881928,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.4097222222222222,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.5390625,
+            "mean_margin": 0.002245157491415739,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.5546875,
+            "mean_margin": 0.011482080677524209,
+            "ties": 0,
+            "n": 128
+          }
+        },
+        "effective_date": {
+          "jepa": {
+            "accuracy": 0.4296875,
+            "mean_margin": -4.2490195482969284e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet": {
+            "accuracy": 1.0,
+            "mean_margin": 0.02765730209648609,
+            "ties": 0,
+            "n": 128
+          },
+          "lexical": {
+            "accuracy": 1.0,
+            "mean_margin": 0.10476190476190475,
+            "ties": 0,
+            "n": 128
+          },
+          "jepa_shuffled": {
+            "accuracy": 0.4296875,
+            "mean_margin": -3.890693187713623e-05,
+            "ties": 0,
+            "n": 128
+          },
+          "mpnet_shuffled": {
+            "accuracy": 0.4453125,
+            "mean_margin": -0.0006522550247609615,
+            "ties": 0,
+            "n": 128
+          }
+        }
+      }
+    }
+  },
+  "difference_jepa_minus_mpnet": -0.2080078125,
+  "paired_95_percentile_interval": [
+    -0.22578125,
+    -0.1900390625
+  ],
+  "decision": "neither prespecified criterion met",
+  "closed_set_category_probe_exploratory": {
+    "jepa": {
+      "labels": [
+        "amber",
+        "green",
+        "violet",
+        "silver"
+      ],
+      "training": "bootstrap",
+      "selection": "validation",
+      "selection_rule": "highest validation macro exact accuracy; ties choose smallest C",
+      "chosen_C": 1.0,
+      "validation_macro_accuracy_by_C": {
+        "0.01": 0.6328125,
+        "0.1": 0.75,
+        "1.0": 0.875,
+        "10.0": 0.8046875,
+        "100.0": 0.6875
+      },
+      "split_counts": {
+        "bootstrap": 512,
+        "evaluation": 640,
+        "validation": 128
+      },
+      "label_counts": {
+        "bootstrap": {
+          "silver": 128,
+          "amber": 128,
+          "violet": 128,
+          "green": 128
+        },
+        "evaluation": {
+          "violet": 155,
+          "green": 162,
+          "amber": 174,
+          "silver": 149
+        },
+        "validation": {
+          "violet": 32,
+          "silver": 32,
+          "green": 32,
+          "amber": 32
+        }
+      },
+      "evaluation_macro_exact_accuracy": 0.7970945083014048,
+      "evaluation_majority_label": "amber",
+      "evaluation_majority_macro_accuracy": 0.25
+    },
+    "mpnet": {
+      "labels": [
+        "amber",
+        "green",
+        "violet",
+        "silver"
+      ],
+      "training": "bootstrap",
+      "selection": "validation",
+      "selection_rule": "highest validation macro exact accuracy; ties choose smallest C",
+      "chosen_C": 0.01,
+      "validation_macro_accuracy_by_C": {
+        "0.01": 1.0,
+        "0.1": 1.0,
+        "1.0": 1.0,
+        "10.0": 1.0,
+        "100.0": 1.0
+      },
+      "split_counts": {
+        "bootstrap": 512,
+        "evaluation": 640,
+        "validation": 128
+      },
+      "label_counts": {
+        "bootstrap": {
+          "silver": 128,
+          "amber": 128,
+          "violet": 128,
+          "green": 128
+        },
+        "evaluation": {
+          "violet": 155,
+          "green": 162,
+          "amber": 174,
+          "silver": 149
+        },
+        "validation": {
+          "violet": 32,
+          "silver": 32,
+          "green": 32,
+          "amber": 32
+        }
+      },
+      "evaluation_macro_exact_accuracy": 0.995207513692818,
+      "evaluation_majority_label": "amber",
+      "evaluation_majority_macro_accuracy": 0.25
+    }
+  }
+}

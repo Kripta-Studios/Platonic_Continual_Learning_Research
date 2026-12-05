@@ -1,0 +1,152 @@
+{
+  "status": "complete",
+  "command": [
+    "python",
+    "-m",
+    "pcl.e1"
+  ],
+  "generator": "e1-v1",
+  "e1_source_sha256": "1443526234c028fafb482c50dffa5718a9070700b966a7d92a5c869c1be7a694",
+  "adapter_source_sha256": "0e51a79e507bb655a345851bd311562882e520a3a6859aa3fccd11fd175d7bf1",
+  "world_seeds": [
+    7,
+    17,
+    29,
+    43,
+    71
+  ],
+  "subjects_per_family_per_world": 128,
+  "development_seeds": {
+    "bootstrap": 113,
+    "validation": 127
+  },
+  "seed_streams_in_spawn_order": [
+    "entity_partition",
+    "values",
+    "surface_forms",
+    "shuffled_reference"
+  ],
+  "covered_families": [
+    "category",
+    "opaque_code",
+    "integer",
+    "decimal",
+    "unit",
+    "direction",
+    "negation",
+    "effective_date"
+  ],
+  "missing_or_partial_proposed_families": {
+    "nonce_identifiers": "Opaque code changes are included. Subject-only foils are absent.",
+    "effective_dates_and_successive_versions": "Effective date changes are included. Successive versions and as-of queries are absent.",
+    "two_hop_graphs": "No two-hop facts in the checkpoint pilot."
+  },
+  "eval_templates": {
+    "category": [
+      "The status color of device {s} is {v}.",
+      "Device {s} is marked with the status color {v}."
+    ],
+    "opaque_code": [
+      "Device {s} has the inventory code {v}.",
+      "The code in the inventory for {s} is {v}."
+    ],
+    "integer": [
+      "Device {s} registered exactly {v} events.",
+      "The event count recorded for {s} was {v}."
+    ],
+    "decimal": [
+      "Device {s} has a calibration coefficient of {v}.",
+      "The recorded calibration coefficient for {s} is {v}."
+    ],
+    "unit": [
+      "Device {s} reads {q} {v}.",
+      "The reading on {s} is reported as {q} {v}."
+    ],
+    "direction": [
+      "{start} transmits signals to {end}.",
+      "Signals are sent from {start} to {end}."
+    ],
+    "negation": [
+      "Device {s} {v} the test.",
+      "In the test, device {s} {v}."
+    ],
+    "effective_date": [
+      "The inspection certificate for {s} takes effect on April {v}.",
+      "April {v} is the first day the inspection certificate for {s} is in effect."
+    ]
+  },
+  "probe_development_templates": {
+    "bootstrap": "{s} carries a {v} status indicator.",
+    "validation": "Records list {v} as the status color assigned to {s}."
+  },
+  "probe_scope": "Category only, closed-set transfer to new bindings and templates.",
+  "probe_C_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "shuffled_reference": "Independent within-world, within-family subject derangements.",
+  "lexical_baseline": "Jaccard over unique lowercased regex word tokens.",
+  "probe_estimator": "Scikit-learn L2 logistic regression with intercept and lbfgs.",
+  "bootstrap": {
+    "seed": 173,
+    "resamples": 10000,
+    "units": "worlds, then subjects jointly across all families"
+  },
+  "token_policy": {
+    "truncation": false,
+    "shared_limit": 64
+  },
+  "precision": "float32, TF32 disabled on CUDA",
+  "batch_size": 96,
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "versions": {
+    "python": "3.12.13",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "huggingface_hub": "1.33.0"
+  },
+  "models": {
+    "jepa": {
+      "repo": "galilai-group/platonic-captioner-photo",
+      "subfolder": "text_jepa",
+      "revision": "c93499dfd07fc19c03469074216d9ae26f409f39",
+      "pooling": "last-layer CLS",
+      "scoring": "L2-normalized cosine",
+      "frozen": true,
+      "token_audit": {
+        "limit": 64,
+        "max_observed": 24,
+        "truncation": false,
+        "unique_records_checked": 16000,
+        "distinct_identifiers_checked": 1920
+      }
+    },
+    "mpnet": {
+      "repo": "sentence-transformers/all-mpnet-base-v2",
+      "subfolder": "",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "pooling": "last-layer attention-mask mean",
+      "scoring": "L2-normalized cosine",
+      "frozen": true,
+      "token_audit": {
+        "limit": 64,
+        "max_observed": 24,
+        "truncation": false,
+        "unique_records_checked": 16000,
+        "distinct_identifiers_checked": 1920
+      }
+    }
+  },
+  "elapsed_seconds": 45.69958880000195,
+  "files_sha256": {
+    "summary.json": "260f6f0f569f1707d67b2d1b0f74e544247281a061a5fb71d0fda10d70d3c254",
+    "paired.jsonl.gz": "a8b477bbb514b494241b2ad74c985b6507c429c93b10799374674d6207b98b7a",
+    "probes.jsonl.gz": "c3812e42225aa967d8e62d3802243abc356a01776fa52175b8172931b86c4550"
+  }
+}
