@@ -15,6 +15,8 @@ Run commands from the repository root. Set `$py` and offline mode as described i
 
 The raw P0 and normalization-repair attempts each have a corresponding source snapshot. Run manifests identify their exact bytes. The scientific E2 comparison uses the repaired P0 settings for both arms. Its saved projector includes the centering and scale buffers. Load it using `Projector.load_checkpoint`. Fit statistics only on bootstrap records. Four-digit codes are strings throughout scoring, including leading zeroes.
 
+The reported E2 results use the 0.6B decoder. To calibrate a new 1.7B reader, select `--decoder qwen17` in a fresh P0 run. E2 inherits the decoder from that run's manifest. The model loader accepts an existing `PCL_QWEN17` directory. The independent resource diagnostic uses `python -m pcl.hardware --out runs/hardware-1.7b` and measures only short-context operation on calibration examples.
+
 ## Temporal selection and reader behavior
 
 ```powershell
@@ -47,6 +49,10 @@ foreach ($arm in 'C0','C1','J1','Jbad') {
 ```
 
 The C0 arm performs zero optimizer updates and can be saved on CPU. The evaluation loads each saved encoder, normalizes final-layer CLS vectors, and applies identical paired comparisons. Report training-seed and test-world variability separately.
+
+For the [800-update follow-through](OBJECTIVE_BUDGET.md), repeat the three trained arms with `--steps 800` and output folders `runs/full-budget/C1`, `runs/full-budget/J1` and `runs/full-budget/Jbad`. Score them with `python -m pcl.objective_score --models runs/full-budget --c0 runs/objectives/C0 --out runs/objective-scores-800`. The two budgets use the same bootstrap data. The per-step loss traces and per-example test scores are included with the results.
+
+The original bootstrap JSONL bytes, including their line endings, are archived in [bootstrap.jsonl.gz](../results/objectives/bootstrap.jsonl.gz). Decompress that file to reproduce the training-input digest on another operating system. Matching inputs and seeds alone do not ensure identical floating-point predictions across accelerator or library versions.
 
 ## External chronology and figure
 

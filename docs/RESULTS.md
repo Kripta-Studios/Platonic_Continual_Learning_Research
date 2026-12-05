@@ -8,6 +8,12 @@ A lexical-overlap scorer reached 93.75%. It tied on all 640 relation-direction c
 
 A bootstrap-trained four-color linear probe transferred to held-out subjects and templates at 79.71% macro accuracy for JEPA and 99.52% for MPNet. The majority baseline scored 25%. This tests familiar labels on novel subjects. [E1 records and summaries](../results/e1)
 
+## Can the encoders bind the right value to the right subject?
+
+On 2,560 fresh two-subject triplets the true and false candidate statements contained exactly the same words. The lexical scorer tied on every example. JEPA correctly preferred the true assignments on 50.43% and MPNet on 51.95%. The paired JEPA-minus-MPNet difference was −1.52 points (95% interval −4.73 to +1.60). The larger difference in E1 did not carry over to this more demanding task. It changes both lexical cues and the number of bindings.
+
+Clause order mattered. When the candidate mentioned the two subjects in reference order, MPNet scored 61.56%. When their order was reversed it scored 42.34%. The corresponding JEPA scores were 53.44% and 47.42%. A high E1 score therefore supplies little evidence that a pooled vector can correctly assign multiple values to their owners. [Balanced two-binding records and results](../results/binding_swap)
+
 ## Calibrating the reader
 
 Qwen3-0.6B correctly generated 32/32 calibration colors with the fact in text and 0/32 with empty evidence. The first projector on raw JEPA vectors reached 21/32 in 100 updates. MPNet reached 32/32 in 50. The matched repair subtracted the training-vector mean and scaled each representation to the same global root-mean-square magnitude before the projector. Both reached the calibration threshold after 75 updates on the 32 training facts: JEPA scored 30/32, MPNet 32/32. Both scored 0/32 with wrong-value donor vectors. Fresh processes reproduced every predicted token. The decoder weight digest remained unchanged. This establishes that the instrument can fit a small dataset. The held-out transfer measurement uses separate subjects, new projectors and conditioning statistics fit on bootstrap data. [Calibration runs](../results/p0)

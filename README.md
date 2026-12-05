@@ -22,7 +22,7 @@ The experiments load already available local snapshots and make no network reque
 ```powershell
 $py = (Resolve-Path '..\marine-echo-jepa\.venv\Scripts\python.exe').Path
 $env:HF_HUB_OFFLINE = '1'
-& $py -m unittest discover -s tests -v
+& $py -m pytest -q
 & $py -m pcl.e1 --out runs/e1
 & $py -m pcl.reader --stage p0 --out runs/p0
 & $py -m pcl.reader --stage p0 --conditioning center-rms --out runs/p0-calibrated

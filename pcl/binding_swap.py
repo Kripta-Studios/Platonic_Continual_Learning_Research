@@ -17,6 +17,7 @@ from .e1 import (
     token_audit, write_json, write_jsonl,
 )
 from .models import Encoder, RELEASES, checkpoint
+from .provenance import identify
 
 SEEDS = (211, 223, 227, 229, 233)
 N = 128
@@ -159,12 +160,10 @@ def main():
     }
     for name in MODELS:
         path = checkpoint(name)
-        parts = path.parts
-        if "snapshots" not in parts:
-            raise ValueError("Binding swap requires a pinned local snapshot path containing a revision")
+        identity = identify(path)
         manifest["models"][name] = {
             "repo": RELEASES[name][0], "subfolder": RELEASES[name][1],
-            "revision": parts[parts.index("snapshots") + 1],
+            **identity,
             "pooling": "last-layer CLS" if name == "jepa" else "last-layer attention-mask mean",
             "scoring": "L2-normalized cosine", "frozen": True,
         }

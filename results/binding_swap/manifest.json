@@ -1,0 +1,101 @@
+{
+  "status": "complete",
+  "command": [
+    "python",
+    "-m",
+    "pcl.binding_swap"
+  ],
+  "generator": "binding-swap-v1",
+  "post_hoc": true,
+  "source_sha256": {
+    "binding_swap.py": "7d53f890b5359467db38a79f0aa64c70774951d63ddd37d560a95dda9e0bc0aa",
+    "e1.py": "1443526234c028fafb482c50dffa5718a9070700b966a7d92a5c869c1be7a694",
+    "models.py": "0e51a79e507bb655a345851bd311562882e520a3a6859aa3fccd11fd175d7bf1"
+  },
+  "protocol_sha256": "55e412c7b2c38f1a6cd1e701967e64aed757197dbb9e9c2d19c91c0eeacbd1a4",
+  "world_seeds": [
+    211,
+    223,
+    227,
+    229,
+    233
+  ],
+  "subject_pairs_per_family_per_world": 128,
+  "templates": {
+    "category": [
+      "The status color of {s} is {v}",
+      "{s} carries a {v} status indicator"
+    ],
+    "integer": [
+      "Device {s} registered exactly {v} events",
+      "The event count for {s} was {v}"
+    ],
+    "opaque_code": [
+      "Device {s} has the inventory code {v}",
+      "The code in the inventory for {s} is {v}"
+    ],
+    "effective_date": [
+      "The permit for {s} takes effect on April {v}",
+      "April {v} is the first day the permit for {s} applies"
+    ]
+  },
+  "order_design": "32 rows per reference/candidate clause-order combination within family and world",
+  "lexical_baseline": "Jaccard over unique lowercased regex word tokens; candidates also match in word counts",
+  "bootstrap": {
+    "seed": 173,
+    "resamples": 10000,
+    "units": "worlds, then paired records within each sampled world and family"
+  },
+  "token_policy": {
+    "truncation": false,
+    "shared_limit": 64
+  },
+  "batch_size": 64,
+  "device": "cpu",
+  "torch_threads": 4,
+  "precision": "float32",
+  "versions": {
+    "python": "3.12.13",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3",
+    "huggingface_hub": "1.33.0"
+  },
+  "models": {
+    "jepa": {
+      "repo": "galilai-group/platonic-captioner-photo",
+      "subfolder": "text_jepa",
+      "revision": "c93499dfd07fc19c03469074216d9ae26f409f39",
+      "pooling": "last-layer CLS",
+      "scoring": "L2-normalized cosine",
+      "frozen": true,
+      "token_audit": {
+        "limit": 64,
+        "max_observed": 42,
+        "truncation": false,
+        "unique_records_checked": 7680,
+        "distinct_identifiers_checked": 5120
+      }
+    },
+    "mpnet": {
+      "repo": "sentence-transformers/all-mpnet-base-v2",
+      "subfolder": "",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "pooling": "last-layer attention-mask mean",
+      "scoring": "L2-normalized cosine",
+      "frozen": true,
+      "token_audit": {
+        "limit": 64,
+        "max_observed": 42,
+        "truncation": false,
+        "unique_records_checked": 7680,
+        "distinct_identifiers_checked": 5120
+      }
+    }
+  },
+  "elapsed_seconds": 2468.857550599998,
+  "files_sha256": {
+    "summary.json": "517bcd5575fdfdae2137c1d4aeda0f7458713530095c182e331f2a75d4dc7818",
+    "paired.jsonl.gz": "34d60d891b0a0ea78854852b23d430cfe960e9b14a3c4540d1af15ce4015c0a3"
+  }
+}

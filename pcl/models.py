@@ -12,6 +12,12 @@ RELEASES = {
     "qwen": ("Qwen/Qwen3-0.6B", ""),
     "qwen17": ("Qwen/Qwen3-1.7B", ""),
 }
+PINNED = {
+    "jepa": "c93499dfd07fc19c03469074216d9ae26f409f39",
+    "mpnet": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "qwen": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "qwen17": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+}
 
 
 def checkpoint(name):
@@ -21,8 +27,10 @@ def checkpoint(name):
     else:
         repo, subfolder = RELEASES[name]
         cache = Path(HF_HUB_CACHE) / ("models--" + repo.replace("/", "--"))
-        revision = (cache / "refs/main").read_text().strip()
-        path = cache / "snapshots" / revision / subfolder
+        path = cache / "snapshots" / PINNED[name] / subfolder
+        ref = cache / "refs/main"
+        if not (path / "config.json").is_file() and ref.is_file():
+            path = cache / "snapshots" / ref.read_text().strip() / subfolder
     if not (path / "config.json").is_file():
         raise FileNotFoundError(f"Set PCL_{name.upper()} to an existing checkpoint directory")
     return path

@@ -39,7 +39,7 @@ def main():
     del encoder
     gc.collect()
     torch.cuda.empty_cache()
-    reader = Reader("cuda")
+    reader = Reader("cuda", summary.get("decoder_alias", "qwen"))
     projector = Projector(768, reader.embeddings.embedding_dim).cuda()
     path = args.e2 / f"{arm}-projector.pt"
     if digest(path) != summary["arms"][arm]["projector_sha256"]:

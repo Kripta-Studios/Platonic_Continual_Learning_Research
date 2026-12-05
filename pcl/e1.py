@@ -16,6 +16,7 @@ from threadpoolctl import threadpool_limits
 import torch
 
 from .models import Encoder, RELEASES, checkpoint
+from .provenance import identify
 
 WORLD_SEEDS = (7, 17, 29, 43, 71)
 SUBJECTS = 128
@@ -398,12 +399,10 @@ def main():
     }
     for name in MODELS:
         resolved = checkpoint(name)
-        parts = resolved.parts
-        if "snapshots" not in parts:
-            raise ValueError("E1 requires a pinned local snapshot path containing a revision")
+        identity = identify(resolved)
         manifest["models"][name] = {
             "repo": RELEASES[name][0], "subfolder": RELEASES[name][1],
-            "revision": parts[parts.index("snapshots") + 1],
+            **identity,
             "pooling": "last-layer CLS" if name == "jepa" else "last-layer attention-mask mean",
             "scoring": "L2-normalized cosine", "frozen": True,
         }

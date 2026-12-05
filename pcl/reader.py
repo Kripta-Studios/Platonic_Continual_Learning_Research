@@ -18,6 +18,7 @@ import transformers
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from pcl.models import Encoder, RELEASES, checkpoint
+from pcl.provenance import identify
 
 
 ARMS = ("jepa", "mpnet")
@@ -42,9 +43,7 @@ def write_rows(path, rows):
 
 def checkpoint_identity(name):
     path = checkpoint(name)
-    relative = path.parts
-    revision = relative[relative.index("snapshots") + 1] if "snapshots" in relative else None
-    return {"release": RELEASES[name][0], "revision": revision, "subdirectory": RELEASES[name][1],
+    return {"release": RELEASES[name][0], **identify(path), "subdirectory": RELEASES[name][1],
             "config_sha256": digest(path / "config.json")}
 
 
@@ -112,15 +111,15 @@ class Projector(nn.Sequential):
         return super().forward((vectors - self.center) * self.gain)
 
     def load_checkpoint(self, path):
-        state = torch.load(path, weights_only=True)
+        state = torch.load(path, weights_only=True, map_location="cpu")
         if "center" not in state and "gain" not in state:
             state = {"center": self.center, "gain": self.gain, **state}
         self.load_state_dict(state)
 
 
 class Reader:
-    def __init__(self, device):
-        path = checkpoint("qwen")
+    def __init__(self, device, decoder="qwen"):
+        path = checkpoint(decoder)
         self.device = torch.device(device)
         self.tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
         dtype = torch.bfloat16 if self.device.type == "cuda" else torch.float32
@@ -427,6 +426,8 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--p0", type=Path, default=Path("results/p0"))
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--decoder", choices=("qwen", "qwen17"),
+                        help="qwen = Qwen3-0.6B, qwen17 = Qwen3-1.7B. E2 inherits the calibrated decoder.")
     parser.add_argument("--conditioning", choices=("identity", "center-rms"))
     parser.add_argument("--verify-reload", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -434,8 +435,8 @@ def main():
     out = args.out or Path("results") / stage
     if args.verify_reload:
         rows = facts("p0")
-        reader = Reader(args.device)
         run = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+        reader = Reader(args.device, run.get("decoder_alias", "qwen"))
         for arm in ARMS:
             summary = run["arms"][arm]
             last = out / f"{arm}-step{summary['updates']}.jsonl"
@@ -448,10 +449,14 @@ def main():
     if (out / "manifest.json").exists() or (out / "facts.jsonl").exists():
         parser.error("Output contains a previous run. Choose a fresh --out directory.")
     conditioning = args.conditioning or "identity"
+    decoder = args.decoder or "qwen"
     if stage == "e2":
         p0 = json.loads((args.p0 / "summary.json").read_text(encoding="utf-8"))
         p0_manifest = json.loads((args.p0 / "manifest.json").read_text(encoding="utf-8"))
         calibrated = p0_manifest.get("conditioning", "identity")
+        decoder = p0_manifest.get("decoder_alias", "qwen")
+        if args.decoder is not None and args.decoder != decoder:
+            parser.error("E2 must use the decoder from its qualifying P0 run.")
         if args.conditioning is not None and args.conditioning != calibrated:
             raise SystemExit("E2 conditioning must match the qualifying P0 run.")
         conditioning = calibrated
@@ -473,7 +478,7 @@ def main():
         "facts_sha256": digest(out / "facts.jsonl"), "optimizer_seed": SEED,
         "generator_seed": 7051 if stage == "p0" else 7251, "derangement_seed": 7731,
         "train_facts": len(train_rows), "evaluation_facts": len(eval_rows),
-        "checkpoints": {a: checkpoint_identity(a) for a in (*arms, "qwen")},
+        "decoder_alias": decoder, "checkpoints": {a: checkpoint_identity(a) for a in (*arms, decoder)},
         "pooling": {"jepa": "last-layer CLS, raw", "mpnet": "attention-mask mean, L2-normalized"},
         "conditioning": conditioning,
         "conditioning_rule": "none" if conditioning == "identity" else
@@ -496,7 +501,7 @@ def main():
     write_json(out / "manifest.json", manifest)
     manifest["vectors"] = cached_vectors(rows, out, arms, args.device)
     sha_before = time.perf_counter()
-    reader = Reader(args.device)
+    reader = Reader(args.device, decoder)
     identity = reader.fingerprint()
     manifest["decoder_dtype"] = str(reader.dtype)
     manifest["decoder_sha256_before"] = identity
@@ -513,7 +518,7 @@ def main():
     write_rows(out / "text-predictions.jsonl", text)
     empty = reader.predict(eval_rows, "empty")
     write_rows(out / "empty-predictions.jsonl", empty)
-    summary = {"stage": stage, "arms": {}, "text_exact": sum(r["correct"] for r in text),
+    summary = {"stage": stage, "decoder_alias": decoder, "arms": {}, "text_exact": sum(r["correct"] for r in text),
                "empty_exact": sum(r["correct"] for r in empty), "control_n": len(eval_rows)}
     print(f"{stage} text {summary['text_exact']}/{len(eval_rows)}, empty {summary['empty_exact']}/{len(eval_rows)}", flush=True)
     if stage == "e2":

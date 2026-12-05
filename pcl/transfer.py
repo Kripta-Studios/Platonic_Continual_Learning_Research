@@ -46,7 +46,7 @@ def main():
         del encoder
     gc.collect()
     torch.cuda.empty_cache()
-    reader = Reader("cuda")
+    reader = Reader("cuda", metrics.get("decoder_alias", "qwen"))
     weights = args.e2 / f"{target}-projector.pt"
     if digest(weights) != metrics["arms"][target]["projector_sha256"]:
         raise ValueError("Reference reader checksum mismatch")

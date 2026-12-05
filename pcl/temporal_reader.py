@@ -1,6 +1,7 @@
 """Oracle temporal reader pilot. Run only on E2 arms passing the declared category gate."""
 import argparse
 import gc
+import hashlib
 import json
 from pathlib import Path
 import random
@@ -8,8 +9,8 @@ import random
 import torch
 
 from .latent_store import LatentStore
-from .models import Encoder, checkpoint
-from .reader import COLORS, Projector, Reader, digest
+from .models import Encoder
+from .reader import COLORS, Projector, Reader, checkpoint_identity, digest
 from .stream import Event, Store
 
 
@@ -68,8 +69,8 @@ def main():
         parser.error("Finish the initial phase before applying replacements")
     new = initial if args.phase == "initial" else replacement
     encoder = Encoder(args.arm)
-    # Include the weights digest even when a local checkpoint override is used.
-    version = args.arm + "/" + digest(checkpoint(args.arm) / "model.safetensors")
+    identity = json.dumps(checkpoint_identity(args.arm), sort_keys=True).encode()
+    version = args.arm + "/" + hashlib.sha256(identity).hexdigest()
     vectors = encoder.encode([sentence(event) for event in new])
     del encoder
     gc.collect()
@@ -81,7 +82,7 @@ def main():
     panels = [(64, initial, "initial")] if args.phase == "initial" else [
         (96, replacement, "updated"), (96, initial[32:], "protected"),
         (64, initial[:32], "historical")]
-    reader = Reader("cuda")
+    reader = Reader("cuda", summary.get("decoder_alias", "qwen"))
     projector = Projector(768, reader.embeddings.embedding_dim).cuda()
     projector.load_checkpoint(weights)
     projector.eval().requires_grad_(False)
