@@ -1,0 +1,322 @@
+[
+  {
+    "subject": "exact-000",
+    "write": "0739",
+    "replace": "0244"
+  },
+  {
+    "subject": "exact-001",
+    "write": "2630",
+    "replace": "6587"
+  },
+  {
+    "subject": "exact-002",
+    "write": "0434",
+    "replace": "0153"
+  },
+  {
+    "subject": "exact-003",
+    "write": "1806",
+    "replace": "6387"
+  },
+  {
+    "subject": "exact-004",
+    "write": "0578",
+    "replace": "0767"
+  },
+  {
+    "subject": "exact-005",
+    "write": "2737",
+    "replace": "6710"
+  },
+  {
+    "subject": "exact-006",
+    "write": "0508",
+    "replace": "0589"
+  },
+  {
+    "subject": "exact-007",
+    "write": "6666",
+    "replace": "5915"
+  },
+  {
+    "subject": "exact-008",
+    "write": "0940",
+    "replace": "0404"
+  },
+  {
+    "subject": "exact-009",
+    "write": "7819",
+    "replace": "9751"
+  },
+  {
+    "subject": "exact-010",
+    "write": "0758",
+    "replace": "0274"
+  },
+  {
+    "subject": "exact-011",
+    "write": "9685",
+    "replace": "3351"
+  },
+  {
+    "subject": "exact-012",
+    "write": "0362",
+    "replace": "0021"
+  },
+  {
+    "subject": "exact-013",
+    "write": "4492",
+    "replace": "5441"
+  },
+  {
+    "subject": "exact-014",
+    "write": "0002",
+    "replace": "0467"
+  },
+  {
+    "subject": "exact-015",
+    "write": "5677",
+    "replace": "3140"
+  },
+  {
+    "subject": "exact-016",
+    "write": "0437",
+    "replace": "0309"
+  },
+  {
+    "subject": "exact-017",
+    "write": "8305",
+    "replace": "9137"
+  },
+  {
+    "subject": "exact-018",
+    "write": "0893",
+    "replace": "0410"
+  },
+  {
+    "subject": "exact-019",
+    "write": "5933",
+    "replace": "4364"
+  },
+  {
+    "subject": "exact-020",
+    "write": "0065",
+    "replace": "0581"
+  },
+  {
+    "subject": "exact-021",
+    "write": "4086",
+    "replace": "9615"
+  },
+  {
+    "subject": "exact-022",
+    "write": "0184",
+    "replace": "0647"
+  },
+  {
+    "subject": "exact-023",
+    "write": "8013",
+    "replace": "8301"
+  },
+  {
+    "subject": "exact-024",
+    "write": "0976",
+    "replace": "0473"
+  },
+  {
+    "subject": "exact-025",
+    "write": "2594",
+    "replace": "2597"
+  },
+  {
+    "subject": "exact-026",
+    "write": "0799",
+    "replace": "0471"
+  },
+  {
+    "subject": "exact-027",
+    "write": "7344",
+    "replace": "5268"
+  },
+  {
+    "subject": "exact-028",
+    "write": "0747",
+    "replace": "0776"
+  },
+  {
+    "subject": "exact-029",
+    "write": "6827",
+    "replace": "2995"
+  },
+  {
+    "subject": "exact-030",
+    "write": "0605",
+    "replace": "0166"
+  },
+  {
+    "subject": "exact-031",
+    "write": "3922",
+    "replace": "5768"
+  },
+  {
+    "subject": "exact-032",
+    "write": "0159",
+    "replace": "0571"
+  },
+  {
+    "subject": "exact-033",
+    "write": "2584",
+    "replace": "4937"
+  },
+  {
+    "subject": "exact-034",
+    "write": "0337",
+    "replace": "0789"
+  },
+  {
+    "subject": "exact-035",
+    "write": "7020",
+    "replace": "5689"
+  },
+  {
+    "subject": "exact-036",
+    "write": "0479",
+    "replace": "0681"
+  },
+  {
+    "subject": "exact-037",
+    "write": "3940",
+    "replace": "4904"
+  },
+  {
+    "subject": "exact-038",
+    "write": "0313",
+    "replace": "0167"
+  },
+  {
+    "subject": "exact-039",
+    "write": "1214",
+    "replace": "6882"
+  },
+  {
+    "subject": "exact-040",
+    "write": "0910",
+    "replace": "0812"
+  },
+  {
+    "subject": "exact-041",
+    "write": "9309",
+    "replace": "2640"
+  },
+  {
+    "subject": "exact-042",
+    "write": "0062",
+    "replace": "0855"
+  },
+  {
+    "subject": "exact-043",
+    "write": "4052",
+    "replace": "4909"
+  },
+  {
+    "subject": "exact-044",
+    "write": "0843",
+    "replace": "0319"
+  },
+  {
+    "subject": "exact-045",
+    "write": "2226",
+    "replace": "3717"
+  },
+  {
+    "subject": "exact-046",
+    "write": "0425",
+    "replace": "0828"
+  },
+  {
+    "subject": "exact-047",
+    "write": "9127",
+    "replace": "3395"
+  },
+  {
+    "subject": "exact-048",
+    "write": "0187",
+    "replace": "0618"
+  },
+  {
+    "subject": "exact-049",
+    "write": "7226",
+    "replace": "8160"
+  },
+  {
+    "subject": "exact-050",
+    "write": "0386",
+    "replace": "0898"
+  },
+  {
+    "subject": "exact-051",
+    "write": "5535",
+    "replace": "1583"
+  },
+  {
+    "subject": "exact-052",
+    "write": "0657",
+    "replace": "0477"
+  },
+  {
+    "subject": "exact-053",
+    "write": "5888",
+    "replace": "9349"
+  },
+  {
+    "subject": "exact-054",
+    "write": "0091",
+    "replace": "0555"
+  },
+  {
+    "subject": "exact-055",
+    "write": "1142",
+    "replace": "3457"
+  },
+  {
+    "subject": "exact-056",
+    "write": "0824",
+    "replace": "0848"
+  },
+  {
+    "subject": "exact-057",
+    "write": "6166",
+    "replace": "2484"
+  },
+  {
+    "subject": "exact-058",
+    "write": "0720",
+    "replace": "0171"
+  },
+  {
+    "subject": "exact-059",
+    "write": "7325",
+    "replace": "5969"
+  },
+  {
+    "subject": "exact-060",
+    "write": "0139",
+    "replace": "0525"
+  },
+  {
+    "subject": "exact-061",
+    "write": "3260",
+    "replace": "1826"
+  },
+  {
+    "subject": "exact-062",
+    "write": "0652",
+    "replace": "0406"
+  },
+  {
+    "subject": "exact-063",
+    "write": "6452",
+    "replace": "8998"
+  }
+]

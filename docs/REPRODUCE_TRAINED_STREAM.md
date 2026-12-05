@@ -26,3 +26,17 @@ The following command uses the reproduced map, its matching local encoder and th
 ```
 
 The [frozen stream](FROZEN_STREAM.md) and [exact-code control](EXACT_CODES.md) have separate reproduction commands. For the raw runs behind the publication, use the hashes of the encoder weights in the trained-view report to identify the local checkpoints. Repeating GPU optimization with another runtime can produce different weights.
+
+## Write and query an ordered four-vector memory
+
+The following CLI uses the published digit map and the local frozen JEPA and Qwen checkpoints. SQLite stores four contextual vectors, an identifier, a version and a timestamp. At query time the map converts the four stored vectors into Qwen input embeddings. The typed interface requires a four-digit input and supplies its positions at write time. Retractions produce a structural abstention.
+
+```powershell
+& $py -m pcl.slot_cli --db runs/example-slots.sqlite write unit-A 0739
+& $py -m pcl.slot_cli --db runs/example-slots.sqlite ask unit-A
+& $py -m pcl.slot_cli --db runs/example-slots.sqlite write unit-A 0793
+& $py -m pcl.slot_cli --db runs/example-slots.sqlite ask unit-A
+& $py -m pcl.slot_cli --db runs/example-slots.sqlite ask unit-A --as-of 1
+& $py -m pcl.slot_cli --db runs/example-slots.sqlite retract unit-A
+& $py -m pcl.slot_cli --db runs/example-slots.sqlite ask unit-A
+```

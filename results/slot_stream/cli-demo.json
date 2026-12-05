@@ -1,0 +1,33 @@
+[
+  {
+    "status": "written",
+    "tick": 1
+  },
+  {
+    "status": "answered",
+    "tick": 1,
+    "completion": "0739"
+  },
+  {
+    "status": "written",
+    "tick": 2
+  },
+  {
+    "status": "answered",
+    "tick": 2,
+    "completion": "0793"
+  },
+  {
+    "status": "answered",
+    "tick": 1,
+    "completion": "0739"
+  },
+  {
+    "status": "retracted",
+    "tick": 3
+  },
+  {
+    "status": "no_active_record",
+    "completion": null
+  }
+]

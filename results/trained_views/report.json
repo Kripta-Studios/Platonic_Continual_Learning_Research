@@ -1,0 +1,2097 @@
+{
+  "selection": {
+    "natural": 0.15866666666666668,
+    "lossy": 0.14833333333333334,
+    "slots": 0.14066666666666666,
+    "positions": 0.163
+  },
+  "selected": "positions",
+  "decoder_sha256_before_and_after": "3713f4c18955d0297dee4cd6beae6cc50bc67a3a41cd3620357ab0e7a805abbb",
+  "projector_sha256": "58059fbf3cf5a225b306d58cc15deb094db951583d7cc3c23a2bf678fdabee48",
+  "training": {
+    "natural": {
+      "manifest": {
+        "arm": "J1",
+        "seed": 7,
+        "steps": 100,
+        "batch": 64,
+        "sequences_per_update": 128,
+        "input_checkpoint": "text_jepa",
+        "input_sha256": "960e0508dae3f5e4d0f58e96719c92f85e368aab168b058673321e15a0df6f77",
+        "output_representation": "final encoder CLS before projection head",
+        "torch": "2.11.0+cu128",
+        "elapsed_s": 44.32889199999772,
+        "peak_reserved_bytes": 3263168512
+      },
+      "model_sha256": "5995c004f67013bbb597c4c079717aef0847ab40a3d5aee3ea645cfca47bf505"
+    },
+    "lossy": {
+      "manifest": {
+        "arm": "J1",
+        "seed": 7,
+        "steps": 100,
+        "batch": 64,
+        "sequences_per_update": 128,
+        "input_checkpoint": "text_jepa",
+        "input_sha256": "9ff96798d55695d82c041689f98d3a674b788489f6b34bdc7e4d106bcd04125d",
+        "output_representation": "final encoder CLS before projection head",
+        "torch": "2.11.0+cu128",
+        "elapsed_s": 46.28240309999819,
+        "peak_reserved_bytes": 3263168512
+      },
+      "model_sha256": "c7d33a7c73feb0af85f5177a25999ae6d404e8316f833f35c8a16e73d4075aaf"
+    },
+    "slots": {
+      "manifest": {
+        "arm": "J1",
+        "seed": 7,
+        "steps": 100,
+        "batch": 64,
+        "sequences_per_update": 128,
+        "input_checkpoint": "text_jepa",
+        "input_sha256": "fb93dee780d599f8c0c9c4ddbb8cc5a008cef712fc10e6685b78f25cb0d84cdb",
+        "output_representation": "final encoder CLS before projection head",
+        "torch": "2.11.0+cu128",
+        "elapsed_s": 44.664144000002125,
+        "peak_reserved_bytes": 3470786560
+      },
+      "model_sha256": "be938476f7d7ee35f5e34764a91f553f6cd6e03b46e67ea60ac8c3f54bfe3e2b"
+    },
+    "positions": {
+      "manifest": {
+        "arm": "J1",
+        "seed": 7,
+        "steps": 100,
+        "batch": 64,
+        "sequences_per_update": 128,
+        "input_checkpoint": "text_jepa",
+        "input_sha256": "3362657449deffd032f568c6dda21150d93e1074a0037d6b9173ec3d0693cbe7",
+        "output_representation": "final encoder CLS before projection head",
+        "torch": "2.11.0+cu128",
+        "elapsed_s": 45.68767129999469,
+        "peak_reserved_bytes": 4057989120
+      },
+      "model_sha256": "000a2960c0f93a8befba045d65ea22d15e36b4846c368e31927055e767ee13d6"
+    }
+  },
+  "checkpoints": {
+    "qwen": {
+      "release": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "subdirectory": "",
+      "config_sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+    },
+    "mpnet": {
+      "release": "sentence-transformers/all-mpnet-base-v2",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "subdirectory": "",
+      "config_sha256": "d46a3e04ded82bba22528424480697d394eeda6a27484e08c5bb2bdf5906cfa0"
+    }
+  },
+  "data_sha256": "71d08b67024ce7784e8bf03f3060186f630e4bcac128d817db20b98615f7605f",
+  "source_sha256": "4ddf172d307d8ed1559a4509f64065cd53abfeecc2617327b1c7f72a68eec7f4",
+  "arms": {
+    "mpnet": {
+      "all": {
+        "n": 480,
+        "subjects": 240,
+        "bank_exact": 480,
+        "bank_both": 240,
+        "foil_credit": 480,
+        "foil_ties": 0,
+        "foil_both_strict": 240,
+        "direct_exact": 227,
+        "direct_both": 108,
+        "text_exact": 480,
+        "text_both": 240
+      },
+      "color": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 240,
+        "bank_both": 120,
+        "foil_credit": 240,
+        "foil_ties": 0,
+        "foil_both_strict": 120,
+        "direct_exact": 227,
+        "direct_both": 108,
+        "text_exact": 240,
+        "text_both": 120
+      },
+      "access code": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 240,
+        "bank_both": 120,
+        "foil_credit": 240,
+        "foil_ties": 0,
+        "foil_both_strict": 120,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 240,
+        "text_both": 120
+      }
+    },
+    "natural-0": {
+      "all": {
+        "n": 480,
+        "subjects": 240,
+        "bank_exact": 10,
+        "bank_both": 0,
+        "foil_credit": 240,
+        "foil_ties": 0,
+        "foil_both_strict": 0,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 44,
+        "text_both": 0
+      },
+      "color": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 5,
+        "bank_both": 0,
+        "foil_credit": 120,
+        "foil_ties": 0,
+        "foil_both_strict": 0,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 39,
+        "text_both": 0
+      },
+      "access code": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 5,
+        "bank_both": 0,
+        "foil_credit": 120,
+        "foil_ties": 0,
+        "foil_both_strict": 0,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 5,
+        "text_both": 0
+      }
+    },
+    "positions-0": {
+      "all": {
+        "n": 480,
+        "subjects": 240,
+        "bank_exact": 10,
+        "bank_both": 0,
+        "foil_credit": 241,
+        "foil_ties": 0,
+        "foil_both_strict": 1,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 38,
+        "text_both": 0
+      },
+      "color": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 5,
+        "bank_both": 0,
+        "foil_credit": 120,
+        "foil_ties": 0,
+        "foil_both_strict": 0,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 33,
+        "text_both": 0
+      },
+      "access code": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 5,
+        "bank_both": 0,
+        "foil_credit": 121,
+        "foil_ties": 0,
+        "foil_both_strict": 1,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 5,
+        "text_both": 0
+      }
+    },
+    "natural-10": {
+      "all": {
+        "n": 480,
+        "subjects": 240,
+        "bank_exact": 16,
+        "bank_both": 0,
+        "foil_credit": 250,
+        "foil_ties": 0,
+        "foil_both_strict": 10,
+        "direct_exact": 31,
+        "direct_both": 0,
+        "text_exact": 46,
+        "text_both": 4
+      },
+      "color": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 7,
+        "bank_both": 0,
+        "foil_credit": 129,
+        "foil_ties": 0,
+        "foil_both_strict": 9,
+        "direct_exact": 31,
+        "direct_both": 0,
+        "text_exact": 37,
+        "text_both": 4
+      },
+      "access code": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 9,
+        "bank_both": 0,
+        "foil_credit": 121,
+        "foil_ties": 0,
+        "foil_both_strict": 1,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 9,
+        "text_both": 0
+      }
+    },
+    "natural-300": {
+      "all": {
+        "n": 480,
+        "subjects": 240,
+        "bank_exact": 138,
+        "bank_both": 40,
+        "foil_credit": 369,
+        "foil_ties": 0,
+        "foil_both_strict": 130,
+        "direct_exact": 134,
+        "direct_both": 34,
+        "text_exact": 264,
+        "text_both": 122
+      },
+      "color": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 114,
+        "bank_both": 38,
+        "foil_credit": 240,
+        "foil_ties": 0,
+        "foil_both_strict": 120,
+        "direct_exact": 134,
+        "direct_both": 34,
+        "text_exact": 240,
+        "text_both": 120
+      },
+      "access code": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 24,
+        "bank_both": 2,
+        "foil_credit": 129,
+        "foil_ties": 0,
+        "foil_both_strict": 10,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 24,
+        "text_both": 2
+      }
+    },
+    "lossy-10": {
+      "all": {
+        "n": 480,
+        "subjects": 240,
+        "bank_exact": 16,
+        "bank_both": 0,
+        "foil_credit": 251,
+        "foil_ties": 0,
+        "foil_both_strict": 12,
+        "direct_exact": 31,
+        "direct_both": 0,
+        "text_exact": 44,
+        "text_both": 1
+      },
+      "color": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 8,
+        "bank_both": 0,
+        "foil_credit": 131,
+        "foil_ties": 0,
+        "foil_both_strict": 11,
+        "direct_exact": 31,
+        "direct_both": 0,
+        "text_exact": 36,
+        "text_both": 1
+      },
+      "access code": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 8,
+        "bank_both": 0,
+        "foil_credit": 120,
+        "foil_ties": 0,
+        "foil_both_strict": 1,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 8,
+        "text_both": 0
+      }
+    },
+    "lossy-300": {
+      "all": {
+        "n": 480,
+        "subjects": 240,
+        "bank_exact": 136,
+        "bank_both": 38,
+        "foil_credit": 367,
+        "foil_ties": 0,
+        "foil_both_strict": 127,
+        "direct_exact": 135,
+        "direct_both": 36,
+        "text_exact": 265,
+        "text_both": 121
+      },
+      "color": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 110,
+        "bank_both": 36,
+        "foil_credit": 240,
+        "foil_ties": 0,
+        "foil_both_strict": 120,
+        "direct_exact": 135,
+        "direct_both": 36,
+        "text_exact": 239,
+        "text_both": 119
+      },
+      "access code": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 26,
+        "bank_both": 2,
+        "foil_credit": 127,
+        "foil_ties": 0,
+        "foil_both_strict": 7,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 26,
+        "text_both": 2
+      }
+    },
+    "slots-10": {
+      "all": {
+        "n": 480,
+        "subjects": 240,
+        "bank_exact": 17,
+        "bank_both": 0,
+        "foil_credit": 248,
+        "foil_ties": 0,
+        "foil_both_strict": 8,
+        "direct_exact": 31,
+        "direct_both": 0,
+        "text_exact": 50,
+        "text_both": 3
+      },
+      "color": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 8,
+        "bank_both": 0,
+        "foil_credit": 128,
+        "foil_ties": 0,
+        "foil_both_strict": 8,
+        "direct_exact": 31,
+        "direct_both": 0,
+        "text_exact": 41,
+        "text_both": 3
+      },
+      "access code": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 9,
+        "bank_both": 0,
+        "foil_credit": 120,
+        "foil_ties": 0,
+        "foil_both_strict": 0,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 9,
+        "text_both": 0
+      }
+    },
+    "slots-300": {
+      "all": {
+        "n": 480,
+        "subjects": 240,
+        "bank_exact": 139,
+        "bank_both": 39,
+        "foil_credit": 370,
+        "foil_ties": 0,
+        "foil_both_strict": 131,
+        "direct_exact": 137,
+        "direct_both": 34,
+        "text_exact": 272,
+        "text_both": 126
+      },
+      "color": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 107,
+        "bank_both": 33,
+        "foil_credit": 240,
+        "foil_ties": 0,
+        "foil_both_strict": 120,
+        "direct_exact": 137,
+        "direct_both": 34,
+        "text_exact": 240,
+        "text_both": 120
+      },
+      "access code": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 32,
+        "bank_both": 6,
+        "foil_credit": 130,
+        "foil_ties": 0,
+        "foil_both_strict": 11,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 32,
+        "text_both": 6
+      }
+    },
+    "positions-10": {
+      "all": {
+        "n": 480,
+        "subjects": 240,
+        "bank_exact": 20,
+        "bank_both": 2,
+        "foil_credit": 255,
+        "foil_ties": 0,
+        "foil_both_strict": 15,
+        "direct_exact": 31,
+        "direct_both": 0,
+        "text_exact": 58,
+        "text_both": 5
+      },
+      "color": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 12,
+        "bank_both": 2,
+        "foil_credit": 134,
+        "foil_ties": 0,
+        "foil_both_strict": 14,
+        "direct_exact": 31,
+        "direct_both": 0,
+        "text_exact": 50,
+        "text_both": 5
+      },
+      "access code": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 8,
+        "bank_both": 0,
+        "foil_credit": 121,
+        "foil_ties": 0,
+        "foil_both_strict": 1,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 8,
+        "text_both": 0
+      }
+    },
+    "positions-300": {
+      "all": {
+        "n": 480,
+        "subjects": 240,
+        "bank_exact": 135,
+        "bank_both": 37,
+        "foil_credit": 370,
+        "foil_ties": 0,
+        "foil_both_strict": 131,
+        "direct_exact": 134,
+        "direct_both": 32,
+        "text_exact": 268,
+        "text_both": 122
+      },
+      "color": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 107,
+        "bank_both": 35,
+        "foil_credit": 240,
+        "foil_ties": 0,
+        "foil_both_strict": 120,
+        "direct_exact": 134,
+        "direct_both": 32,
+        "text_exact": 240,
+        "text_both": 120
+      },
+      "access code": {
+        "n": 240,
+        "subjects": 120,
+        "bank_exact": 28,
+        "bank_both": 2,
+        "foil_credit": 130,
+        "foil_ties": 0,
+        "foil_both_strict": 11,
+        "direct_exact": 0,
+        "direct_both": 0,
+        "text_exact": 28,
+        "text_both": 2
+      }
+    }
+  },
+  "oracle_text": {
+    "color": {
+      "n": 240,
+      "exact": 240,
+      "both": 120
+    },
+    "access code": {
+      "n": 240,
+      "exact": 240,
+      "both": 120
+    }
+  },
+  "contrasts": {
+    "selected_10_minus_natural_10": {
+      "color": {
+        "bank": {
+          "difference": 0.020833333333333332,
+          "ci95": [
+            0.0,
+            0.05
+          ],
+          "by_world": [
+            0.041666666666666664,
+            0.020833333333333332,
+            0.041666666666666664,
+            0.0,
+            0.0
+          ]
+        },
+        "foil": {
+          "difference": 0.020833333333333332,
+          "ci95": [
+            -0.0125,
+            0.058333333333333334
+          ],
+          "by_world": [
+            0.041666666666666664,
+            0.0625,
+            -0.020833333333333332,
+            0.020833333333333332,
+            0.0
+          ]
+        },
+        "direct": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_world": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "text": {
+          "difference": 0.05416666666666667,
+          "ci95": [
+            0.008333333333333333,
+            0.10416666666666667
+          ],
+          "by_world": [
+            0.041666666666666664,
+            0.0625,
+            0.041666666666666664,
+            0.125,
+            0.0
+          ]
+        }
+      },
+      "access code": {
+        "bank": {
+          "difference": -0.004166666666666667,
+          "ci95": [
+            -0.03333333333333333,
+            0.020833333333333332
+          ],
+          "by_world": [
+            0.020833333333333332,
+            -0.041666666666666664,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "foil": {
+          "difference": 0.0,
+          "ci95": [
+            -0.0125,
+            0.0125
+          ],
+          "by_world": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "direct": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_world": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "text": {
+          "difference": -0.004166666666666667,
+          "ci95": [
+            -0.03333333333333333,
+            0.020833333333333332
+          ],
+          "by_world": [
+            0.020833333333333332,
+            -0.041666666666666664,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "selected_10_minus_selected_0": {
+      "color": {
+        "bank": {
+          "difference": 0.029166666666666667,
+          "ci95": [
+            -0.008333333333333333,
+            0.075
+          ],
+          "by_world": [
+            0.0625,
+            0.041666666666666664,
+            0.041666666666666664,
+            0.0,
+            0.0
+          ]
+        },
+        "foil": {
+          "difference": 0.058333333333333334,
+          "ci95": [
+            0.025,
+            0.09583333333333334
+          ],
+          "by_world": [
+            0.0625,
+            0.10416666666666667,
+            0.041666666666666664,
+            0.020833333333333332,
+            0.0625
+          ]
+        },
+        "direct": {
+          "difference": 0.12916666666666668,
+          "ci95": [
+            0.0875,
+            0.175
+          ],
+          "by_world": [
+            0.10416666666666667,
+            0.125,
+            0.16666666666666666,
+            0.10416666666666667,
+            0.14583333333333334
+          ]
+        },
+        "text": {
+          "difference": 0.07083333333333333,
+          "ci95": [
+            -0.029166666666666667,
+            0.1625
+          ],
+          "by_world": [
+            -0.0625,
+            0.16666666666666666,
+            0.0625,
+            0.125,
+            0.0625
+          ]
+        }
+      },
+      "access code": {
+        "bank": {
+          "difference": 0.0125,
+          "ci95": [
+            -0.016666666666666666,
+            0.04583333333333333
+          ],
+          "by_world": [
+            0.020833333333333332,
+            0.0,
+            0.041666666666666664,
+            0.0,
+            0.0
+          ]
+        },
+        "foil": {
+          "difference": 0.0,
+          "ci95": [
+            -0.0125,
+            0.0125
+          ],
+          "by_world": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "direct": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "by_world": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "text": {
+          "difference": 0.0125,
+          "ci95": [
+            -0.016666666666666666,
+            0.04583333333333333
+          ],
+          "by_world": [
+            0.020833333333333332,
+            0.0,
+            0.041666666666666664,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "transposition_0739_0793": {
+    "mpnet": [
+      {
+        "id": "unit23c419e499a83-0",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 0,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0739",
+        "statement": "The access code of unit unit23c419e499a83 is 0739.",
+        "retrieved_index": 2,
+        "retrieved_id": "unit23c419e499a83-0",
+        "rank": 1,
+        "same_subject_foil_id": "unit23c419e499a83-1",
+        "gold_cosine": 1.0000001192092896,
+        "foil_cosine": 0.9947330951690674,
+        "foil_margin": 0.005267024040222168,
+        "foil_credit": 1,
+        "arm": "mpnet",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0739",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            18,
+            24,
+            151645
+          ],
+          "truncated": false,
+          "correct": true
+        }
+      },
+      {
+        "id": "unit23c419e499a83-1",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 1,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0793",
+        "statement": "The access code of unit unit23c419e499a83 is 0793.",
+        "retrieved_index": 3,
+        "retrieved_id": "unit23c419e499a83-1",
+        "rank": 1,
+        "same_subject_foil_id": "unit23c419e499a83-0",
+        "gold_cosine": 1.000000238418579,
+        "foil_cosine": 0.9947330951690674,
+        "foil_margin": 0.005267143249511719,
+        "foil_credit": 1,
+        "arm": "mpnet",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0793",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            24,
+            18,
+            151645
+          ],
+          "truncated": false,
+          "correct": true
+        }
+      }
+    ],
+    "natural-0": [
+      {
+        "id": "unit23c419e499a83-0",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 0,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0739",
+        "statement": "The access code of unit unit23c419e499a83 is 0739.",
+        "retrieved_index": 43,
+        "retrieved_id": "unitf848fa48bf237-1",
+        "rank": 23,
+        "same_subject_foil_id": "unit23c419e499a83-1",
+        "gold_cosine": 0.027463693171739578,
+        "foil_cosine": 0.02270900458097458,
+        "foil_margin": 0.004754688590764999,
+        "foil_credit": 1,
+        "arm": "natural-0",
+        "direct": {
+          "condition": "latent",
+          "completion": "unit23c419e499a83",
+          "first_token": 3843,
+          "generated_ids": [
+            3843,
+            17,
+            18,
+            66,
+            19,
+            16,
+            24,
+            68,
+            19,
+            24,
+            24,
+            64,
+            23,
+            18,
+            151645,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "5184",
+          "first_token": 20,
+          "generated_ids": [
+            20,
+            16,
+            23,
+            19,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      },
+      {
+        "id": "unit23c419e499a83-1",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 1,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0793",
+        "statement": "The access code of unit unit23c419e499a83 is 0793.",
+        "retrieved_index": 43,
+        "retrieved_id": "unitf848fa48bf237-1",
+        "rank": 32,
+        "same_subject_foil_id": "unit23c419e499a83-0",
+        "gold_cosine": 0.02273920364677906,
+        "foil_cosine": 0.027378086000680923,
+        "foil_margin": -0.004638882353901863,
+        "foil_credit": 0,
+        "arm": "natural-0",
+        "direct": {
+          "condition": "latent",
+          "completion": "unit23c419e499a83",
+          "first_token": 3843,
+          "generated_ids": [
+            3843,
+            17,
+            18,
+            66,
+            19,
+            16,
+            24,
+            68,
+            19,
+            24,
+            24,
+            64,
+            23,
+            18,
+            151645,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "5184",
+          "first_token": 20,
+          "generated_ids": [
+            20,
+            16,
+            23,
+            19,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      }
+    ],
+    "positions-0": [
+      {
+        "id": "unit23c419e499a83-0",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 0,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0739",
+        "statement": "The access code of unit unit23c419e499a83 is 0739.",
+        "retrieved_index": 91,
+        "retrieved_id": "unit1f72beb10fb3d-1",
+        "rank": 17,
+        "same_subject_foil_id": "unit23c419e499a83-1",
+        "gold_cosine": 0.0021903146989643574,
+        "foil_cosine": -0.0017041442915797234,
+        "foil_margin": 0.0038944589905440807,
+        "foil_credit": 1,
+        "arm": "positions-0",
+        "direct": {
+          "condition": "latent",
+          "completion": "unit23c419e499a83",
+          "first_token": 3843,
+          "generated_ids": [
+            3843,
+            17,
+            18,
+            66,
+            19,
+            16,
+            24,
+            68,
+            19,
+            24,
+            24,
+            64,
+            23,
+            18,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "1943",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            24,
+            19,
+            18,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      },
+      {
+        "id": "unit23c419e499a83-1",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 1,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0793",
+        "statement": "The access code of unit unit23c419e499a83 is 0793.",
+        "retrieved_index": 91,
+        "retrieved_id": "unit1f72beb10fb3d-1",
+        "rank": 23,
+        "same_subject_foil_id": "unit23c419e499a83-0",
+        "gold_cosine": -0.0025152177549898624,
+        "foil_cosine": 0.0013996746856719255,
+        "foil_margin": -0.003914892673492432,
+        "foil_credit": 0,
+        "arm": "positions-0",
+        "direct": {
+          "condition": "latent",
+          "completion": "unit23c419e499a83",
+          "first_token": 3843,
+          "generated_ids": [
+            3843,
+            17,
+            18,
+            66,
+            19,
+            16,
+            24,
+            68,
+            19,
+            24,
+            24,
+            64,
+            23,
+            18,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "1943",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            24,
+            19,
+            18,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      }
+    ],
+    "natural-10": [
+      {
+        "id": "unit23c419e499a83-0",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 0,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0739",
+        "statement": "The access code of unit unit23c419e499a83 is 0739.",
+        "retrieved_index": 18,
+        "retrieved_id": "unit55d90bbe05c98-0",
+        "rank": 25,
+        "same_subject_foil_id": "unit23c419e499a83-1",
+        "gold_cosine": 0.9581034183502197,
+        "foil_cosine": 0.958852231502533,
+        "foil_margin": -0.0007488131523132324,
+        "foil_credit": 0,
+        "arm": "natural-10",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0786",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            23,
+            21,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      },
+      {
+        "id": "unit23c419e499a83-1",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 1,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0793",
+        "statement": "The access code of unit unit23c419e499a83 is 0793.",
+        "retrieved_index": 18,
+        "retrieved_id": "unit55d90bbe05c98-0",
+        "rank": 24,
+        "same_subject_foil_id": "unit23c419e499a83-0",
+        "gold_cosine": 0.9580029845237732,
+        "foil_cosine": 0.9569205045700073,
+        "foil_margin": 0.0010824799537658691,
+        "foil_credit": 1,
+        "arm": "natural-10",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0786",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            23,
+            21,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      }
+    ],
+    "natural-300": [
+      {
+        "id": "unit23c419e499a83-0",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 0,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0739",
+        "statement": "The access code of unit unit23c419e499a83 is 0739.",
+        "retrieved_index": 19,
+        "retrieved_id": "unit55d90bbe05c98-1",
+        "rank": 13,
+        "same_subject_foil_id": "unit23c419e499a83-1",
+        "gold_cosine": 0.965493381023407,
+        "foil_cosine": 0.9664855003356934,
+        "foil_margin": -0.000992119312286377,
+        "foil_credit": 0,
+        "arm": "natural-300",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0768",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            21,
+            23,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      },
+      {
+        "id": "unit23c419e499a83-1",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 1,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0793",
+        "statement": "The access code of unit unit23c419e499a83 is 0793.",
+        "retrieved_index": 19,
+        "retrieved_id": "unit55d90bbe05c98-1",
+        "rank": 12,
+        "same_subject_foil_id": "unit23c419e499a83-0",
+        "gold_cosine": 0.9667307138442993,
+        "foil_cosine": 0.9631202220916748,
+        "foil_margin": 0.0036104917526245117,
+        "foil_credit": 1,
+        "arm": "natural-300",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0768",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            21,
+            23,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      }
+    ],
+    "lossy-10": [
+      {
+        "id": "unit23c419e499a83-0",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 0,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0739",
+        "statement": "The access code of unit unit23c419e499a83 is 0739.",
+        "retrieved_index": 18,
+        "retrieved_id": "unit55d90bbe05c98-0",
+        "rank": 23,
+        "same_subject_foil_id": "unit23c419e499a83-1",
+        "gold_cosine": 0.9588764905929565,
+        "foil_cosine": 0.9597264528274536,
+        "foil_margin": -0.0008499622344970703,
+        "foil_credit": 0,
+        "arm": "lossy-10",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0786",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            23,
+            21,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      },
+      {
+        "id": "unit23c419e499a83-1",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 1,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0793",
+        "statement": "The access code of unit unit23c419e499a83 is 0793.",
+        "retrieved_index": 18,
+        "retrieved_id": "unit55d90bbe05c98-0",
+        "rank": 22,
+        "same_subject_foil_id": "unit23c419e499a83-0",
+        "gold_cosine": 0.9588720798492432,
+        "foil_cosine": 0.9578375816345215,
+        "foil_margin": 0.0010344982147216797,
+        "foil_credit": 1,
+        "arm": "lossy-10",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0786",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            23,
+            21,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      }
+    ],
+    "lossy-300": [
+      {
+        "id": "unit23c419e499a83-0",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 0,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0739",
+        "statement": "The access code of unit unit23c419e499a83 is 0739.",
+        "retrieved_index": 19,
+        "retrieved_id": "unit55d90bbe05c98-1",
+        "rank": 10,
+        "same_subject_foil_id": "unit23c419e499a83-1",
+        "gold_cosine": 0.9666010141372681,
+        "foil_cosine": 0.9678924679756165,
+        "foil_margin": -0.0012914538383483887,
+        "foil_credit": 0,
+        "arm": "lossy-300",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0768",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            21,
+            23,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      },
+      {
+        "id": "unit23c419e499a83-1",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 1,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0793",
+        "statement": "The access code of unit unit23c419e499a83 is 0793.",
+        "retrieved_index": 19,
+        "retrieved_id": "unit55d90bbe05c98-1",
+        "rank": 8,
+        "same_subject_foil_id": "unit23c419e499a83-0",
+        "gold_cosine": 0.9684114456176758,
+        "foil_cosine": 0.9654330611228943,
+        "foil_margin": 0.002978384494781494,
+        "foil_credit": 1,
+        "arm": "lossy-300",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0768",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            21,
+            23,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      }
+    ],
+    "slots-10": [
+      {
+        "id": "unit23c419e499a83-0",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 0,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0739",
+        "statement": "The access code of unit unit23c419e499a83 is 0739.",
+        "retrieved_index": 18,
+        "retrieved_id": "unit55d90bbe05c98-0",
+        "rank": 25,
+        "same_subject_foil_id": "unit23c419e499a83-1",
+        "gold_cosine": 0.9583461284637451,
+        "foil_cosine": 0.9592752456665039,
+        "foil_margin": -0.0009291172027587891,
+        "foil_credit": 0,
+        "arm": "slots-10",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0786",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            23,
+            21,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      },
+      {
+        "id": "unit23c419e499a83-1",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 1,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0793",
+        "statement": "The access code of unit unit23c419e499a83 is 0793.",
+        "retrieved_index": 18,
+        "retrieved_id": "unit55d90bbe05c98-0",
+        "rank": 22,
+        "same_subject_foil_id": "unit23c419e499a83-0",
+        "gold_cosine": 0.9584890007972717,
+        "foil_cosine": 0.9572331309318542,
+        "foil_margin": 0.0012558698654174805,
+        "foil_credit": 1,
+        "arm": "slots-10",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0786",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            23,
+            21,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      }
+    ],
+    "slots-300": [
+      {
+        "id": "unit23c419e499a83-0",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 0,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0739",
+        "statement": "The access code of unit unit23c419e499a83 is 0739.",
+        "retrieved_index": 19,
+        "retrieved_id": "unit55d90bbe05c98-1",
+        "rank": 9,
+        "same_subject_foil_id": "unit23c419e499a83-1",
+        "gold_cosine": 0.9680602550506592,
+        "foil_cosine": 0.9690495729446411,
+        "foil_margin": -0.0009893178939819336,
+        "foil_credit": 0,
+        "arm": "slots-300",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0768",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            21,
+            23,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      },
+      {
+        "id": "unit23c419e499a83-1",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 1,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0793",
+        "statement": "The access code of unit unit23c419e499a83 is 0793.",
+        "retrieved_index": 58,
+        "retrieved_id": "unit9352cffc972f2-0",
+        "rank": 7,
+        "same_subject_foil_id": "unit23c419e499a83-0",
+        "gold_cosine": 0.9698496460914612,
+        "foil_cosine": 0.9661445617675781,
+        "foil_margin": 0.0037050843238830566,
+        "foil_credit": 1,
+        "arm": "slots-300",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "7862",
+          "first_token": 22,
+          "generated_ids": [
+            22,
+            23,
+            21,
+            17,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      }
+    ],
+    "positions-10": [
+      {
+        "id": "unit23c419e499a83-0",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 0,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0739",
+        "statement": "The access code of unit unit23c419e499a83 is 0739.",
+        "retrieved_index": 18,
+        "retrieved_id": "unit55d90bbe05c98-0",
+        "rank": 26,
+        "same_subject_foil_id": "unit23c419e499a83-1",
+        "gold_cosine": 0.957188069820404,
+        "foil_cosine": 0.9581828713417053,
+        "foil_margin": -0.0009948015213012695,
+        "foil_credit": 0,
+        "arm": "positions-10",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0786",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            23,
+            21,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      },
+      {
+        "id": "unit23c419e499a83-1",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 1,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0793",
+        "statement": "The access code of unit unit23c419e499a83 is 0793.",
+        "retrieved_index": 18,
+        "retrieved_id": "unit55d90bbe05c98-0",
+        "rank": 23,
+        "same_subject_foil_id": "unit23c419e499a83-0",
+        "gold_cosine": 0.9579987525939941,
+        "foil_cosine": 0.9567217826843262,
+        "foil_margin": 0.0012769699096679688,
+        "foil_credit": 1,
+        "arm": "positions-10",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0786",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            23,
+            21,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      }
+    ],
+    "positions-300": [
+      {
+        "id": "unit23c419e499a83-0",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 0,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0739",
+        "statement": "The access code of unit unit23c419e499a83 is 0739.",
+        "retrieved_index": 19,
+        "retrieved_id": "unit55d90bbe05c98-1",
+        "rank": 14,
+        "same_subject_foil_id": "unit23c419e499a83-1",
+        "gold_cosine": 0.9637030363082886,
+        "foil_cosine": 0.9645592570304871,
+        "foil_margin": -0.0008562207221984863,
+        "foil_credit": 0,
+        "arm": "positions-300",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "0768",
+          "first_token": 15,
+          "generated_ids": [
+            15,
+            22,
+            21,
+            23,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      },
+      {
+        "id": "unit23c419e499a83-1",
+        "subject": "unit23c419e499a83",
+        "world": 0,
+        "split": "test",
+        "field": "access code",
+        "version": 1,
+        "question": "Which access code is recorded for unit unit23c419e499a83?",
+        "answer": "0793",
+        "statement": "The access code of unit unit23c419e499a83 is 0793.",
+        "retrieved_index": 58,
+        "retrieved_id": "unit9352cffc972f2-0",
+        "rank": 10,
+        "same_subject_foil_id": "unit23c419e499a83-0",
+        "gold_cosine": 0.9673655033111572,
+        "foil_cosine": 0.9631752371788025,
+        "foil_margin": 0.004190266132354736,
+        "foil_credit": 1,
+        "arm": "positions-300",
+        "direct": {
+          "condition": "latent",
+          "completion": "12345678",
+          "first_token": 16,
+          "generated_ids": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            151645,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643,
+            151643
+          ],
+          "truncated": false,
+          "correct": false
+        },
+        "text": {
+          "condition": "text",
+          "completion": "7862",
+          "first_token": 22,
+          "generated_ids": [
+            22,
+            23,
+            21,
+            17,
+            151645
+          ],
+          "truncated": false,
+          "correct": false
+        }
+      }
+    ]
+  },
+  "elapsed_seconds": 475.4210000000021,
+  "artifacts": {
+    "facts.jsonl.gz": "b7c924b224c59b5326c6584322dacc7301a3879ac6e29a5d2e39cafb3fe9761d",
+    "lossy-10.jsonl.gz": "ae448414d660935a6c82b106dc754f432dfc44af064425e63cb040af36f4bce6",
+    "lossy-300.jsonl.gz": "ac952560e692b0d89064414c2e76159b9201d73934080b4f3b2a70de1a66af5c",
+    "mpnet.jsonl.gz": "86f0d0d1491294c964f594fd865f963ca5ec423a582f35fabfa46032ba093977",
+    "natural-0.jsonl.gz": "5be4abb4e1cc68a42b4d7a4a2ad152d48635feb8e970703672508a50e5da5bda",
+    "natural-10.jsonl.gz": "c51e42c9c661d48d4869cf6f336d82609de2f684e8ee3aac9fc68b1a3256693d",
+    "natural-300.jsonl.gz": "306bed1cc0ec8581000606b800391d25c1c19c71b5ce600c109c3afa0396b8f8",
+    "oracle-text.jsonl.gz": "92fe6d7f727fc162cf6ffd4df15b652dc8dfdf396644856400b8d7cb16c70abb",
+    "positions-0.jsonl.gz": "ce563e43fb4dff66af01a14ebfe932609fd0b9411de287f50d4624f44a1a7adf",
+    "positions-10.jsonl.gz": "a67ef48fbdd4b2fb073150c7149a2cd11532d536bffbf4438b0e4ca7f97be402",
+    "positions-300.jsonl.gz": "51e208519c0aa66308467d554aff81fea54c64f580548e7a1274c8b37da7da9c",
+    "selected-map-10.npz": "025a3e7aa97f32a32095a06505cbcf484c3f575200d20aacf76341661a9a735d",
+    "selected-map-300.npz": "c0b0cdc8b944e384fb8dc15374aabe0c5794d2c6899e09921e24f3aff6283f93",
+    "selection.json": "7107780f235777d12b5022907aebb2586b70d306b54865dc4bb31fb64b1c45a9",
+    "slots-10.jsonl.gz": "6513f79d64cbbda592b6f8a9b65a096aabd9d67e78a8b7af0d5672f843dd61e5",
+    "slots-300.jsonl.gz": "c47021cf5d3fbc573b5cbb74e3dd8c4489674bbc888f720d70a6997968e8d0eb",
+    "training-lossy.jsonl.gz": "f466f4b34d5a8b04ea2e2c570f599a56b3d664d06d07c98be5fce7c039968a12",
+    "training-natural.jsonl.gz": "00a95f759d8b7f0df9a3ba0687fad8454a17a55698a19b81ef368ec2ee8f1330",
+    "training-positions.jsonl.gz": "72e2f63c22a1ac9a540343a2ac5faaffd92b4d0ed213997b1afe2cfa371a5c73",
+    "training-slots.jsonl.gz": "0d0dc01ff3eec05de49ade2a90d05e27963efe934ad6cc2aaf7bc778ac0becea"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "write": {
+    "status": "written",
+    "tick": 1
+  },
+  "ask_after_write": {
+    "status": "exact",
+    "tick": 1,
+    "completion": "0739"
+  },
+  "replace": {
+    "status": "written",
+    "tick": 2
+  },
+  "ask_after_replace": {
+    "status": "exact",
+    "tick": 2,
+    "completion": "0071"
+  },
+  "ask_at_first_tick": {
+    "status": "exact",
+    "tick": 1,
+    "completion": "0739"
+  },
+  "retract": {
+    "status": "retracted",
+    "tick": 3
+  },
+  "ask_after_retract": {
+    "status": "no_active_record",
+    "completion": null
+  }
+}

@@ -15,3 +15,5 @@
 
 The primary exclusions are the gated neural stream, cross-encoder QA correction and latency comparison. The proposed five-training-seed finalists, main 1.7B decoder, natural-document QA and parametric LoRA acquisition need separate experiments. All training/reload source snapshots for the reader, per-example predictions and paired comparisons used for the pilot findings are under `results/`. The published stream source at commit `8e2e14e` is the run version; the current entry point additionally protects existing output directories.
 
+The subsequent exploratory work used its own protocols for rendering, positive training views, encoder migration and digit-slot readout. It retains the original pilot threshold and records both the successful and failed routes. The main temporal diagnostic uses 64 questions after each of ten 1,000-mutation episodes, a single generated chronology and Qwen3-0.6B. The five paired worlds in the training-view test share the same trained weights. [Follow-up results](CONTINUAL_FINDINGS_ES.md) · [Independent follow-up review](FOLLOWUP_REVIEW.md)
+

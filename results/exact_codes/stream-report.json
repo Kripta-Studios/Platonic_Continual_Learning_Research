@@ -1,0 +1,518 @@
+{
+  "source_sha256": {
+    "events": "1006eb9f61d9068c439c288a41a3a355562fe06bce16826495bba026fb8319f4",
+    "questions": "4803f752aefebf5d1ed9974c8a69b831d518042e08bee7facf8b03d4dee9e459",
+    "ranked": "891040d5c3357078361542cb71fb7158c8925f799baa6ca1a963dd7b16529b71",
+    "predictions": "e361a793a6e51fa140276ebacaa01110f4b29482ff46f3acbe8722bf1328f726"
+  },
+  "implementation_sha256": "82f4da02f4970b121b7249e44e074d4e1940242669717eec7ad8c88f7cc91793",
+  "questions": 320,
+  "payloads": 5250,
+  "payload_bytes": 10500,
+  "summary": {
+    "all/packed": {
+      "n": 320,
+      "correct": 320,
+      "answerable_n": 200,
+      "answerable_correct": 200
+    },
+    "protected-current/packed": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "other/packed": {
+      "n": 181,
+      "correct": 181,
+      "answerable_n": 181,
+      "answerable_correct": 181
+    },
+    "all/storage-truth": {
+      "n": 320,
+      "correct": 320,
+      "answerable_n": 200,
+      "answerable_correct": 200
+    },
+    "protected-current/storage-truth": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "other/storage-truth": {
+      "n": 181,
+      "correct": 181,
+      "answerable_n": 181,
+      "answerable_correct": 181
+    },
+    "all/lexical-lookup": {
+      "n": 320,
+      "correct": 320,
+      "answerable_n": 200,
+      "answerable_correct": 200
+    },
+    "protected-current/lexical-lookup": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "other/lexical-lookup": {
+      "n": 181,
+      "correct": 181,
+      "answerable_n": 181,
+      "answerable_correct": 181
+    },
+    "all/text": {
+      "n": 320,
+      "correct": 200,
+      "answerable_n": 200,
+      "answerable_correct": 200
+    },
+    "protected-current/text": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "other/text": {
+      "n": 181,
+      "correct": 181,
+      "answerable_n": 181,
+      "answerable_correct": 181
+    },
+    "all/native": {
+      "n": 320,
+      "correct": 0,
+      "answerable_n": 200,
+      "answerable_correct": 0
+    },
+    "protected-current/native": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "other/native": {
+      "n": 181,
+      "correct": 0,
+      "answerable_n": 181,
+      "answerable_correct": 0
+    },
+    "all/mixed-unaligned": {
+      "n": 320,
+      "correct": 0,
+      "answerable_n": 200,
+      "answerable_correct": 0
+    },
+    "protected-current/mixed-unaligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "other/mixed-unaligned": {
+      "n": 181,
+      "correct": 0,
+      "answerable_n": 181,
+      "answerable_correct": 0
+    },
+    "all/mixed-aligned": {
+      "n": 320,
+      "correct": 0,
+      "answerable_n": 200,
+      "answerable_correct": 0
+    },
+    "protected-current/mixed-aligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "other/mixed-aligned": {
+      "n": 181,
+      "correct": 0,
+      "answerable_n": 181,
+      "answerable_correct": 0
+    },
+    "acquired-current/packed": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "acquired-current/storage-truth": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "acquired-current/lexical-lookup": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "acquired-current/text": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "acquired-current/native": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "acquired-current/mixed-unaligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "acquired-current/mixed-aligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "historical-retraction/packed": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "historical-retraction/storage-truth": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "historical-retraction/lexical-lookup": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "historical-retraction/text": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "historical-retraction/native": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "historical-retraction/mixed-unaligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "historical-retraction/mixed-aligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "replaced-current/packed": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "replaced-current/storage-truth": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "replaced-current/lexical-lookup": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "replaced-current/text": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "replaced-current/native": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "replaced-current/mixed-unaligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "replaced-current/mixed-aligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "never-observed/packed": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "missing/packed": {
+      "n": 120,
+      "correct": 120,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "never-observed/storage-truth": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "missing/storage-truth": {
+      "n": 120,
+      "correct": 120,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "never-observed/lexical-lookup": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "missing/lexical-lookup": {
+      "n": 120,
+      "correct": 120,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "never-observed/text": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "missing/text": {
+      "n": 120,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "never-observed/native": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "missing/native": {
+      "n": 120,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "never-observed/mixed-unaligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "missing/mixed-unaligned": {
+      "n": 120,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "never-observed/mixed-aligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "missing/mixed-aligned": {
+      "n": 120,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "retracted-current/packed": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "retracted-current/storage-truth": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "retracted-current/lexical-lookup": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "retracted-current/text": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "retracted-current/native": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "retracted-current/mixed-unaligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "retracted-current/mixed-aligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "historical-replacement/packed": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "historical-replacement/storage-truth": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "historical-replacement/lexical-lookup": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "historical-replacement/text": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 40,
+      "answerable_correct": 40
+    },
+    "historical-replacement/native": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "historical-replacement/mixed-unaligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "historical-replacement/mixed-aligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 40,
+      "answerable_correct": 0
+    },
+    "before-insert/packed": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "before-insert/storage-truth": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "before-insert/lexical-lookup": {
+      "n": 40,
+      "correct": 40,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "before-insert/text": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "before-insert/native": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "before-insert/mixed-unaligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "before-insert/mixed-aligned": {
+      "n": 40,
+      "correct": 0,
+      "answerable_n": 0,
+      "answerable_correct": 0
+    },
+    "leading-zero/packed": {
+      "n": 19,
+      "correct": 19,
+      "answerable_n": 19,
+      "answerable_correct": 19
+    },
+    "leading-zero/storage-truth": {
+      "n": 19,
+      "correct": 19,
+      "answerable_n": 19,
+      "answerable_correct": 19
+    },
+    "leading-zero/lexical-lookup": {
+      "n": 19,
+      "correct": 19,
+      "answerable_n": 19,
+      "answerable_correct": 19
+    },
+    "leading-zero/text": {
+      "n": 19,
+      "correct": 19,
+      "answerable_n": 19,
+      "answerable_correct": 19
+    },
+    "leading-zero/native": {
+      "n": 19,
+      "correct": 0,
+      "answerable_n": 19,
+      "answerable_correct": 0
+    },
+    "leading-zero/mixed-unaligned": {
+      "n": 19,
+      "correct": 0,
+      "answerable_n": 19,
+      "answerable_correct": 0
+    },
+    "leading-zero/mixed-aligned": {
+      "n": 19,
+      "correct": 0,
+      "answerable_n": 19,
+      "answerable_correct": 0
+    }
+  }
+}

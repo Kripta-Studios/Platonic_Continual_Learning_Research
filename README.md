@@ -1,8 +1,14 @@
 # Platonic continual learning research
 
-Can a frozen language model answer a question about a newly written fact using only a compact vector? This repository compares factual discrimination by two released encoders and trains a small projector to supply oracle evidence to Qwen3-0.6B. It also contains a versioned CPU store, temporal retrieval benchmark and encoder-alignment utilities.
+Can a frozen language model recover the exact value of a newly written fact after thousands of memory updates? This repository implements a versioned factual store, temporal retrieval, frozen Qwen readers, and a validation search over the positive examples used to train four JEPA encoders.
 
-## Measured result
+## Continual memory after 10,000 mutations
+
+The research council recommends a short pooled-vector readout diagnostic, an external OAKS-B temporal evaluation, and a conditional return to cross-encoder alignment. The four-position contextual reader recovered 200/200 four-digit answers on the full synthetic stream, including 19 with leading zeros. Each four-position payload occupies 6,144 bytes and uses known digit boundaries at ingestion. The two-byte typed control also recovered every queried value. The global-vector dictionary and iterative-reader comparisons are pending. [Council decision in Spanish](docs/CONSEJO_INVESTIGACION.md) · [Raw positional results](results/slot_stream/report.json)
+
+Starting from 1,000 records, the system ingested 7,500 insertions, 2,000 replacements and 500 retractions. A question-driven lexical retriever recovered all 400 answerable records and rejected all 240 empty lookups in the sampled panel. With the retrieved text, frozen Qwen answered 400/400. With a single pooled MPNet vector, it answered 197/200 colors and 0/200 four-digit codes. The panel includes protected old facts and historical versions. Each question provides the exact unit identifier. [Research findings in Spanish](docs/CONTINUAL_FINDINGS_ES.md) · [Per-episode results](docs/FROZEN_STREAM.md) · [Training-view protocol](docs/TRAINED_VIEW_SEARCH.md) · [Reproduction](docs/REPRODUCE_TRAINED_STREAM.md)
+
+## Initial oracle-reader pilot
 
 | Evidence given to frozen Qwen3-0.6B | Color answers correct | Subjects correct before and after a color replacement | New four-digit codes correct |
 | --- | ---: | ---: | ---: |

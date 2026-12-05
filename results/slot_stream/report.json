@@ -1,0 +1,97 @@
+{
+  "decoder_sha256_before_and_after": "3713f4c18955d0297dee4cd6beae6cc50bc67a3a41cd3620357ab0e7a805abbb",
+  "bootstrap_rows": 256,
+  "ridge_penalty": 2.38031507793296,
+  "writes": 5250,
+  "vector_bytes_excluding_metadata": 32256000,
+  "counts": {
+    "all": {
+      "n": 320,
+      "correct": 320
+    },
+    "structural-abstention": {
+      "n": 120,
+      "correct": 120
+    },
+    "never-observed": {
+      "n": 40,
+      "correct": 40
+    },
+    "2000": {
+      "n": 32,
+      "correct": 32
+    },
+    "retracted-current": {
+      "n": 40,
+      "correct": 40
+    },
+    "before-insert": {
+      "n": 40,
+      "correct": 40
+    },
+    "frozen-qwen": {
+      "n": 200,
+      "correct": 200
+    },
+    "protected-current": {
+      "n": 40,
+      "correct": 40
+    },
+    "acquired-current": {
+      "n": 40,
+      "correct": 40
+    },
+    "historical-retraction": {
+      "n": 40,
+      "correct": 40
+    },
+    "replaced-current": {
+      "n": 40,
+      "correct": 40
+    },
+    "historical-replacement": {
+      "n": 40,
+      "correct": 40
+    },
+    "3000": {
+      "n": 32,
+      "correct": 32
+    },
+    "4000": {
+      "n": 32,
+      "correct": 32
+    },
+    "5000": {
+      "n": 32,
+      "correct": 32
+    },
+    "6000": {
+      "n": 32,
+      "correct": 32
+    },
+    "7000": {
+      "n": 32,
+      "correct": 32
+    },
+    "8000": {
+      "n": 32,
+      "correct": 32
+    },
+    "9000": {
+      "n": 32,
+      "correct": 32
+    },
+    "10000": {
+      "n": 32,
+      "correct": 32
+    },
+    "11000": {
+      "n": 32,
+      "correct": 32
+    }
+  },
+  "nearest_prototype_answerable": {
+    "n": 200,
+    "correct": 200
+  }
+}

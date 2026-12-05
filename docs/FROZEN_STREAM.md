@@ -45,7 +45,7 @@ The common empty prompt yielded 0/240 literal `unknown` completions, although th
 ```powershell
 $env:HF_HUB_OFFLINE = '1'
 $env:TRANSFORMERS_OFFLINE = '1'
-python -m pcl.frozen_stream --work runs/frozen-stream-88022
+python -m pcl.frozen_stream --work runs/frozen-stream-88022 --out runs/reproduced-frozen-stream
 ```
 
 The command uses the local model caches, `results/e2/mpnet-projector.pt`, and the selected map and data in [the rendering study](VIEW_SEARCH.md). Use a new work directory for each run. The [result directory](../results/frozen_stream/) contains the compressed events, questions, retrieval ranks, and raw generations with token IDs. The report records exact counts by checkpoint, evidence epoch, field, and question cohort, and identifies the model revisions and inputs by digest.
