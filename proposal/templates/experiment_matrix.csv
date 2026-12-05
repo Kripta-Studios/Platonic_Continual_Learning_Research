@@ -1,0 +1,13 @@
+stage,comparison_id,comparison,trainable_state,fairness_control,primary_question,interpretation_rule
+P0,instrument,tiny 32-fact overfit,reader only,0.6B smoke decoder,gradient flow and persistent reload,debug before scientific interpretation
+E1,released_screen,released JEPA vs ordinary embedder,probes only,identical held-out facts,accessible factual details,not causal objective evidence
+E1,controlled_objectives,C1 contrastive vs J1 LeJEPA,same initialized encoder,same facts views exposure and selection,objective-specific exact readout,advance only with interpretable fidelity
+E1,lossy_view_control,J1 vs Jbad,same initialized encoder,same budget declared missing details,effect of view preservation,diagnostic only
+E2,oracle_reader,text vs unchanged vs C1 vs J1,bootstrap reader only,same gold evidence decoder and budgets,new-fact exact answer accuracy,latent feasibility before full stream
+E2,matched_text,adapted text vs latent reader,bootstrap adapters only,comparable supervision parameters tuning,fair text-reading comparison,required for superiority claims
+E2,hybrid_optional,ordinary plus payload vs JEPA plus payload,bootstrap reader only,identical exact payload,incremental latent contribution,no JEPA attribution from payload alone
+E3,fixed_stream,text RAG vs selected latent readers,no neural updates,same mutation policy and records,new facts retention temporal behaviour,score intentionally changed facts separately
+E3,retrieval,BM25 vs dense vs JEPA,frozen,same reader corpus temporal filters,evidence recall and end-to-end accuracy,two-hop requires all support
+E4,drift,no correction vs map vs replay vs reencoding,encoder and declared map only,original frozen reader bootstrap anchors,held-out functional recovery,geometry alone is insufficient
+E5,external_subset,OAKS and FactConsolidation,frozen under declared protocol,declared chronological subset,transfer beyond generated worlds,do not label subset as full leaderboard
+E5,parametric_optional,LoRA vs LoRA replay vs external memory,declared LoRA updates,matched facts report compute,knowledge usable without external memory,separate from frozen-memory claim

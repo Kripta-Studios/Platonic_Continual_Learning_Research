@@ -1,0 +1,94 @@
+# Fill with actual run information. Nulls are intentional; no experiment has been run.
+template_status: unexecuted_template
+run_id: null
+created_at_utc: null
+stage: null
+arm: null
+research_question: null
+primary_contrast: null
+hardware:
+  gpu_name: null
+  vram_total_bytes: null
+  system_ram_total_bytes: null
+  os: null
+  driver_version: null
+  power_limit_watts: null
+software:
+  repository_commit: null
+  dirty_tree: null
+  python: null
+  pytorch: null
+  cuda_runtime: null
+  transformers: null
+  lejepa_implementation_commit: null
+  dependency_lock_sha256: null
+models:
+  decoder_id: Qwen/Qwen3-1.7B
+  decoder_revision: null
+  encoder_id: null
+  encoder_revision: null
+  tokenizer_revision: null
+  pooling: null
+  normalization_state_sha256: null
+seeds:
+  master: null
+  bootstrap: null
+  validation: null
+  pilot_world: null
+  final_world: null
+  optimizer: null
+  bootstrap_statistics: null
+data:
+  generator_commit: null
+  bootstrap_manifest_sha256: null
+  validation_manifest_sha256: null
+  test_manifest_sha256: null
+  entities_disjoint_verified: null
+  critical_field_preservation_verified: null
+training:
+  encoder_updates: null
+  reader_updates: null
+  true_batch_facts: null
+  global_views_per_fact: 2
+  local_views_per_fact: 0
+  reader_microbatch: 1
+  gradient_accumulation: 16
+  max_sequence_tokens: 512
+  optimizer: null
+  learning_rate: null
+  sigreg_weight: null
+  actual_example_presentations: null
+  frozen_parameter_verification: null
+selection:
+  validation_only: true
+  trial_ledger: null
+  checkpoint_selection_rule: null
+  selected_checkpoint_sha256: null
+  final_test_unlocked_at: null
+memory:
+  encoder_version_policy: null
+  map_version_policy: null
+  calibration_anchor_count: null
+  calibration_manifest_sha256: null
+  historical_text_retained: null
+  retrieval_k: null
+  temporal_policy: null
+measurement:
+  train_wall_seconds: null
+  encode_wall_seconds: null
+  map_fit_wall_seconds: null
+  reencode_wall_seconds: null
+  reindex_wall_seconds: null
+  peak_allocated_gpu_bytes: null
+  peak_reserved_gpu_bytes: null
+  peak_process_ram_bytes: null
+  persistent_store_bytes: null
+outcomes:
+  predictions_path: null
+  metrics_path: null
+  confidence_intervals_path: null
+  per_world_results_path: null
+  measured_results_present: false
+deviations: []
+failure_log: []
+interpretation: null

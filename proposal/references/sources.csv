@@ -1,0 +1,41 @@
+reference_number,reference_description,link_label,url,review_date,execution_status
+1,"Huh et al., The Platonic Representation Hypothesis.",Project,https://phillipi.github.io/prh/,2026-12-05,Literature/source review; code not executed
+1,"Huh et al., The Platonic Representation Hypothesis.",paper,https://proceedings.mlr.press/v235/huh24a.html,2026-12-05,Literature/source review; code not executed
+1,"Huh et al., The Platonic Representation Hypothesis.",code,https://github.com/minyoungg/platonic-rep,2026-12-05,Literature/source review; code not executed
+2,"Balestriero and LeCun, Proving and Improving the Platonic Representation Hypothesis with JEPAs.",Paper,https://arxiv.org/html/2610.39302v1,2026-12-05,Literature/source review; code not executed
+2,"Balestriero and LeCun, Proving and Improving the Platonic Representation Hypothesis with JEPAs.",code,https://github.com/galilai-group/prh-proof,2026-12-05,Literature/source review; code not executed
+3,"Balestriero and LeCun, Platonic Reasoning.",Paper,https://arxiv.org/html/2611.41696v1,2026-12-05,Literature/source review; code not executed
+4,Platonic Reasoning release.,Repository,https://github.com/galilai-group/platonic-reasoning,2026-12-05,Literature/source review; code not executed
+4,Platonic Reasoning release.,usage,https://github.com/galilai-group/platonic-reasoning/blob/main/docs/USAGE.md,2026-12-05,Literature/source review; code not executed
+4,Platonic Reasoning release.,loader,https://github.com/galilai-group/platonic-reasoning/blob/main/platonic_reasoning/captioner.py,2026-12-05,Literature/source review; code not executed
+4,Platonic Reasoning release.,base encoder bundle,https://huggingface.co/galilai-group/platonic-captioner-photo/tree/main/text_jepa,2026-12-05,Literature/source review; code not executed
+5,"Gröger et al., Revisiting the Platonic Representation Hypothesis: An Aristotelian View.",Proceedings,https://proceedings.mlr.press/v306/groger26a.html,2026-12-05,Literature/source review; code not executed
+5,"Gröger et al., Revisiting the Platonic Representation Hypothesis: An Aristotelian View.",code,https://github.com/mlbio-epfl/Aristotelian,2026-12-05,Literature/source review; code not executed
+6,"Fallahpour et al., Memorilla: Latent Semantic Memory for LLMs.",Paper,https://arxiv.org/html/2610.21375v3,2026-12-05,Literature/source review; code not executed
+7,Memorilla implementation.,Repository,https://github.com/snap-stanford/memorilla,2026-12-05,Literature/source review; code not executed
+7,Memorilla implementation.,memory module,https://github.com/snap-stanford/memorilla/blob/main/memorilla/memory.py,2026-12-05,Literature/source review; code not executed
+7,Memorilla implementation.,LLM interface,https://github.com/snap-stanford/memorilla/blob/main/memorilla/llm.py,2026-12-05,Literature/source review; code not executed
+8,"Lu et al., Mixture-of-Memories.",Paper,https://arxiv.org/html/2610.25425v1,2026-12-05,Literature/source review; code not executed
+9,"Sui et al., TIMA.",Paper,https://arxiv.org/html/2611.35707v1,2026-12-05,Literature/source review; code not executed
+10,"Lei et al., δ-mem.",Paper,https://arxiv.org/abs/2605.12357,2026-12-05,Literature/source review; code not executed
+11,δ-mem implementation.,Repository,https://github.com/declare-lab/delta-Mem,2026-12-05,Literature/source review; code not executed
+12,"Huang et al., LLM-JEPA.",Paper,https://arxiv.org/abs/2509.14252,2026-12-05,Literature/source review; code not executed
+12,"Huang et al., LLM-JEPA.",code,https://github.com/galilai-group/llm-jepa,2026-12-05,Literature/source review; code not executed
+13,"O'Neill et al., Can a Language Model Learn Facts Continually in Its Weights?",Paper,https://arxiv.org/abs/2607.11020,2026-12-05,Literature/source review; code not executed
+14,"Kim et al., OAKS.",ACL paper,https://aclanthology.org/2026.acl-long.1956/,2026-12-05,Literature/source review; code not executed
+14,"Kim et al., OAKS.",code,https://github.com/kaistAI/OAKS,2026-12-05,Literature/source review; code not executed
+14,"Kim et al., OAKS.",data,https://github.com/adobe-research/OAKS,2026-12-05,Literature/source review; code not executed
+15,"Poikarayil et al., When Retrieval Is Not Enough: Obsolete Facts in Agent Memory.",Paper,https://arxiv.org/abs/2610.36308,2026-12-05,Literature/source review; code not executed
+16,"Hu et al., MemoryAgentBench.",Repository,https://github.com/HUST-AI-HYZ/MemoryAgentBench,2026-12-05,Literature/source review; code not executed
+17,Cartridges.,Paper,https://arxiv.org/abs/2506.06266,2026-12-05,Literature/source review; code not executed
+17,Cartridges.,code,https://github.com/HazyResearch/cartridges,2026-12-05,Literature/source review; code not executed
+18,"Behrouz et al., Language Models Need Sleep.",Paper,https://arxiv.org/abs/2606.03979,2026-12-05,Literature/source review; code not executed
+18,"Behrouz et al., Language Models Need Sleep.",October announcement,https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/,2026-12-05,Literature/source review; code not executed
+19,"Yu et al., TokenMem.",Paper,https://arxiv.org/html/2607.22625v1,2026-12-05,Literature/source review; code not executed
+20,"Park and Cho, Platonic Task Arithmetic.",Code and paper links,https://github.com/jhpark-ai/Platonic-Task-Arithmetic,2026-12-05,Literature/source review; code not executed
+21,Qwen3-1.7B.,Model card,https://huggingface.co/Qwen/Qwen3-1.7B,2026-12-05,Literature/source review; code not executed
+21,Qwen3-1.7B.,configuration,https://huggingface.co/Qwen/Qwen3-1.7B/raw/main/config.json,2026-12-05,Literature/source review; code not executed
+22,PyTorch.,CUDA/Blackwell guidance in 2.12 release notes,https://pytorch.org/blog/pytorch-2-12-release-blog/,2026-12-05,Literature/source review; code not executed
+22,PyTorch.,installation selector,https://docs.pytorch.org/get-started/,2026-12-05,Literature/source review; code not executed
+23,LeJEPA implementation.,Wrapper,https://github.com/galilai-group/platonic-reasoning/blob/main/platonic/lejepa.py,2026-12-05,Literature/source review; code not executed
+23,LeJEPA implementation.,loss implementation,https://github.com/galilai-group/stable-pretraining/blob/main/stable_pretraining/methods/lejepa.py,2026-12-05,Literature/source review; code not executed

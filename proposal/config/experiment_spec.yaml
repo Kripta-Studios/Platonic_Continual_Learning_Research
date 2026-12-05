@@ -1,0 +1,512 @@
+# Research design specification. This is not an executable training configuration.
+# All proposed thresholds must be locked before final evaluation.
+specification:
+  title: "Platonic representations for continual factual memory"
+  version: "0.1.0-design"
+  as_of_date: "2026-12-05"
+  status: "proposed; no experimental results"
+  executable_training_harness: false
+  research_question: >-
+    Can a fact-preserving JEPA representation improve exact factual access,
+    transfer, or the accuracy-compute frontier of a frozen small language model
+    whose external memory receives new facts over time?
+  claim_scope:
+    primary: "Continual acquisition of externally stored facts by the complete system."
+    excluded_without_further_evidence:
+      - "New facts have been learned permanently in the frozen LLM weights."
+      - "Representational alignment alone guarantees exact factual decoding."
+      - "Fewer decoder input tokens guarantee less total storage or lower latency."
+      - "A loss-function effect has been established by comparing unmatched pretrained encoders."
+
+hardware:
+  target_gpu: "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  available_vram_gb: 12
+  system_ram_gb: 32
+  confirm_actual_device_before_running: true
+  concurrent_gpu_training_jobs: 1
+  reserve_vram_for_runtime_and_display_gb: 1.5
+  estimated_memory_is_not_a_measurement: true
+  runtime_policy:
+    cuda: "Use a current official PyTorch wheel supporting Blackwell/sm120."
+    pin_after_smoke_test: true
+    record_driver_and_cuda_runtime: true
+    do_not_assume_desktop_5070_ti_specifications: true
+    prefer_bf16_initially: true
+    optional_quantization:
+      enabled_initially: false
+      method: "bitsandbytes NF4 with BF16 compute, only if needed and supported"
+      require_separate_quantization_ablation: true
+  timing_policy:
+    measure_representative_steps_before_scheduling: true
+    hardware_smoke_train_batches: 100
+    no_promised_wall_clock_duration: true
+    record_warmup_and_thermal_conditions: true
+
+models:
+  decoder_smoke:
+    model_id: "Qwen/Qwen3-0.6B"
+    weights_frozen: true
+    dtype: "bfloat16"
+    hidden_size: 1024
+    thinking_enabled: false
+  decoder_main:
+    model_id: "Qwen/Qwen3-1.7B"
+    weights_frozen: true
+    dtype: "bfloat16"
+    hidden_size: 2048
+    layers: 28
+    query_heads: 16
+    kv_heads: 8
+    head_dim: 128
+    thinking_enabled: false
+    revision: null
+    revision_policy: "Resolve and record immutable revision before data collection."
+  released_jepa_screen:
+    release_name: "captioner-photo"
+    model_id: "galilai-group/platonic-captioner-photo"
+    revision: null
+    subfolder: "text_jepa"
+    parameter_count_approximate: 109000000
+    purpose: "Screening and reproduction-informed feasibility only."
+    provenance_action: "The repository ID and text_jepa subfolder were verified against author source code; resolve and record an immutable model revision before execution."
+    supports_causal_claim_about_loss: false
+  ordinary_embedding_screen:
+    model_id: "sentence-transformers/all-mpnet-base-v2"
+    purpose: "Ordinary semantic-embedding baseline for screening."
+    weights_frozen: true
+    supports_causal_claim_about_loss: false
+  controlled_encoder_initialization:
+    model_id: "google-bert/bert-base-uncased"
+    revision: null
+    feature_dimension: 768
+    identical_starting_weights_across_loss_arms: true
+    record_pooling_and_normalization: true
+    use_case_insensitive_synthetic_identifiers: true
+  optional_decoder_replication:
+    model_id: "Qwen/Qwen3.5-2B"
+    enabled_initially: false
+    caveat: "Hybrid attention architecture introduces an additional implementation variable."
+
+hypotheses:
+  H1_fidelity:
+    claim: "Fact-preserving JEPA retains accessible exact details on unseen entities and bindings."
+    primary_contrast: "Fact-preserving JEPA versus same-initialization contrastive training with identical views."
+    controls: ["unchanged encoder", "lossy-view JEPA", "exact-detail hard negatives"]
+  H2_reader_transfer:
+    claim: "A bootstrap-trained reader can use new facts without neural updates at insertion time."
+    retrieval_for_isolation: "oracle"
+    requirement: "Held-out stream identities and factual bindings are unavailable during interface training; complete output strings are additionally held out in the novel-string condition."
+  H3_continual_memory:
+    claim: "The system can ingest inserts, replacements, and retractions while retaining unchanged facts."
+    neural_weights_frozen_during_primary_stream: true
+    evaluate_current_and_historical_truth_separately: true
+  H4_efficiency:
+    claim: "Latent evidence can achieve a useful accuracy-latency tradeoff against identical text evidence."
+    account_for_ingest_retrieval_prefill_and_generation: true
+    account_for_all_stored_bytes: true
+  H5_drift:
+    claim: "A small anchor-based correction can reduce reader degradation after encoder updates."
+    prerequisite: "Understand the frozen-encoder system before testing adaptation."
+
+data:
+  type: "Synthetic, executable world generator with versioned factual truth."
+  bootstrap:
+    fact_count: 20000
+    qa_count: 50000
+    use: "Encoder views and reader supervision under separately recorded exposure budgets."
+  validation:
+    fact_count: 2000
+    qa_count: null
+    qa_count_policy: "Declare before model selection and record the generated count."
+    use: "Hyperparameters, early stopping, abstention thresholds, and pilot gates."
+  partitions:
+    disjoint_between_bootstrap_validation_and_final:
+      - "entities"
+      - "worlds"
+      - "surface-form templates"
+    distinct_evaluation_conditions:
+      - "Novel entity-value bindings with a familiar value distribution."
+      - "Entirely unseen output strings using familiar characters/subtokens."
+      - "New relation semantics, only in a separately labeled extension with supplied definitions."
+    future_test_access_during_selection: false
+    final_test_generation_and_access:
+      policy: "Freeze generators, seeds, splits, and analysis before unlocking final-world outcomes."
+      no_training_on_final_answers: true
+      no_view_search_on_final_examples: true
+      no_map_selection_on_final_pairs: true
+  fact_families:
+    - "Categorical values and randomly assigned opaque codes"
+    - "Exact integers and decimal values"
+    - "Units and quantities"
+    - "Directed relations and role swaps"
+    - "Negation"
+    - "Versioned temporal facts"
+  critical_details:
+    - "subject identity"
+    - "object identity"
+    - "relation direction"
+    - "exact value"
+    - "unit"
+    - "negation"
+    - "validity interval"
+  views:
+    fact_preserving:
+      preserve_all_critical_details: true
+      global_views_per_fact: 2
+      local_views_per_fact: 0
+      downstream_span_cropping_allowed: false
+      downstream_token_masking_or_deletion_allowed: false
+      count_both_global_sequences_in_memory_budget: true
+      use_global_only_lejepa_wrapper: true
+      methods: ["template paraphrase", "active/passive alternation", "irrelevant-context variation"]
+      verify_with_generator_truth: true
+      critical_detail_truncation_allowed: false
+    lossy_optional:
+      enabled_initially: false
+      purpose: "Negative control for invariance that suppresses factual distinctions."
+      label_which_details_are_removed: true
+    hard_negatives:
+      - "one-digit value changes"
+      - "decimal-place changes"
+      - "subject/object swaps"
+      - "negation reversal"
+      - "near-identical entity names"
+      - "current versus superseded versions"
+  leakage_controls:
+    random_values_independent_of_entity_names: true
+    no_answer_in_record_ids_filenames_or_routing_metadata: true
+    same_questions_and_truth_across_methods: true
+    final_unique_output_strings_not_seen_in_bootstrap: true
+    duplicate_and_paraphrase_split_audit: true
+
+stream:
+  initial_facts: 1000
+  episodes: 10
+  events_per_episode: 1000
+  episode_event_counts:
+    insert: 750
+    replace: 200
+    retract: 50
+  protected_initial_retention_facts: 200
+  protected_facts_excluded_from: ["replace", "retract"]
+  timestamps: "Logical event timestamps with deterministic ordering."
+  replacement_semantics: "Close the prior validity interval and add the new value."
+  retraction_semantics: "Close active validity; current answer becomes unknown unless another valid record exists."
+  historical_versions_retained: true
+  apply_same_mutation_policy_to_all_memory_baselines: true
+  true_neural_updates_after_bootstrap_in_primary_stream: 0
+  stream_learning_claim: "External memory acquisition; not parametric LLM learning."
+  evaluation:
+    queries_per_episode: 256
+    final_queries_total: 3000
+    final_direct_new_fact_queries: 2000
+    final_direct_unique_subject_clusters: 2000
+    final_diagnostic_queries: 1000
+    query_types: ["current", "historical", "unchanged", "unknown_or_retracted", "two_hop"]
+    planning_limits_configurable_before_final_lock: true
+    automatic_statistical_power_claim: false
+    no_counting_paraphrases_as_independent_subjects: true
+
+controlled_encoder_arms:
+  common:
+    initialization: "models.controlled_encoder_initialization"
+    identical_view_dataset_and_exposure_order: true
+    identical_input_length_and_true_batch_budget: true
+    record_trainable_parameters_and_training_flops_proxy: true
+    hard_negative_record_exposures_matched_across_objectives: true
+    extra_negative_mining_and_forward_pass_costs_reported: true
+  arms:
+    unchanged:
+      objective: "none"
+      encoder_updates: 0
+      interpretation: "Cheaper frozen baseline; not a compute-matched training treatment."
+    lejepa_fact_preserving:
+      objective: "LeJEPA predictive/view-agreement objective with SIGReg anti-collapse regularization."
+      views: "fact_preserving"
+      implementation_pin: null
+    contrastive_fact_preserving:
+      objective: "Contrastive objective on the same positive views and declared hard negatives."
+      views: "fact_preserving"
+      require_equal_data_and_selection_budget: true
+    lejepa_lossy_optional:
+      enabled_initially: false
+      objective: "Same LeJEPA implementation with explicitly lossy views."
+    lejepa_exact_head_optional:
+      enabled_initially: false
+      objective: "LeJEPA plus supervised reconstruction of exact factual fields."
+    contrastive_exact_head_optional:
+      enabled_initially: false
+      objective: "Contrastive training plus the identical supervised exact-field head."
+      same_head_capacity_labels_and_loss_search_budget: true
+
+encoder_training:
+  pilot_optimizer_steps: 800
+  true_microbatch_facts: 64
+  max_input_tokens: 64
+  oom_fallback_true_microbatch_facts: 32
+  oom_fallback_policy: >-
+    If batch 64 fails, use batch 32 for every compared training objective,
+    retune SIGReg only on validation, and report the changed condition.
+  accumulation_is_not_a_substitute_for_regularizer_batch_statistics: true
+  sigreg_weight:
+    starting_value: "Pinned library default; record the resolved numeric value."
+    resolved_numeric_value: null
+    invent_default_value: false
+  hyperparameter_selection:
+    dataset: "validation only"
+    equal_trial_budget_across_comparators: true
+    record_every_trial: true
+  cache_embeddings_after_encoder_selection: true
+  joint_encoder_decoder_training_initially: false
+
+reader:
+  kind: "Shared per-fact latent prefix projector"
+  main_dimensions: [768, 512, 16384]
+  activation: "GELU"
+  output_tokens_per_fact: 8
+  output_hidden_size: 2048
+  biases: true
+  main_trainable_parameter_count: 8798720
+  smoke_output_hidden_size: 1024
+  use_same_projector_capacity_and_budget_per_main_arm: true
+  decoder_parameters_require_grad: false
+  decoder_forward_autograd_enabled_during_projector_training: true
+  never_wrap_training_decoder_forward_in_no_grad: true
+  pure_latent_branch:
+    source_text_visible_to_decoder: false
+    exact_answer_metadata_visible_to_decoder: false
+    common_prompt_and_question_text_allowed: true
+  hybrid_branch:
+    enabled_initially: false
+    exact_payload_visible_to_decoder: true
+    mandatory_control: "Ordinary embedding/retrieval method with the same exact payload."
+    interpretation: "Exact payload performance alone does not establish a JEPA benefit."
+  optional_capacity_ablation:
+    tokens_per_fact: [4, 8, 16]
+    enabled_initially: false
+  optional_fixed_reader:
+    enabled_initially: false
+    learned_queries: 16
+    hidden_size: 512
+    mechanism: "Cross-attention resampler over retrieved fact latents."
+    caveat: "Adds a different compression bottleneck; evaluate after per-fact projection."
+
+reader_training:
+  microbatch: 1
+  gradient_accumulation_steps: 16
+  maximum_sequence_tokens: 512
+  pilot_optimizer_updates: 800
+  confirmation_maximum_optimizer_updates: 3000
+  evaluation_interval_updates: 200
+  early_stopping_patience_evaluations: 3
+  early_stopping_metric: "Validation macro exact answer accuracy under oracle retrieval."
+  early_stopping_checkpoint_selection_uses_final_test: false
+  labels: "Answer tokens only; record any auxiliary reconstruction losses separately."
+  activation_checkpointing_if_needed: true
+  checkpointing_preference: "Nonreentrant; verify nonzero gradients into the projector."
+  optimizer_and_learning_rate:
+    resolved_values: null
+    policy: "Choose on validation, record exact values, and match the search budget across arms."
+
+generation:
+  deterministic_primary_evaluation: true
+  do_sample: false
+  max_new_tokens_direct: 16
+  max_new_tokens_two_hop: 32
+  thinking_enabled: false
+  same_prompt_and_parser_across_arms: true
+  inspect_output_truncation_rate: true
+  truncation_rate_must_not_be_silently_counted_as_model_reasoning_failure: true
+
+retrieval:
+  first_stage: "Oracle evidence, identical across methods."
+  end_to_end_methods: ["lexical retrieval", "ordinary dense retrieval", "JEPA-based retrieval"]
+  k_values: [1, 4, 8]
+  common_candidate_corpus: true
+  common_temporal_filters: true
+  entity_oracle_routing_allowed_only_in_labeled_oracle_diagnostic: true
+  report_recall_all_required_evidence_for_two_hop: true
+  exact_payload_control_required_when_payload_used: true
+  encode_at_ingest_and_cache: true
+  cache_projected_decoder_prefix_for_every_fact: false
+
+drift_experiment:
+  enabled_only_after_frozen_system_is_understood: true
+  anchor_counts: [10, 30, 100, 300, 1000]
+  initial_anchor_count: 300
+  map_types: ["orthogonal Procrustes", "ridge regression"]
+  conditions:
+    - "frozen encoder and frozen index"
+    - "updated encoder with stale stored latents and no correction"
+    - "updated encoder with anchor-derived correction"
+    - "updated encoder with full historical reencoding"
+  anchors_from_bootstrap_only_in_primary_condition: true
+  held_out_anchors_for_evaluation: true
+  record_rank_and_regularization: true
+  rank_warning: >-
+    A centered fit using n anchor pairs has at most n-1 independent anchor
+    directions. Ten anchors do not identify an unconstrained 768-dimensional map.
+  no_test_pairs_for_map_selection: true
+  count_all_additional_paired_supervision: true
+  record_reencoding_bytes_and_wall_time: true
+
+baselines:
+  mandatory:
+    - "Frozen decoder without external memory"
+    - "Frozen decoder with identical oracle evidence as text"
+    - "Text-side prefix or PEFT adapter trained on the same bootstrap QA and frozen before the stream, with comparable parameter and tuning budget"
+    - "Ordinary text RAG with matched retrieval budget"
+    - "Unchanged encoder plus the same trained projector"
+    - "Same-initialization contrastive encoder plus the same projector"
+    - "Fact-preserving LeJEPA encoder plus the same projector"
+    - "Random or shuffled latent correspondence negative control"
+  conditional:
+    - "Ordinary retrieval plus exact payload whenever the JEPA hybrid receives exact payload"
+    - "Lossy-view JEPA to distinguish objective effects from view design"
+    - "Matched exact-field heads for both JEPA and contrastive training"
+  optional_parametric_baseline:
+    enabled_initially: false
+    method: "LoRA updates on the same declared factual stream and rehearsal budget"
+    report_additional_training_compute_and_replay_storage: true
+
+metrics:
+  primary:
+    name: "Macro exact answer accuracy on newly inserted facts with the frozen decoder"
+    macro_groups: "Predeclared fact families, with declared weights."
+    oracle_and_end_to_end_reported_separately: true
+  factual:
+    - "Exact answer accuracy by fact family"
+    - "Accuracy on entirely unseen output strings"
+    - "Current-value accuracy"
+    - "Obsolete-answer rate"
+    - "Historical as-of accuracy"
+    - "False-answer rate on unknown and retracted facts"
+    - "Two-hop exact answer accuracy"
+    - "Unchanged-fact retention"
+  forgetting_definition: >-
+    Compare post-stream accuracy with each cohort's prior best accuracy only
+    for facts whose truth has not intentionally changed. Report protected
+    retention-cohort degradation separately from revised-fact behavior.
+  exact_scoring:
+    executable_ground_truth: true
+    normalization: "Predeclare whitespace/canonical unit normalization; preserve meaningful digits and negation."
+    llm_judge_is_primary_metric: false
+    semantic_similarity_is_primary_metric: false
+  representation:
+    - "Exact-fact retrieval and hard-negative discrimination"
+    - "Linear and modest nonlinear readout accuracy"
+    - "Permutation-calibrated neighborhood agreement"
+    - "Effective rank and collapse diagnostics"
+    - "Held-out alignment error"
+  retrieval:
+    - "Recall at k"
+    - "All-required-evidence recall for multihop queries"
+    - "Answer accuracy conditional on successful evidence retrieval"
+  efficiency:
+    - "Encoder ingest seconds per 1000 mutations"
+    - "Retrieval latency"
+    - "Decoder prefill latency"
+    - "Output generation latency and token count"
+    - "Total query latency, including cold and warm conditions"
+    - "Peak allocated GPU bytes"
+    - "Peak reserved GPU bytes"
+    - "Peak host RAM"
+    - "Total bytes per fact, including indexes, payloads, and metadata"
+  calibration:
+    - "Selective accuracy versus coverage under validation-chosen abstention thresholds"
+  diagnostics:
+    - "Decoder-weight identity before and after each frozen-stream experiment"
+    - "Nonzero projector gradients and zero decoder-parameter gradients"
+    - "Output truncation rate"
+    - "No-memory locality behavior on unrelated questions"
+
+statistics:
+  pilot_independent_worlds: 1
+  finalist_independent_worlds: 5
+  proposed_seed_values: [7, 17, 29, 43, 71]
+  seed_namespace_policy: >-
+    Derive separate bootstrap, validation, pilot-world, final-world, and
+    optimizer seeds from the recorded master seed. Reusing an integer must
+    never regenerate a pilot world as a final test world.
+  pair_same_worlds_questions_and_truth_across_methods: true
+  final_confidence_level: 0.95
+  interval_method: "Paired hierarchical bootstrap over independent runs/worlds and subject clusters."
+  bootstrap_resamples: 10000
+  report_seed_level_results: true
+  paraphrases_are_not_independent_observations: true
+  uncertainty_with_five_runs_must_be_acknowledged: true
+  lock_primary_contrast_before_final_evaluation: true
+  exploratory_subgroup_comparisons_labeled: true
+  sample_counts_are_planning_limits_not_power_guarantees: true
+  refine_power_estimate_using_pilot_error_disagreement_only: true
+
+proposed_decision_gates:
+  status: "Proposed practical thresholds; predeclare before final testing."
+  specificity_gain:
+    practical_accuracy_improvement_percentage_points: 3.0
+    require_paired_confidence_interval_excludes_zero: true
+    require_matched_initialization_views_reader_and_selection_budget: true
+  efficiency_noninferiority:
+    lower_bound_accuracy_difference_percentage_points_greater_than: -2.0
+    maximum_latency_ratio_to_text_baseline: 0.75
+    include_ingest_cost_or_report_update_query_amortization: true
+  frozen_stream_retention:
+    maximum_protected_fact_degradation_percentage_points: 2.0
+    uncertainty_policy: >-
+      Report a paired confidence interval. With only 200 protected facts per
+      world, a small observed degradation is not proof of noninferiority;
+      label the result inconclusive when the interval is too wide.
+  stopping_rules:
+    - "If a 32-fact overfit fails, debug the interface before scientific interpretation."
+    - "If exact fidelity fails under oracle evidence, do not launch the long stream experiment."
+    - "If JEPA matches ordinary compression without a useful cost benefit, report that null result."
+    - "If only the exact-payload hybrid succeeds, attribute exact transmission to the payload unless controlled evidence shows more."
+    - "Do not scale the decoder merely to conceal a demonstrable representation bottleneck."
+
+stages:
+  - id: "P0"
+    name: "Hardware and implementation correctness"
+    actions: ["verify device and dependencies", "32-fact overfit", "gradient checks", "100-batch timing and memory smoke"]
+  - id: "E1"
+    name: "Representation fidelity"
+    actions: ["screen released encoders", "controlled same-initialization objectives", "hard-negative and exact-field probes"]
+  - id: "E2"
+    name: "Oracle-evidence reader"
+    actions: ["train matched projectors", "evaluate future identities and strings", "compare identical text evidence"]
+  - id: "E3"
+    name: "Frozen stream and retrieval"
+    actions: ["execute versioned mutations", "evaluate current and historical truth", "measure retrieval and total cost"]
+  - id: "E4"
+    name: "Encoder drift"
+    actions: ["adapt encoder separately", "compare correction maps and stale index", "measure full reencoding reference"]
+  - id: "E5"
+    name: "External validation"
+    actions: ["consider OAKS", "consider MemoryAgentBench", "consider optional LoRA baseline"]
+    prerequisite: "A reproducible, interpretable synthetic-world result."
+    audit_dataset_task_fit_contamination_and_license_first: true
+
+provenance:
+  record_for_every_run:
+    - "run_id, git commit, dirty-tree status, and exact configuration hash"
+    - "model repository IDs and immutable checkpoint revisions"
+    - "tokenizer revisions and pooling/normalization definitions"
+    - "PyTorch, Transformers, CUDA runtime, driver, and optional bitsandbytes versions"
+    - "JEPA/SIGReg implementation commit and resolved regularizer parameters"
+    - "all random seeds and generated-world checksums"
+    - "bootstrap, validation, and test membership hashes"
+    - "view-generator version and exact critical-detail checks"
+    - "training exposures, optimizer steps, and all hyperparameter trials"
+    - "paired supervision counts for every map and reader"
+    - "event log, truth versions, retrieval results, predictions, and parser outputs"
+    - "allocated/reserved GPU memory, host RAM, and timing methodology"
+    - "early stopping history and selected checkpoint"
+    - "failed runs, OOM events, and deviations from the locked protocol"
+  source_urls:
+    paper: "https://arxiv.org/abs/2611.41696"
+    qwen_main_config: "https://huggingface.co/Qwen/Qwen3-1.7B/raw/main/config.json"
+    qwen_smoke_config: "https://huggingface.co/Qwen/Qwen3-0.6B/raw/main/config.json"
+    pytorch_installation: "https://docs.pytorch.org/get-started/"
+    pytorch_blackwell_guidance: "https://pytorch.org/blog/pytorch-2-12-release-blog/"
+    bitsandbytes_support: "https://huggingface.co/docs/bitsandbytes/installation"
+    gpu_specifications: "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+  results_available: false

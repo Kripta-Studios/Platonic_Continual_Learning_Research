@@ -1,0 +1,83 @@
+{
+  "title": "Platonic representations for continual factual learning",
+  "package_version": "1.0",
+  "review_date": "2026-12-05",
+  "status": "Research, experimental design and implementation blueprint; no experimental results or training framework",
+  "target_hardware": {
+    "gpu": "RTX 5070 Ti Laptop GPU",
+    "vram_gb": 12,
+    "host_ram_gb": 32
+  },
+  "markdown_file_count": 8,
+  "approximate_markdown_word_count": 18343,
+  "reference_link_rows": 40,
+  "comparison_rows": 12,
+  "hash_scope": "All content files listed below; manifest and checksums excluded to avoid circular hashing",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6595,
+      "sha256": "556abd1438019ee32e859095eb44dccca27c6b47f4e798d58e9665c9ac243aae"
+    },
+    {
+      "path": "config/experiment_spec.yaml",
+      "bytes": 23460,
+      "sha256": "95e7961d204989bcd031468a29c40d24a3427bde45c2fb5d0d14edc0bc2b6f16"
+    },
+    {
+      "path": "docs/00_research_protocol.md",
+      "bytes": 45936,
+      "sha256": "3bd406577c7943f9284d36676007bf95890b23c92f8f161c6d83eff691c3d491"
+    },
+    {
+      "path": "docs/01_literature_and_code.md",
+      "bytes": 16332,
+      "sha256": "af911a0d5bfc483d0b0935ede85a9a3870b84586a2e23dffd70756b8a084fb92"
+    },
+    {
+      "path": "docs/02_architecture_and_hypotheses.md",
+      "bytes": 16258,
+      "sha256": "1d2e18f3f4861286eb93f7a31513535beb7c6887c4918de52345ccaa6a7ded51"
+    },
+    {
+      "path": "docs/03_data_and_experiments.md",
+      "bytes": 13581,
+      "sha256": "7f2646e44bc575c31c1b9340d517ced4869a16fdd30ef2942b66e235d4653d4e"
+    },
+    {
+      "path": "docs/04_evaluation_and_interpretation.md",
+      "bytes": 12753,
+      "sha256": "cc45918340abcd7b350e060aa1a58c4fe56a643a86dbe58f133fa39cdeaebfde"
+    },
+    {
+      "path": "docs/05_hardware_and_runbook.md",
+      "bytes": 13174,
+      "sha256": "8bc252b4bd5b4e96ab15ad58d2f031c11d27f7769e2dfc1fd3c936b6a8b27ad2"
+    },
+    {
+      "path": "docs/06_implementation_and_reproducibility.md",
+      "bytes": 9113,
+      "sha256": "4af3bee515cd24b3de80aea4ac07c1af0b2419673049f39f40bdb7c843fb9b42"
+    },
+    {
+      "path": "references/sources.csv",
+      "bytes": 6335,
+      "sha256": "f3dcda7b83a3990d966e799886870170aacbf920572015fade385527a93444aa"
+    },
+    {
+      "path": "templates/experiment_matrix.csv",
+      "bytes": 2149,
+      "sha256": "b8dc5455135e56c5449855fcbb08e200eae6fe24f7337a8f5b9863db59924a0e"
+    },
+    {
+      "path": "templates/prediction_record.json",
+      "bytes": 921,
+      "sha256": "bc68179be0cb5e9b0852bb1bf5eeff4d8b83a41a0f13842aa80a87456a91a0e5"
+    },
+    {
+      "path": "templates/run_manifest.yaml",
+      "bytes": 2314,
+      "sha256": "4ec493d0a735229a31c2ca5cda6c6a66edb82a2522b1edabdaab31703301c179"
+    }
+  ]
+}
