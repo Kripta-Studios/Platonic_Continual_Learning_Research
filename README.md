@@ -2,6 +2,8 @@
 
 Can a frozen language model recover the exact value of a newly written fact after thousands of memory updates? This repository implements a versioned factual store, temporal retrieval, frozen Qwen readers, and a validation search over the positive examples used to train four JEPA encoders.
 
+**Documentación en español.** La [memoria técnica del estudio](docs/MEMORIA_TECNICA.md) describe la arquitectura, qué se entrenó y cuándo, los resultados por experimento, sus límites y cómo comprobarlos desde el repositorio.
+
 ## Continual memory after 10,000 mutations
 
 With the subject and writing template known, exhaustive comparison recovered 20/20 synthetic code answers from the same native MPNet payloads that Qwen read with zero exact matches. A learned iterative reader recovered 14/20 with 64 candidate evaluations. Tested on three unseen writing templates for 64 new subjects, it recovered 4/192, compared with 1/192 for fixed edits. Canonical JEPA yielded 12/20 with the learned iterative reader and 1/192 under the unseen templates. [Council experiments and interpretation in Spanish](docs/RESULTADOS_CONSEJO.md) · [Independent audit](docs/COUNCIL_EXECUTION_AUDIT.md)
