@@ -1,0 +1,2706 @@
+{
+  "method": "bm25",
+  "seconds": 16.658575200002815,
+  "cells": [
+    {
+      "panel": "bootstrap",
+      "family": "protected",
+      "k": 1,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "bootstrap",
+      "family": "protected",
+      "k": 4,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "bootstrap",
+      "family": "protected",
+      "k": 8,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "episode-01",
+      "family": "current",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-01",
+      "family": "current",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-01",
+      "family": "current",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-01",
+      "family": "historical",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-01",
+      "family": "historical",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-01",
+      "family": "historical",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-01",
+      "family": "replaced",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-01",
+      "family": "replaced",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-01",
+      "family": "replaced",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-01",
+      "family": "retracted",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "retracted",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "retracted",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "never-observed",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "never-observed",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "never-observed",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "future-before-insert",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "future-before-insert",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "future-before-insert",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "two-hop",
+      "k": 1,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "two-hop",
+      "k": 4,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "two-hop",
+      "k": 8,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-01",
+      "family": "protected",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-01",
+      "family": "protected",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-01",
+      "family": "protected",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "current",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "current",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "current",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "historical",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "historical",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "historical",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "replaced",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "replaced",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "replaced",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "retracted",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "retracted",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "retracted",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "never-observed",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "never-observed",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "never-observed",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "future-before-insert",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "future-before-insert",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "future-before-insert",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "two-hop",
+      "k": 1,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "two-hop",
+      "k": 4,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "two-hop",
+      "k": 8,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-02",
+      "family": "protected",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "protected",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-02",
+      "family": "protected",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "current",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "current",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "current",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "historical",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "historical",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "historical",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "replaced",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "replaced",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "replaced",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "retracted",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "retracted",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "retracted",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "never-observed",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "never-observed",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "never-observed",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "future-before-insert",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "future-before-insert",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "future-before-insert",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "two-hop",
+      "k": 1,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "two-hop",
+      "k": 4,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "two-hop",
+      "k": 8,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-03",
+      "family": "protected",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "protected",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-03",
+      "family": "protected",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "current",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "current",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "current",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "historical",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "historical",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "historical",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "replaced",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "replaced",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "replaced",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "retracted",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "retracted",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "retracted",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "never-observed",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "never-observed",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "never-observed",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "future-before-insert",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "future-before-insert",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "future-before-insert",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "two-hop",
+      "k": 1,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "two-hop",
+      "k": 4,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "two-hop",
+      "k": 8,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-04",
+      "family": "protected",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "protected",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-04",
+      "family": "protected",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "current",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "current",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "current",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "historical",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "historical",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "historical",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "replaced",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "replaced",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "replaced",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "retracted",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "retracted",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "retracted",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "never-observed",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "never-observed",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "never-observed",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "future-before-insert",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "future-before-insert",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "future-before-insert",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "two-hop",
+      "k": 1,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "two-hop",
+      "k": 4,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "two-hop",
+      "k": 8,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-05",
+      "family": "protected",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "protected",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-05",
+      "family": "protected",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "current",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "current",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "current",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "historical",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "historical",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "historical",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "replaced",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "replaced",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "replaced",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "retracted",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "retracted",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "retracted",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "never-observed",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "never-observed",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "never-observed",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "future-before-insert",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "future-before-insert",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "future-before-insert",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "two-hop",
+      "k": 1,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "two-hop",
+      "k": 4,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "two-hop",
+      "k": 8,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-06",
+      "family": "protected",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "protected",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-06",
+      "family": "protected",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "current",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "current",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "current",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "historical",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "historical",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "historical",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "replaced",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "replaced",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "replaced",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "retracted",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "retracted",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "retracted",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "never-observed",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "never-observed",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "never-observed",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "future-before-insert",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "future-before-insert",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "future-before-insert",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "two-hop",
+      "k": 1,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "two-hop",
+      "k": 4,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "two-hop",
+      "k": 8,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-07",
+      "family": "protected",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "protected",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-07",
+      "family": "protected",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "current",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "current",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "current",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "historical",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "historical",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "historical",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "replaced",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "replaced",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "replaced",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "retracted",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "retracted",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "retracted",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "never-observed",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "never-observed",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "never-observed",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "future-before-insert",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "future-before-insert",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "future-before-insert",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "two-hop",
+      "k": 1,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "two-hop",
+      "k": 4,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "two-hop",
+      "k": 8,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-08",
+      "family": "protected",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "protected",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-08",
+      "family": "protected",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "current",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "current",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "current",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "historical",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "historical",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "historical",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "replaced",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "replaced",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "replaced",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "retracted",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "retracted",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "retracted",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "never-observed",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "never-observed",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "never-observed",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "future-before-insert",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "future-before-insert",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "future-before-insert",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "two-hop",
+      "k": 1,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "two-hop",
+      "k": 4,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "two-hop",
+      "k": 8,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-09",
+      "family": "protected",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "protected",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-09",
+      "family": "protected",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "current",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "current",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "current",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "historical",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "historical",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "historical",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "replaced",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "replaced",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "replaced",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "retracted",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "retracted",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "retracted",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "never-observed",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "never-observed",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "never-observed",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "future-before-insert",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "future-before-insert",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "future-before-insert",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "two-hop",
+      "k": 1,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "two-hop",
+      "k": 4,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "two-hop",
+      "k": 8,
+      "questions": 32,
+      "exact": 0,
+      "with_support": 32,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "episode-10",
+      "family": "protected",
+      "k": 1,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "protected",
+      "k": 4,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "episode-10",
+      "family": "protected",
+      "k": 8,
+      "questions": 32,
+      "exact": 32,
+      "with_support": 32,
+      "all_support": 32,
+      "exact_with_all_support": 32
+    },
+    {
+      "panel": "final",
+      "family": "new-direct",
+      "k": 1,
+      "questions": 2000,
+      "exact": 2000,
+      "with_support": 2000,
+      "all_support": 2000,
+      "exact_with_all_support": 2000
+    },
+    {
+      "panel": "final",
+      "family": "new-direct",
+      "k": 4,
+      "questions": 2000,
+      "exact": 2000,
+      "with_support": 2000,
+      "all_support": 2000,
+      "exact_with_all_support": 2000
+    },
+    {
+      "panel": "final",
+      "family": "new-direct",
+      "k": 8,
+      "questions": 2000,
+      "exact": 2000,
+      "with_support": 2000,
+      "all_support": 2000,
+      "exact_with_all_support": 2000
+    },
+    {
+      "panel": "final",
+      "family": "current",
+      "k": 1,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "final",
+      "family": "current",
+      "k": 4,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "final",
+      "family": "current",
+      "k": 8,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "final",
+      "family": "historical",
+      "k": 1,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "final",
+      "family": "historical",
+      "k": 4,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "final",
+      "family": "historical",
+      "k": 8,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "final",
+      "family": "replaced",
+      "k": 1,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "final",
+      "family": "replaced",
+      "k": 4,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "final",
+      "family": "replaced",
+      "k": 8,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "final",
+      "family": "retracted",
+      "k": 1,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "retracted",
+      "k": 4,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "retracted",
+      "k": 8,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "never-observed",
+      "k": 1,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "never-observed",
+      "k": 4,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "never-observed",
+      "k": 8,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "future-before-insert",
+      "k": 1,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "future-before-insert",
+      "k": 4,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "future-before-insert",
+      "k": 8,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 0,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "two-hop",
+      "k": 1,
+      "questions": 125,
+      "exact": 0,
+      "with_support": 125,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "two-hop",
+      "k": 4,
+      "questions": 125,
+      "exact": 0,
+      "with_support": 125,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "two-hop",
+      "k": 8,
+      "questions": 125,
+      "exact": 0,
+      "with_support": 125,
+      "all_support": 0,
+      "exact_with_all_support": 0
+    },
+    {
+      "panel": "final",
+      "family": "protected",
+      "k": 1,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "final",
+      "family": "protected",
+      "k": 4,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    },
+    {
+      "panel": "final",
+      "family": "protected",
+      "k": 8,
+      "questions": 125,
+      "exact": 125,
+      "with_support": 125,
+      "all_support": 125,
+      "exact_with_all_support": 125
+    }
+  ]
+}

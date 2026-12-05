@@ -12,7 +12,8 @@ $env:HF_HUB_OFFLINE = '1'
 & $py -m unittest discover -s tests -v
 & $py -m pcl.e1 --out runs/e1
 & $py -m pcl.reader --stage p0 --out runs/p0
-& $py -m pcl.reader --stage e2 --p0 runs/p0 --out runs/e2
+& $py -m pcl.reader --stage p0 --conditioning center-rms --out runs/p0-calibrated
+& $py -m pcl.reader --stage e2 --p0 runs/p0-calibrated --out runs/e2
 & $py -m pcl.stream --seed 20261205 --partition pilot --output runs/stream
 ```
 

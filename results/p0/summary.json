@@ -1,0 +1,81 @@
+{
+  "stage": "p0",
+  "arms": {
+    "jepa": {
+      "updates": 100,
+      "presentations": 800,
+      "evaluation_history": [
+        {
+          "step": 25,
+          "exact": 4
+        },
+        {
+          "step": 50,
+          "exact": 13
+        },
+        {
+          "step": 75,
+          "exact": 13
+        },
+        {
+          "step": 100,
+          "exact": 21
+        }
+      ],
+      "trainable_parameters": 2302208,
+      "nonzero_projector_gradient": true,
+      "decoder_gradients_absent": true,
+      "projector_sha256": "3c3920a0747f43770b50ec56f8657c7eb1e9452e171cf2120d1456f3e7b9a0e8",
+      "shuffle_changes_all_vectors": true,
+      "deranged_exact": 11,
+      "passed": false,
+      "reload_predictions_identical": true
+    },
+    "mpnet": {
+      "updates": 50,
+      "presentations": 400,
+      "evaluation_history": [
+        {
+          "step": 25,
+          "exact": 19
+        },
+        {
+          "step": 50,
+          "exact": 32
+        }
+      ],
+      "trainable_parameters": 2302208,
+      "nonzero_projector_gradient": true,
+      "decoder_gradients_absent": true,
+      "projector_sha256": "3120f0a6a20bc78595c4b8458dafc06d453cb57e5d2a01405ba732273632bcf4",
+      "shuffle_changes_all_vectors": true,
+      "deranged_exact": 0,
+      "passed": true,
+      "reload_predictions_identical": true
+    }
+  },
+  "text_exact": 32,
+  "empty_exact": 0,
+  "control_n": 32,
+  "decoder_sha256_after": "3713f4c18955d0297dee4cd6beae6cc50bc67a3a41cd3620357ab0e7a805abbb",
+  "decoder_unchanged": true,
+  "artifact_sha256": {
+    "empty-predictions.jsonl": "d7adb65040e4c82cfeae4663d00218f88d9e0a49c989e02120f40474477c871a",
+    "facts.jsonl": "96b9ad1941d229604047ff6816d9dde9ef8f32aceb78b5c860aa69198faa9ae2",
+    "jepa-deranged.jsonl": "a2d467599ff3f4a61147fe65ff6247cb1ac6b9bab08f767ca4feece7bf451608",
+    "jepa-projector.pt": "3c3920a0747f43770b50ec56f8657c7eb1e9452e171cf2120d1456f3e7b9a0e8",
+    "jepa-step100.jsonl": "70883fb2cce8d552fedfc95988c30e3883faac803e5fd1402f6a29448817631e",
+    "jepa-step25.jsonl": "add03d5f01778820e6a4eb21067a9d348cd5e5ef4cac55cfc818ae19bf2b8567",
+    "jepa-step50.jsonl": "afcb86ac70c747472e60e329f8acada5b1e4d327f32eae3c4f2bbf69c849c804",
+    "jepa-step75.jsonl": "7f48e212696f97b79e156f93ad6884b05c42b91c59937db0da0f748541aa4f59",
+    "jepa-training.jsonl": "7ac6434a2e8b912194f6d1b3e54821f8820bc795b5961b313411623a62a5bf24",
+    "jepa-vectors.pt": "c20286b37682d85bc1df0e4e47406b29aeac29a49eef176d647b7638ab385da5",
+    "mpnet-deranged.jsonl": "b67867242c3570533c5c792a68755acd8eb62a144f335dc6b43bf8c28c417581",
+    "mpnet-projector.pt": "3120f0a6a20bc78595c4b8458dafc06d453cb57e5d2a01405ba732273632bcf4",
+    "mpnet-step25.jsonl": "ef89b8e84958b198b31457b863cd4598a92a4b05d49be1f97ed43d02374e569a",
+    "mpnet-step50.jsonl": "d10694b9a3ab748c7189036a6c753fa235b7bb7c16fb1b7c901d8b8dda9e07a6",
+    "mpnet-training.jsonl": "9eba3f6c57df1528b16dd157796b700d1b70f6f38f31fd293e06040fae0ff8a2",
+    "mpnet-vectors.pt": "96d5e5bce4b6a8cb0e5f4268b2fa9415b734939803fe7ec7ae3bc9975b212c05",
+    "text-predictions.jsonl": "44c928b7413909ffdba5c8fb89b6e7b4c062bee036959beeb40081bef51144ea"
+  }
+}
