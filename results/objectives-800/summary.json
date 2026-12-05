@@ -1,0 +1,140 @@
+{
+  "arms": {
+    "C0": {
+      "accuracy": 0.504296875,
+      "by_order": {
+        "same": 0.534375,
+        "reversed": 0.47421875
+      },
+      "by_family": {
+        "category": 0.5546875,
+        "integer": 0.4609375,
+        "opaque_code": 0.4984375,
+        "effective_date": 0.503125
+      },
+      "training": {
+        "arm": "C0",
+        "seed": 7,
+        "steps": 0,
+        "batch": 64,
+        "sequences_per_update": 128,
+        "input_checkpoint": "text_jepa",
+        "input_sha256": "cd3463497f3eafa013641602a8768d8fc964c1d11bf8d0c5be7c37e8d7b2e02e",
+        "output_representation": "final encoder CLS before projection head",
+        "torch": "2.11.0+cu128",
+        "elapsed_s": 1.1980584999982966,
+        "peak_reserved_bytes": 0
+      },
+      "weights_sha256": "9b53aee225a56aec1339e011cb2fd53ce34b88f17b56a070d02b12f9722d83c8"
+    },
+    "C1": {
+      "accuracy": 0.507421875,
+      "by_order": {
+        "same": 0.6453125,
+        "reversed": 0.36953125
+      },
+      "by_family": {
+        "category": 0.553125,
+        "integer": 0.4625,
+        "opaque_code": 0.5234375,
+        "effective_date": 0.490625
+      },
+      "training": {
+        "arm": "C1",
+        "seed": 7,
+        "steps": 800,
+        "batch": 64,
+        "sequences_per_update": 128,
+        "input_checkpoint": "text_jepa",
+        "input_sha256": "cd3463497f3eafa013641602a8768d8fc964c1d11bf8d0c5be7c37e8d7b2e02e",
+        "output_representation": "final encoder CLS before projection head",
+        "torch": "2.11.0+cu128",
+        "elapsed_s": 322.70315839999967,
+        "peak_reserved_bytes": 2837446656
+      },
+      "weights_sha256": "5b4618855e5a600d48704747217cdc2a2507eb3a00e484825150f172709f4349"
+    },
+    "J1": {
+      "accuracy": 0.49609375,
+      "by_order": {
+        "same": 0.52109375,
+        "reversed": 0.47109375
+      },
+      "by_family": {
+        "category": 0.484375,
+        "integer": 0.4640625,
+        "opaque_code": 0.50625,
+        "effective_date": 0.5296875
+      },
+      "training": {
+        "arm": "J1",
+        "seed": 7,
+        "steps": 800,
+        "batch": 64,
+        "sequences_per_update": 128,
+        "input_checkpoint": "text_jepa",
+        "input_sha256": "cd3463497f3eafa013641602a8768d8fc964c1d11bf8d0c5be7c37e8d7b2e02e",
+        "output_representation": "final encoder CLS before projection head",
+        "torch": "2.11.0+cu128",
+        "elapsed_s": 295.236155300001,
+        "peak_reserved_bytes": 2841640960
+      },
+      "weights_sha256": "cd8b9c8251d484d90e9c7320b74ca250091a2d6476c58ac505e3ba0deff14ec8"
+    },
+    "Jbad": {
+      "accuracy": 0.494921875,
+      "by_order": {
+        "same": 0.51875,
+        "reversed": 0.47109375
+      },
+      "by_family": {
+        "category": 0.4796875,
+        "integer": 0.4703125,
+        "opaque_code": 0.5140625,
+        "effective_date": 0.515625
+      },
+      "training": {
+        "arm": "Jbad",
+        "seed": 7,
+        "steps": 800,
+        "batch": 64,
+        "sequences_per_update": 128,
+        "input_checkpoint": "text_jepa",
+        "input_sha256": "cd3463497f3eafa013641602a8768d8fc964c1d11bf8d0c5be7c37e8d7b2e02e",
+        "output_representation": "final encoder CLS before projection head",
+        "torch": "2.11.0+cu128",
+        "elapsed_s": 246.17700460000196,
+        "peak_reserved_bytes": 2841640960
+      },
+      "weights_sha256": "384995ae1e0051518880c7091cca9d896930daed0d7fcf01990db3615af9e466"
+    }
+  },
+  "J1_minus_C1": {
+    "difference": -0.011328125,
+    "ci95": [
+      -0.05234375,
+      0.027734375
+    ],
+    "by_world": [
+      -0.001953125,
+      0.02734375,
+      0.013671875,
+      -0.0703125,
+      -0.025390625
+    ]
+  },
+  "J1_minus_Jbad": {
+    "difference": 0.001171875,
+    "ci95": [
+      -0.0234375,
+      0.026171875
+    ],
+    "by_world": [
+      0.0078125,
+      -0.001953125,
+      -0.02734375,
+      -0.005859375,
+      0.033203125
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "decoder": {
+    "release": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "subdirectory": "",
+    "config_sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197"
+  },
+  "encoder": {
+    "release": "sentence-transformers/all-mpnet-base-v2",
+    "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "subdirectory": "",
+    "config_sha256": "d46a3e04ded82bba22528424480697d394eeda6a27484e08c5bb2bdf5906cfa0"
+  },
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "dtype": "torch.bfloat16",
+  "microbatch": 1,
+  "accumulation": 16,
+  "warmup_microbatches": 16,
+  "timed_microbatches": 96,
+  "optimizer_updates": 7,
+  "mean_microbatch_s": 0.721849015625215,
+  "median_microbatch_s": 0.6800182000006316,
+  "reader_parameters": 4407552,
+  "decoder_gradients_absent": true,
+  "peak_allocated_bytes": 3682061312,
+  "peak_reserved_bytes": 3716153344,
+  "max_sampled_training_process_rss": 2274086912,
+  "generation": {
+    "text": {
+      "queries": 16,
+      "mean_seconds": 0.5509517437503746,
+      "mean_input_positions": 55
+    },
+    "latent": {
+      "queries": 16,
+      "mean_seconds": 0.5861759249996794,
+      "mean_input_positions": 54
+    }
+  },
+  "scope": "Hardware diagnostic on short calibration examples; no held-out 1.7B QA score."
+}

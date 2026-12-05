@@ -15,7 +15,11 @@ Both readers followed familiar color values better with intact evidence than wit
 
 ![Factual discrimination across eight field types and exact answers from frozen Qwen](results/factual_fidelity.png)
 
+A separate same-initialization screen adapted BERT on 20,000 bootstrap facts. At 800 updates, fact-preserving LeJEPA scored 49.61% and contrastive training scored 50.74% on 2,560 lexical-balanced assignment tests. The paired difference was −1.13 percentage points (95% interval −5.23 to +2.77), below the proposed three-point improvement at its upper limit. [Matched-objective results](results/objectives-800/summary.json)
+
 ## Reproduce the pilot
+
+To write a fact, query the frozen reader, retract a record or query an earlier version, use the [local memory CLI](docs/USAGE.md). It stores evidence and a compact vector in SQLite and passes only the selected vector and question into the latent reader.
 
 The experiments load already available local snapshots and make no network requests for weights. On the study workstation use the neighboring environment verified in [the runtime guide](docs/RUNTIME.md). Elsewhere, supply a compatible PyTorch environment with transformers, huggingface-hub, scikit-learn, threadpoolctl and NumPy. Matplotlib is needed only for the figure. Use the same revisions for direct replication. Local checkpoint directories can be supplied through `PCL_JEPA` (the `text_jepa` subfolder), `PCL_MPNET` and `PCL_QWEN`. Otherwise the loaders resolve existing snapshots from the Hugging Face cache.
 

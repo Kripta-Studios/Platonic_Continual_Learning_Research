@@ -1,0 +1,12 @@
+{
+  "scope": "Serving-path replay of the first published E2 color record in a fresh local SQLite file",
+  "e2_record": "EC000-v0",
+  "arm": "mpnet",
+  "device": "cuda",
+  "separate_process_per_command": true,
+  "write": {"status": "written", "tick": 1},
+  "ask": {"status": "unverified", "tick": 1, "completion": "green", "truncated": false},
+  "retract": {"status": "retracted", "tick": 2},
+  "subsequent_ask": {"status": "no_active_record"}
+}
+

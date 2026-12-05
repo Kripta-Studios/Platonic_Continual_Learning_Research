@@ -14,6 +14,17 @@ On 2,560 fresh two-subject triplets the true and false candidate statements cont
 
 Clause order mattered. When the candidate mentioned the two subjects in reference order, MPNet scored 61.56%. When their order was reversed it scored 42.34%. The corresponding JEPA scores were 53.44% and 47.42%. A high E1 score therefore supplies little evidence that a pooled vector can correctly assign multiple values to their owners. [Balanced two-binding records and results](../results/binding_swap)
 
+## Does a matched LeJEPA objective help?
+
+All arms started from the identical released JEPA-pretrained BERT checkpoint. They used the same 20,000 bootstrap facts, minibatch order, architecture and encoder learning rate. C1 adapted with a symmetric contrastive loss, J1 with a LeJEPA-style loss on two complete views, and Jbad with the same loss after removing the value from view B. We scored the final encoder CLS vectors on the same lexical-balanced two-binding task. C0 is the unchanged reference.
+
+| Optimizer updates | C0 | C1 | J1 | Jbad | J1 minus C1, percentage points (paired 95% interval) |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 100 | 50.43% | 50.59% | 50.82% | 50.61% | +0.23 [−2.97, +3.48] |
+| 800 | 50.43% | 50.74% | 49.61% | 49.49% | −1.13 [−5.23, +2.77] |
+
+At 800 updates the upper confidence limit was below the proposed three-point practical advantage for J1. The interval still admits a practically important disadvantage. It conditions on these trained encoders, one optimizer seed and this generator. J1 minus Jbad was +0.12 points [−2.34, +2.62]. All four pooled scores stayed close to chance, with substantial order sensitivity in the contrastive arm (64.53% preserved order, 36.95% reversed). The original initialization had already undergone JEPA pretraining, and this trial measured discrimination rather than downstream reader accuracy. [100-update evidence](../results/objectives) · [800-update evidence](../results/objectives-800) · [Budget decision](OBJECTIVE_BUDGET.md)
+
 ## Calibrating the reader
 
 Qwen3-0.6B correctly generated 32/32 calibration colors with the fact in text and 0/32 with empty evidence. The first projector on raw JEPA vectors reached 21/32 in 100 updates. MPNet reached 32/32 in 50. The matched repair subtracted the training-vector mean and scaled each representation to the same global root-mean-square magnitude before the projector. Both reached the calibration threshold after 75 updates on the 32 training facts: JEPA scored 30/32, MPNet 32/32. Both scored 0/32 with wrong-value donor vectors. Fresh processes reproduced every predicted token. The decoder weight digest remained unchanged. This establishes that the instrument can fit a small dataset. The held-out transfer measurement uses separate subjects, new projectors and conditioning statistics fit on bootstrap data. [Calibration runs](../results/p0)
@@ -56,4 +67,6 @@ Across all 12 OAKS-BABI streams, 1,224 questions contributed 77,770 adjacent ann
 ## Resource interpretation
 
 The 1,024 factual sentences in the E2 cache occupy 36,336 UTF-8 bytes before framing, or 35.48 bytes per record. A compact 768-component BF16 vector needs 1,536 bytes per record, 43.3 times this short-sentence payload. Retaining source evidence, indexes and versions adds to storage. The published caches preserve FP32 encoder outputs for reproduction, whereas the writable store implements BF16 payloads. Eight positions per fact reach the decoder in the latent condition. This token budget and the storage calculation do not measure end-to-end inference cost. No arm reached the matched-accuracy profiling gate.
+
+A separate hardware diagnostic ran frozen Qwen3-1.7B in BF16 on the RTX 5070 Ti Laptop GPU. After 16 warm-up microbatches, 96 short-context microbatches took a mean of 0.722 seconds each (median 0.680), at batch one with accumulation 16. The decoder phase, including generation, peaked at 3.46 GiB reserved by PyTorch. Training updated the 4,407,552-parameter projector and left decoder gradients absent. These measurements establish that the larger decoder can run this short-record workload locally. The held-out QA scores above belong to the 0.6B reader. [Hardware measurements and microbatch trace](../results/hardware-1.7b)
 
