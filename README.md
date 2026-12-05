@@ -4,9 +4,15 @@ Can a frozen language model recover the exact value of a newly written fact afte
 
 ## Continual memory after 10,000 mutations
 
-The research council recommends a short pooled-vector readout diagnostic, an external OAKS-B temporal evaluation, and a conditional return to cross-encoder alignment. The four-position contextual reader recovered 200/200 four-digit answers on the full synthetic stream, including 19 with leading zeros. Each four-position payload occupies 6,144 bytes and uses known digit boundaries at ingestion. The two-byte typed control also recovered every queried value. The global-vector dictionary and iterative-reader comparisons are pending. [Council decision in Spanish](docs/CONSEJO_INVESTIGACION.md) · [Raw positional results](results/slot_stream/report.json)
+With the subject and writing template known, exhaustive comparison recovered 20/20 synthetic code answers from the same native MPNet payloads that Qwen read with zero exact matches. A learned iterative reader recovered 14/20 with 64 candidate evaluations. Tested on three unseen writing templates for 64 new subjects, it recovered 4/192, compared with 1/192 for fixed edits. Canonical JEPA yielded 12/20 with the learned iterative reader and 1/192 under the unseen templates. [Council experiments and interpretation in Spanish](docs/RESULTADOS_CONSEJO.md) · [Independent audit](docs/COUNCIL_EXECUTION_AUDIT.md)
+
+The four-position contextual reader recovered 200/200 four-digit answers on the full synthetic stream, including 19 with leading zeros. Each four-position payload occupies 6,144 bytes and uses known digit boundaries at ingestion. The two-byte typed control also recovered every queried value. [Council decision](docs/CONSEJO_INVESTIGACION.md) · [Raw positional results](results/slot_stream/report.json)
 
 Starting from 1,000 records, the system ingested 7,500 insertions, 2,000 replacements and 500 retractions. A question-driven lexical retriever recovered all 400 answerable records and rejected all 240 empty lookups in the sampled panel. With the retrieved text, frozen Qwen answered 400/400. With a single pooled MPNet vector, it answered 197/200 colors and 0/200 four-digit codes. The panel includes protected old facts and historical versions. Each question provides the exact unit identifier. [Research findings in Spanish](docs/CONTINUAL_FINDINGS_ES.md) · [Per-episode results](docs/FROZEN_STREAM.md) · [Training-view protocol](docs/TRAINED_VIEW_SEARCH.md) · [Reproduction](docs/REPRODUCE_TRAINED_STREAM.md)
+
+## External temporal evaluation
+
+On an external, change-enriched OAKS-B panel covering eight previously unseen streams, the frozen decoder answered 26/128 with retrieved text, 16/128 with global latent prefixes and 16/128 with hybrid evidence. On the first query after a labeled change the counts were 8/32, 3/32 and 4/32. In 18 transitions the shared retriever supplied identical inputs on both sides of different gold answers. The hybrid failed the accuracy and latency criteria relative to text. [External experiment](docs/OAKS_PILOT.md) · [Evidence audit](docs/OAKS_SUPPORT_AUDIT.md)
 
 ## Initial oracle-reader pilot
 

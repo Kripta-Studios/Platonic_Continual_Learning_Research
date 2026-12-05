@@ -1,0 +1,653 @@
+{
+  "seed": 45172,
+  "lane": "jepa/canonical",
+  "subjects": 64,
+  "device": "cuda",
+  "budgets": [
+    16,
+    32,
+    64
+  ],
+  "batch_size": 96,
+  "fit_seconds": 2.6855469000001904,
+  "encoder": {
+    "release": "galilai-group/platonic-captioner-photo",
+    "revision": "c93499dfd07fc19c03469074216d9ae26f409f39",
+    "subdirectory": "text_jepa",
+    "config_sha256": "0f09cd12b0080d1161d4f958d32dc6700be5f08767dd38a11417560001d79d14"
+  },
+  "implementation_sha256": {
+    "heldout_inversion.py": "4aba4c643edcf8553017f77d2c1a3054bcc56ded5ac84b6aca7c75ad1a3caed0",
+    "iterative_inversion.py": "d9d8da34a594a2ea11dc5095d6932db1d30d39e1ed3ecb5e9061a44198a6f8ed",
+    "global_inversion.py": "797017db2215a1520b5dbd579071da3288ac9e028169e2d9d8b6f06a22d38668"
+  },
+  "source_sha256": {
+    "e2": "6d7ed9b2f5d967408134ec622bb49f8ac4effb4d5482db0488d16712d0e7e202",
+    "stream": {
+      "events.jsonl.gz": "1006eb9f61d9068c439c288a41a3a355562fe06bce16826495bba026fb8319f4",
+      "predictions.jsonl.gz": "e361a793a6e51fa140276ebacaa01110f4b29482ff46f3acbe8722bf1328f726",
+      "questions.jsonl.gz": "4803f752aefebf5d1ed9974c8a69b831d518042e08bee7facf8b03d4dee9e459",
+      "ranked.jsonl.gz": "891040d5c3357078361542cb71fb7158c8925f799baa6ca1a963dd7b16529b71"
+    },
+    "view_search": "b72dd0530f0b4e30f3931cf03adfd932b50c8b421d6070b2540a743644077d83"
+  },
+  "target_payloads_sha256_in_query_order": {
+    "subject-fronted": "a3bb543e4f1abe3f547d46ba321b89323c966fb36837590a2ab94bfa85181e05",
+    "possessive": "e06659b98dc1e78bcf43a74b7226b339f325782622ddbc73189898822a178978",
+    "field-label": "86a86b3b143f4697fde0a8f836068603a35ebf2434b8c8870520f717361cf6e3"
+  },
+  "design_sha256": "092eae89b78e4258869e0c6334e48babfc4b5ae94a4b68ee28e43f5457372f2e",
+  "prediction_archive_sha256": "969d51f513299f74954f700d75940b42824b03936c57a10adb023ec558a4dc81",
+  "costs": {
+    "subject-fronted": {
+      "positional-probe": {
+        "physical_hypotheses": 0,
+        "encoder_batches": 0,
+        "candidate_scores": 0,
+        "elapsed_seconds": 0.0024006000021472573,
+        "mean_batched_elapsed_seconds_per_question": 3.7509375033550896e-05
+      },
+      "edits": {
+        "physical_hypotheses": 4096,
+        "encoder_batches": 44,
+        "candidate_scores": 4096,
+        "elapsed_seconds": 4.85119670000131,
+        "encode_seconds": 4.069203999999445,
+        "by_budget": {
+          "16": {
+            "physical_hypotheses": 1024,
+            "encoder_batches": 11,
+            "elapsed_seconds": 1.6968305999980657,
+            "encode_seconds": 1.0296473999987938
+          },
+          "32": {
+            "physical_hypotheses": 2048,
+            "encoder_batches": 22,
+            "elapsed_seconds": 2.7534056000004057,
+            "encode_seconds": 2.035189000001992
+          },
+          "64": {
+            "physical_hypotheses": 4096,
+            "encoder_batches": 44,
+            "elapsed_seconds": 4.851023899995198,
+            "encode_seconds": 4.069203999999445
+          }
+        },
+        "mean_batched_elapsed_seconds_per_question": 0.07579994843752047
+      },
+      "learned-correction": {
+        "physical_hypotheses": 4096,
+        "encoder_batches": 44,
+        "candidate_scores": 4096,
+        "elapsed_seconds": 5.60746410000138,
+        "encode_seconds": 4.3977689999956056,
+        "by_budget": {
+          "16": {
+            "physical_hypotheses": 1024,
+            "encoder_batches": 11,
+            "elapsed_seconds": 1.782850999996299,
+            "encode_seconds": 1.105781999998726
+          },
+          "32": {
+            "physical_hypotheses": 2048,
+            "encoder_batches": 22,
+            "elapsed_seconds": 3.216699199998402,
+            "encode_seconds": 2.269009499999811
+          },
+          "64": {
+            "physical_hypotheses": 4096,
+            "encoder_batches": 44,
+            "elapsed_seconds": 5.607294299996283,
+            "encode_seconds": 4.3977689999956056
+          }
+        },
+        "mean_batched_elapsed_seconds_per_question": 0.08761662656252156
+      }
+    },
+    "possessive": {
+      "positional-probe": {
+        "physical_hypotheses": 0,
+        "encoder_batches": 0,
+        "candidate_scores": 0,
+        "elapsed_seconds": 0.0013919000048190355,
+        "mean_batched_elapsed_seconds_per_question": 2.174843757529743e-05
+      },
+      "edits": {
+        "physical_hypotheses": 4096,
+        "encoder_batches": 44,
+        "candidate_scores": 4096,
+        "elapsed_seconds": 5.208911299996544,
+        "encode_seconds": 4.497544499994547,
+        "by_budget": {
+          "16": {
+            "physical_hypotheses": 1024,
+            "encoder_batches": 11,
+            "elapsed_seconds": 1.7728904999967199,
+            "encode_seconds": 1.154801500000758
+          },
+          "32": {
+            "physical_hypotheses": 2048,
+            "encoder_batches": 22,
+            "elapsed_seconds": 2.936599799999385,
+            "encode_seconds": 2.282394800000475
+          },
+          "64": {
+            "physical_hypotheses": 4096,
+            "encoder_batches": 44,
+            "elapsed_seconds": 5.208761000001687,
+            "encode_seconds": 4.497544499994547
+          }
+        },
+        "mean_batched_elapsed_seconds_per_question": 0.081389239062446
+      },
+      "learned-correction": {
+        "physical_hypotheses": 4096,
+        "encoder_batches": 44,
+        "candidate_scores": 4096,
+        "elapsed_seconds": 5.431609899998875,
+        "encode_seconds": 4.309441099991091,
+        "by_budget": {
+          "16": {
+            "physical_hypotheses": 1024,
+            "encoder_batches": 11,
+            "elapsed_seconds": 1.6122334999963641,
+            "encode_seconds": 1.0453625999944052
+          },
+          "32": {
+            "physical_hypotheses": 2048,
+            "encoder_batches": 22,
+            "elapsed_seconds": 2.9654883999974118,
+            "encode_seconds": 2.1371420999930706
+          },
+          "64": {
+            "physical_hypotheses": 4096,
+            "encoder_batches": 44,
+            "elapsed_seconds": 5.431432500001392,
+            "encode_seconds": 4.309441099991091
+          }
+        },
+        "mean_batched_elapsed_seconds_per_question": 0.08486890468748243
+      }
+    },
+    "field-label": {
+      "positional-probe": {
+        "physical_hypotheses": 0,
+        "encoder_batches": 0,
+        "candidate_scores": 0,
+        "elapsed_seconds": 0.0017408999992767349,
+        "mean_batched_elapsed_seconds_per_question": 2.7201562488698983e-05
+      },
+      "edits": {
+        "physical_hypotheses": 4096,
+        "encoder_batches": 44,
+        "candidate_scores": 4096,
+        "elapsed_seconds": 5.155375099995581,
+        "encode_seconds": 4.500416099996073,
+        "by_budget": {
+          "16": {
+            "physical_hypotheses": 1024,
+            "encoder_batches": 11,
+            "elapsed_seconds": 1.6789746999929775,
+            "encode_seconds": 1.1125373999966541
+          },
+          "32": {
+            "physical_hypotheses": 2048,
+            "encoder_batches": 22,
+            "elapsed_seconds": 2.8449731999935466,
+            "encode_seconds": 2.2455180999968434
+          },
+          "64": {
+            "physical_hypotheses": 4096,
+            "encoder_batches": 44,
+            "elapsed_seconds": 5.155195999999705,
+            "encode_seconds": 4.500416099996073
+          }
+        },
+        "mean_batched_elapsed_seconds_per_question": 0.08055273593743095
+      },
+      "learned-correction": {
+        "physical_hypotheses": 4096,
+        "encoder_batches": 44,
+        "candidate_scores": 4096,
+        "elapsed_seconds": 6.133254500004114,
+        "encode_seconds": 5.044953800002986,
+        "by_budget": {
+          "16": {
+            "physical_hypotheses": 1024,
+            "encoder_batches": 11,
+            "elapsed_seconds": 1.7406794000053196,
+            "encode_seconds": 1.1469402000002447
+          },
+          "32": {
+            "physical_hypotheses": 2048,
+            "encoder_batches": 22,
+            "elapsed_seconds": 3.339169100006984,
+            "encode_seconds": 2.5083671000029426
+          },
+          "64": {
+            "physical_hypotheses": 4096,
+            "encoder_batches": 44,
+            "elapsed_seconds": 6.133087700000033,
+            "encode_seconds": 5.044953800002986
+          }
+        },
+        "mean_batched_elapsed_seconds_per_question": 0.09583210156256428
+      }
+    }
+  },
+  "summary": {
+    "subject-fronted/positional-probe/0/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "subject-fronted/positional-probe/0/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "all/positional-probe/0/any": {
+      "n": 192,
+      "correct": 0
+    },
+    "all/positional-probe/0/other": {
+      "n": 96,
+      "correct": 0
+    },
+    "subject-fronted/positional-probe/0/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "all/positional-probe/0/leading-zero": {
+      "n": 96,
+      "correct": 0
+    },
+    "subject-fronted/edits/16/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "subject-fronted/edits/16/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "all/edits/16/any": {
+      "n": 192,
+      "correct": 1
+    },
+    "all/edits/16/other": {
+      "n": 96,
+      "correct": 1
+    },
+    "subject-fronted/edits/32/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "subject-fronted/edits/32/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "all/edits/32/any": {
+      "n": 192,
+      "correct": 0
+    },
+    "all/edits/32/other": {
+      "n": 96,
+      "correct": 0
+    },
+    "subject-fronted/edits/64/any": {
+      "n": 64,
+      "correct": 1
+    },
+    "subject-fronted/edits/64/other": {
+      "n": 32,
+      "correct": 1
+    },
+    "all/edits/64/any": {
+      "n": 192,
+      "correct": 1
+    },
+    "all/edits/64/other": {
+      "n": 96,
+      "correct": 1
+    },
+    "subject-fronted/edits/16/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "all/edits/16/leading-zero": {
+      "n": 96,
+      "correct": 0
+    },
+    "subject-fronted/edits/32/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "all/edits/32/leading-zero": {
+      "n": 96,
+      "correct": 0
+    },
+    "subject-fronted/edits/64/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "all/edits/64/leading-zero": {
+      "n": 96,
+      "correct": 0
+    },
+    "subject-fronted/learned-correction/16/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "subject-fronted/learned-correction/16/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "all/learned-correction/16/any": {
+      "n": 192,
+      "correct": 1
+    },
+    "all/learned-correction/16/other": {
+      "n": 96,
+      "correct": 1
+    },
+    "subject-fronted/learned-correction/32/any": {
+      "n": 64,
+      "correct": 1
+    },
+    "subject-fronted/learned-correction/32/other": {
+      "n": 32,
+      "correct": 1
+    },
+    "all/learned-correction/32/any": {
+      "n": 192,
+      "correct": 1
+    },
+    "all/learned-correction/32/other": {
+      "n": 96,
+      "correct": 1
+    },
+    "subject-fronted/learned-correction/64/any": {
+      "n": 64,
+      "correct": 1
+    },
+    "subject-fronted/learned-correction/64/other": {
+      "n": 32,
+      "correct": 1
+    },
+    "all/learned-correction/64/any": {
+      "n": 192,
+      "correct": 1
+    },
+    "all/learned-correction/64/other": {
+      "n": 96,
+      "correct": 1
+    },
+    "subject-fronted/learned-correction/16/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "all/learned-correction/16/leading-zero": {
+      "n": 96,
+      "correct": 0
+    },
+    "subject-fronted/learned-correction/32/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "all/learned-correction/32/leading-zero": {
+      "n": 96,
+      "correct": 0
+    },
+    "subject-fronted/learned-correction/64/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "all/learned-correction/64/leading-zero": {
+      "n": 96,
+      "correct": 0
+    },
+    "possessive/positional-probe/0/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "possessive/positional-probe/0/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/positional-probe/0/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/edits/16/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "possessive/edits/16/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/edits/32/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "possessive/edits/32/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/edits/64/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "possessive/edits/64/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/edits/16/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/edits/32/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/edits/64/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/learned-correction/16/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "possessive/learned-correction/16/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/learned-correction/32/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "possessive/learned-correction/32/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/learned-correction/64/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "possessive/learned-correction/64/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/learned-correction/16/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/learned-correction/32/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "possessive/learned-correction/64/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/positional-probe/0/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "field-label/positional-probe/0/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/positional-probe/0/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/edits/16/any": {
+      "n": 64,
+      "correct": 1
+    },
+    "field-label/edits/16/other": {
+      "n": 32,
+      "correct": 1
+    },
+    "field-label/edits/32/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "field-label/edits/32/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/edits/64/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "field-label/edits/64/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/edits/16/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/edits/32/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/edits/64/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/learned-correction/16/any": {
+      "n": 64,
+      "correct": 1
+    },
+    "field-label/learned-correction/16/other": {
+      "n": 32,
+      "correct": 1
+    },
+    "field-label/learned-correction/32/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "field-label/learned-correction/32/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/learned-correction/64/any": {
+      "n": 64,
+      "correct": 0
+    },
+    "field-label/learned-correction/64/other": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/learned-correction/16/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/learned-correction/32/leading-zero": {
+      "n": 32,
+      "correct": 0
+    },
+    "field-label/learned-correction/64/leading-zero": {
+      "n": 32,
+      "correct": 0
+    }
+  },
+  "gate": {
+    "contrasts": {
+      "positional-probe": {
+        "subjects": 64,
+        "difference": 0.005208333333333333,
+        "paired_subject_bootstrap_95": [
+          0.0,
+          0.015625
+        ]
+      },
+      "edits": {
+        "subjects": 64,
+        "difference": 0.0,
+        "paired_subject_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "per_template": {
+      "subject-fronted": {
+        "positional-probe": {
+          "subjects": 64,
+          "difference": 0.015625,
+          "paired_subject_bootstrap_95": [
+            0.0,
+            0.046875
+          ]
+        },
+        "edits": {
+          "subjects": 64,
+          "difference": 0.0,
+          "paired_subject_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "possessive": {
+        "positional-probe": {
+          "subjects": 64,
+          "difference": 0.0,
+          "paired_subject_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "edits": {
+          "subjects": 64,
+          "difference": 0.0,
+          "paired_subject_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "field-label": {
+        "positional-probe": {
+          "subjects": 64,
+          "difference": 0.0,
+          "paired_subject_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "edits": {
+          "subjects": 64,
+          "difference": 0.0,
+          "paired_subject_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "pass": false
+  }
+}

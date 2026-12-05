@@ -1,0 +1,57 @@
+{
+  "text": {
+    "n": 32,
+    "correct_before_and_after": 1,
+    "correct_all_three": 1
+  },
+  "text/same-input": {
+    "n": 18,
+    "correct_before_and_after": 0,
+    "correct_all_three": 0
+  },
+  "latent": {
+    "n": 32,
+    "correct_before_and_after": 0,
+    "correct_all_three": 0
+  },
+  "latent/same-input": {
+    "n": 18,
+    "correct_before_and_after": 0,
+    "correct_all_three": 0
+  },
+  "hybrid": {
+    "n": 32,
+    "correct_before_and_after": 0,
+    "correct_all_three": 0
+  },
+  "hybrid/same-input": {
+    "n": 18,
+    "correct_before_and_after": 0,
+    "correct_all_three": 0
+  },
+  "empty": {
+    "n": 32,
+    "correct_before_and_after": 0,
+    "correct_all_three": 0
+  },
+  "empty/same-input": {
+    "n": 32,
+    "correct_before_and_after": 0,
+    "correct_all_three": 0
+  },
+  "text/different-input": {
+    "n": 14,
+    "correct_before_and_after": 1,
+    "correct_all_three": 1
+  },
+  "latent/different-input": {
+    "n": 14,
+    "correct_before_and_after": 0,
+    "correct_all_three": 0
+  },
+  "hybrid/different-input": {
+    "n": 14,
+    "correct_before_and_after": 0,
+    "correct_all_three": 0
+  }
+}

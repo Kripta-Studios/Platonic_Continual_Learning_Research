@@ -1,0 +1,68 @@
+{
+  "subjects": {
+    "device-fs799e9c65": "value-first-leading-zero",
+    "device-fs9fdad1e6": "value-first-leading-zero",
+    "device-fs03b5f4e1": "value-first-other",
+    "device-fs0911a0f0": "value-first-other",
+    "device-fs1bba006b": "multiple-written-versions",
+    "device-fs67ca6f8c": "multiple-written-versions",
+    "device-fs00d6365b": "multiple-written-versions",
+    "device-fs23ff7809": "multiple-written-versions",
+    "device-fs096a8a93": "other-canonical",
+    "device-fs0f221904": "other-canonical",
+    "device-fs0fc85237": "other-canonical",
+    "device-fs1b74b041": "other-canonical"
+  },
+  "query_ids": {
+    "mpnet/native": [
+      "36a225d2e9c0160e2d01",
+      "648c1cda757548a21cf8",
+      "ff7b110d7a8fc1db237d",
+      "a4f57ec2e958ba3ecf8b",
+      "43e99e04d82c16fe67b1",
+      "5afa44b751829f71da9e",
+      "9ff1d5aec69d0512d03b",
+      "2249af3515165916dc41",
+      "93008e2ae9408253b639",
+      "126bd8b44d45a0167aa4",
+      "2482ecf4ebb6b3c4c639",
+      "3db20d3c63b4903435cb",
+      "dc030b361a22ba182a74",
+      "93405163eae8c0ea241b",
+      "b376deafeaca960dc284",
+      "56e5037f488676c47c1a",
+      "411481d201c0825a137a",
+      "d2fb7abfe723fc6338db",
+      "3aad769b3aeb0e2fcdd5",
+      "66bd3b9c396ee579ef2c"
+    ],
+    "jepa/canonical": [
+      "36a225d2e9c0160e2d01",
+      "648c1cda757548a21cf8",
+      "ff7b110d7a8fc1db237d",
+      "a4f57ec2e958ba3ecf8b",
+      "43e99e04d82c16fe67b1",
+      "5afa44b751829f71da9e",
+      "9ff1d5aec69d0512d03b",
+      "2249af3515165916dc41",
+      "93008e2ae9408253b639",
+      "126bd8b44d45a0167aa4",
+      "2482ecf4ebb6b3c4c639",
+      "3db20d3c63b4903435cb",
+      "dc030b361a22ba182a74",
+      "93405163eae8c0ea241b",
+      "b376deafeaca960dc284",
+      "56e5037f488676c47c1a",
+      "411481d201c0825a137a",
+      "d2fb7abfe723fc6338db",
+      "3aad769b3aeb0e2fcdd5",
+      "66bd3b9c396ee579ef2c"
+    ],
+    "jepa/value_first": [
+      "3db20d3c63b4903435cb",
+      "93405163eae8c0ea241b",
+      "d2fb7abfe723fc6338db",
+      "3aad769b3aeb0e2fcdd5"
+    ]
+  }
+}

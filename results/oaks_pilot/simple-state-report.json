@@ -1,0 +1,142 @@
+{
+  "all": {
+    "n": 3767,
+    "correct": 2596,
+    "stale": 44
+  },
+  "first": {
+    "n": 58,
+    "correct": 58,
+    "stale": 0
+  },
+  "OAKSB04/first": {
+    "n": 7,
+    "correct": 7,
+    "stale": 0
+  },
+  "non-disjoint": {
+    "n": 3263,
+    "correct": 2244,
+    "stale": 0
+  },
+  "OAKSB04/non-disjoint": {
+    "n": 418,
+    "correct": 280,
+    "stale": 0
+  },
+  "changed": {
+    "n": 446,
+    "correct": 294,
+    "stale": 44
+  },
+  "OAKSB04/changed": {
+    "n": 37,
+    "correct": 25,
+    "stale": 5
+  },
+  "OAKSB05/first": {
+    "n": 6,
+    "correct": 6,
+    "stale": 0
+  },
+  "OAKSB05/non-disjoint": {
+    "n": 321,
+    "correct": 198,
+    "stale": 0
+  },
+  "OAKSB05/changed": {
+    "n": 63,
+    "correct": 32,
+    "stale": 6
+  },
+  "OAKSB06/first": {
+    "n": 8,
+    "correct": 8,
+    "stale": 0
+  },
+  "OAKSB06/changed": {
+    "n": 70,
+    "correct": 45,
+    "stale": 9
+  },
+  "OAKSB06/non-disjoint": {
+    "n": 434,
+    "correct": 292,
+    "stale": 0
+  },
+  "OAKSB07/first": {
+    "n": 8,
+    "correct": 8,
+    "stale": 0
+  },
+  "OAKSB07/non-disjoint": {
+    "n": 448,
+    "correct": 349,
+    "stale": 0
+  },
+  "OAKSB07/changed": {
+    "n": 56,
+    "correct": 47,
+    "stale": 5
+  },
+  "OAKSB08/first": {
+    "n": 6,
+    "correct": 6,
+    "stale": 0
+  },
+  "OAKSB08/non-disjoint": {
+    "n": 349,
+    "correct": 277,
+    "stale": 0
+  },
+  "OAKSB08/changed": {
+    "n": 41,
+    "correct": 28,
+    "stale": 4
+  },
+  "OAKSB09/first": {
+    "n": 9,
+    "correct": 9,
+    "stale": 0
+  },
+  "OAKSB09/changed": {
+    "n": 62,
+    "correct": 48,
+    "stale": 3
+  },
+  "OAKSB09/non-disjoint": {
+    "n": 514,
+    "correct": 344,
+    "stale": 0
+  },
+  "OAKSB10/first": {
+    "n": 9,
+    "correct": 9,
+    "stale": 0
+  },
+  "OAKSB10/non-disjoint": {
+    "n": 513,
+    "correct": 365,
+    "stale": 0
+  },
+  "OAKSB10/changed": {
+    "n": 63,
+    "correct": 44,
+    "stale": 3
+  },
+  "OAKSB11/first": {
+    "n": 5,
+    "correct": 5,
+    "stale": 0
+  },
+  "OAKSB11/non-disjoint": {
+    "n": 266,
+    "correct": 139,
+    "stale": 0
+  },
+  "OAKSB11/changed": {
+    "n": 54,
+    "correct": 25,
+    "stale": 9
+  }
+}

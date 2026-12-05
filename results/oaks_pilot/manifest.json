@@ -1,0 +1,1736 @@
+{
+  "source": "9e5c700464d0a1c7aff7b1a6a3e745a73f3e82de91b29116a7e7f9248decf31a",
+  "protocol": "14641168877d162b3a5f75bd19db47b89cf79a66123fb9cfb2c4360832c1a11f",
+  "dev_streams": [
+    "OAKSB00",
+    "OAKSB01",
+    "OAKSB02",
+    "OAKSB03"
+  ],
+  "test_streams": [
+    "OAKSB04",
+    "OAKSB05",
+    "OAKSB06",
+    "OAKSB07",
+    "OAKSB08",
+    "OAKSB09",
+    "OAKSB10",
+    "OAKSB11"
+  ],
+  "dev": [
+    {
+      "qid": "OAKSB00_q003",
+      "question": "Where is Joralen?",
+      "tick": 30,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB00/30/1"
+      ],
+      "stream": "OAKSB00"
+    },
+    {
+      "qid": "OAKSB00_q000",
+      "question": "Where is Serava?",
+      "tick": 15,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB00/15/1"
+      ],
+      "stream": "OAKSB00"
+    },
+    {
+      "qid": "OAKSB00_q001",
+      "question": "Where is Danvion?",
+      "tick": 7,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB00/7/0"
+      ],
+      "stream": "OAKSB00"
+    },
+    {
+      "qid": "OAKSB00_q002",
+      "question": "Where is Marinth?",
+      "tick": 43,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB00/43/2"
+      ],
+      "stream": "OAKSB00"
+    },
+    {
+      "qid": "OAKSB01_q000",
+      "question": "Where is Serava?",
+      "tick": 2,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB01/2/1"
+      ],
+      "stream": "OAKSB01"
+    },
+    {
+      "qid": "OAKSB01_q003",
+      "question": "Where is Joralen?",
+      "tick": 4,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB01/4/0"
+      ],
+      "stream": "OAKSB01"
+    },
+    {
+      "qid": "OAKSB01_q001",
+      "question": "Where is Danvion?",
+      "tick": 7,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB01/7/0"
+      ],
+      "stream": "OAKSB01"
+    },
+    {
+      "qid": "OAKSB02_q000",
+      "question": "Where is Serava?",
+      "tick": 0,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB02/0/0"
+      ],
+      "stream": "OAKSB02"
+    },
+    {
+      "qid": "OAKSB02_q002",
+      "question": "Where is Marinth?",
+      "tick": 38,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB02/38/0"
+      ],
+      "stream": "OAKSB02"
+    },
+    {
+      "qid": "OAKSB02_q001",
+      "question": "Where is Danvion?",
+      "tick": 19,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB02/19/1"
+      ],
+      "stream": "OAKSB02"
+    },
+    {
+      "qid": "OAKSB02_q003",
+      "question": "Where is Joralen?",
+      "tick": 0,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB02/0/1"
+      ],
+      "stream": "OAKSB02"
+    },
+    {
+      "qid": "OAKSB03_q003",
+      "question": "Where is Joralen?",
+      "tick": 28,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB03/28/1"
+      ],
+      "stream": "OAKSB03"
+    },
+    {
+      "qid": "OAKSB03_q001",
+      "question": "Where is Danvion?",
+      "tick": 8,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB03/8/0"
+      ],
+      "stream": "OAKSB03"
+    },
+    {
+      "qid": "OAKSB03_q000",
+      "question": "Where is Serava?",
+      "tick": 1,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB03/1/2"
+      ],
+      "stream": "OAKSB03"
+    },
+    {
+      "qid": "OAKSB03_q002",
+      "question": "Where is Marinth?",
+      "tick": 49,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB03/49/0"
+      ],
+      "stream": "OAKSB03"
+    }
+  ],
+  "test": [
+    {
+      "qid": "OAKSB04_q006",
+      "question": "Who last dropped Foster Street Coffee?",
+      "tick": 0,
+      "family": "simple_facts",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q006",
+      "question": "Who last dropped Foster Street Coffee?",
+      "tick": 30,
+      "family": "simple_facts",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB04/23/2",
+        "OAKSB04/28/1",
+        "OAKSB04/25/1"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q006",
+      "question": "Who last dropped Foster Street Coffee?",
+      "tick": 31,
+      "family": "simple_facts",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB04/23/2",
+        "OAKSB04/28/1",
+        "OAKSB04/25/1"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q006",
+      "question": "Who last dropped Foster Street Coffee?",
+      "tick": 32,
+      "family": "simple_facts",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB04/23/2",
+        "OAKSB04/28/1",
+        "OAKSB04/25/1"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q012",
+      "question": "How many unique people have visited Driftstone Hallway?",
+      "tick": 0,
+      "family": "counting_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q012",
+      "question": "How many unique people have visited Driftstone Hallway?",
+      "tick": 2,
+      "family": "counting_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB04/1/0"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q012",
+      "question": "How many unique people have visited Driftstone Hallway?",
+      "tick": 3,
+      "family": "counting_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB04/3/0",
+        "OAKSB04/1/0"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q012",
+      "question": "How many unique people have visited Driftstone Hallway?",
+      "tick": 4,
+      "family": "counting_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB04/3/0",
+        "OAKSB04/1/0"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q048",
+      "question": "Where was Joralen the last time Serava moved to the Moondrop Bathroom?",
+      "tick": 0,
+      "family": "bridge_fact",
+      "cohort": "first",
+      "ids": [
+        "OAKSB04/0/1"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q048",
+      "question": "Where was Joralen the last time Serava moved to the Moondrop Bathroom?",
+      "tick": 27,
+      "family": "bridge_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB04/26/0",
+        "OAKSB04/17/0",
+        "OAKSB04/9/0"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q048",
+      "question": "Where was Joralen the last time Serava moved to the Moondrop Bathroom?",
+      "tick": 28,
+      "family": "bridge_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB04/26/0",
+        "OAKSB04/17/0",
+        "OAKSB04/9/0"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q048",
+      "question": "Where was Joralen the last time Serava moved to the Moondrop Bathroom?",
+      "tick": 29,
+      "family": "bridge_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB04/26/0",
+        "OAKSB04/17/0",
+        "OAKSB04/9/0"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q078",
+      "question": "Which location did Serava visit more often, Copper Apron Kitchen or Larkhaven Bedroom?",
+      "tick": 0,
+      "family": "comparison_fact",
+      "cohort": "first",
+      "ids": [
+        "OAKSB04/0/0"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q078",
+      "question": "Which location did Serava visit more often, Copper Apron Kitchen or Larkhaven Bedroom?",
+      "tick": 7,
+      "family": "comparison_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB04/3/2",
+        "OAKSB04/1/1",
+        "OAKSB04/0/0"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q078",
+      "question": "Which location did Serava visit more often, Copper Apron Kitchen or Larkhaven Bedroom?",
+      "tick": 8,
+      "family": "comparison_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB04/8/0",
+        "OAKSB04/3/2",
+        "OAKSB04/1/1"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB04_q078",
+      "question": "Which location did Serava visit more often, Copper Apron Kitchen or Larkhaven Bedroom?",
+      "tick": 9,
+      "family": "comparison_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB04/8/0",
+        "OAKSB04/3/2",
+        "OAKSB04/1/1"
+      ],
+      "stream": "OAKSB04"
+    },
+    {
+      "qid": "OAKSB05_q004",
+      "question": "Who last acquire Amberquill Apple?",
+      "tick": 0,
+      "family": "simple_facts",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q004",
+      "question": "Who last acquire Amberquill Apple?",
+      "tick": 56,
+      "family": "simple_facts",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB05/52/1",
+        "OAKSB05/51/2",
+        "OAKSB05/51/1"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q004",
+      "question": "Who last acquire Amberquill Apple?",
+      "tick": 57,
+      "family": "simple_facts",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB05/52/1",
+        "OAKSB05/51/2",
+        "OAKSB05/51/1"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q004",
+      "question": "Who last acquire Amberquill Apple?",
+      "tick": 58,
+      "family": "simple_facts",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB05/52/1",
+        "OAKSB05/51/2",
+        "OAKSB05/51/1"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q012",
+      "question": "How many times has Serava moved to Driftstone Hallway?",
+      "tick": 0,
+      "family": "counting_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q012",
+      "question": "How many times has Serava moved to Driftstone Hallway?",
+      "tick": 8,
+      "family": "counting_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB05/5/1",
+        "OAKSB05/3/1",
+        "OAKSB05/3/0"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q012",
+      "question": "How many times has Serava moved to Driftstone Hallway?",
+      "tick": 9,
+      "family": "counting_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB05/5/1",
+        "OAKSB05/3/0",
+        "OAKSB05/2/0"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q012",
+      "question": "How many times has Serava moved to Driftstone Hallway?",
+      "tick": 10,
+      "family": "counting_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB05/5/1",
+        "OAKSB05/3/0",
+        "OAKSB05/2/0"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q045",
+      "question": "Where was Serava the last time Danvion moved to the Copper Quill Office?",
+      "tick": 0,
+      "family": "bridge_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q045",
+      "question": "Where was Serava the last time Danvion moved to the Copper Quill Office?",
+      "tick": 44,
+      "family": "bridge_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB05/42/2",
+        "OAKSB05/6/0",
+        "OAKSB05/23/0"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q045",
+      "question": "Where was Serava the last time Danvion moved to the Copper Quill Office?",
+      "tick": 45,
+      "family": "bridge_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB05/42/2",
+        "OAKSB05/6/0",
+        "OAKSB05/23/0"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q045",
+      "question": "Where was Serava the last time Danvion moved to the Copper Quill Office?",
+      "tick": 46,
+      "family": "bridge_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB05/42/2",
+        "OAKSB05/6/0",
+        "OAKSB05/23/0"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q084",
+      "question": "Which location did Serava visit more often, Driftstone Hallway or Larkhaven Bedroom?",
+      "tick": 0,
+      "family": "comparison_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q084",
+      "question": "Which location did Serava visit more often, Driftstone Hallway or Larkhaven Bedroom?",
+      "tick": 2,
+      "family": "comparison_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB05/2/0"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q084",
+      "question": "Which location did Serava visit more often, Driftstone Hallway or Larkhaven Bedroom?",
+      "tick": 3,
+      "family": "comparison_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB05/3/1",
+        "OAKSB05/3/0",
+        "OAKSB05/2/0"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB05_q084",
+      "question": "Which location did Serava visit more often, Driftstone Hallway or Larkhaven Bedroom?",
+      "tick": 4,
+      "family": "comparison_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB05/3/1",
+        "OAKSB05/3/0",
+        "OAKSB05/2/0"
+      ],
+      "stream": "OAKSB05"
+    },
+    {
+      "qid": "OAKSB06_q007",
+      "question": "Who last dropped Kickspire Football?",
+      "tick": 0,
+      "family": "simple_facts",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q007",
+      "question": "Who last dropped Kickspire Football?",
+      "tick": 53,
+      "family": "simple_facts",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB06/52/1",
+        "OAKSB06/48/0",
+        "OAKSB06/28/0"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q007",
+      "question": "Who last dropped Kickspire Football?",
+      "tick": 54,
+      "family": "simple_facts",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB06/52/1",
+        "OAKSB06/48/0",
+        "OAKSB06/28/0"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q007",
+      "question": "Who last dropped Kickspire Football?",
+      "tick": 55,
+      "family": "simple_facts",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB06/52/1",
+        "OAKSB06/48/0",
+        "OAKSB06/28/0"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q031",
+      "question": "How many unique people have held Foster Street Coffee?",
+      "tick": 0,
+      "family": "counting_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q031",
+      "question": "How many unique people have held Foster Street Coffee?",
+      "tick": 2,
+      "family": "counting_fact",
+      "cohort": "prior",
+      "ids": [],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q031",
+      "question": "How many unique people have held Foster Street Coffee?",
+      "tick": 3,
+      "family": "counting_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB06/3/0"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q031",
+      "question": "How many unique people have held Foster Street Coffee?",
+      "tick": 4,
+      "family": "counting_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB06/3/0"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q052",
+      "question": "Where was Danvion the last time Serava moved to the Moondrop Bathroom?",
+      "tick": 0,
+      "family": "bridge_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q052",
+      "question": "Where was Danvion the last time Serava moved to the Moondrop Bathroom?",
+      "tick": 10,
+      "family": "bridge_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB06/1/1",
+        "OAKSB06/5/0",
+        "OAKSB06/3/2"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q052",
+      "question": "Where was Danvion the last time Serava moved to the Moondrop Bathroom?",
+      "tick": 11,
+      "family": "bridge_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB06/11/0",
+        "OAKSB06/1/1",
+        "OAKSB06/11/3"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q052",
+      "question": "Where was Danvion the last time Serava moved to the Moondrop Bathroom?",
+      "tick": 12,
+      "family": "bridge_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB06/11/0",
+        "OAKSB06/12/1",
+        "OAKSB06/1/1"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q070",
+      "question": "Which location did Marinth visit more often, Latticewood Garden or Moondrop Bathroom?",
+      "tick": 0,
+      "family": "comparison_fact",
+      "cohort": "first",
+      "ids": [
+        "OAKSB06/0/0"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q070",
+      "question": "Which location did Marinth visit more often, Latticewood Garden or Moondrop Bathroom?",
+      "tick": 11,
+      "family": "comparison_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB06/0/0",
+        "OAKSB06/11/0",
+        "OAKSB06/1/1"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q070",
+      "question": "Which location did Marinth visit more often, Latticewood Garden or Moondrop Bathroom?",
+      "tick": 12,
+      "family": "comparison_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB06/12/1",
+        "OAKSB06/0/0",
+        "OAKSB06/11/0"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB06_q070",
+      "question": "Which location did Marinth visit more often, Latticewood Garden or Moondrop Bathroom?",
+      "tick": 13,
+      "family": "comparison_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB06/12/1",
+        "OAKSB06/0/0",
+        "OAKSB06/11/0"
+      ],
+      "stream": "OAKSB06"
+    },
+    {
+      "qid": "OAKSB07_q007",
+      "question": "Who last dropped Amberquill Apple?",
+      "tick": 0,
+      "family": "simple_facts",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q007",
+      "question": "Who last dropped Amberquill Apple?",
+      "tick": 15,
+      "family": "simple_facts",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB07/6/0",
+        "OAKSB07/5/1",
+        "OAKSB07/4/0"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q007",
+      "question": "Who last dropped Amberquill Apple?",
+      "tick": 16,
+      "family": "simple_facts",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB07/16/1",
+        "OAKSB07/6/0",
+        "OAKSB07/5/1"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q007",
+      "question": "Who last dropped Amberquill Apple?",
+      "tick": 17,
+      "family": "simple_facts",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB07/16/1",
+        "OAKSB07/6/0",
+        "OAKSB07/5/1"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q012",
+      "question": "How many times has Danvion moved to Moondrop Bathroom?",
+      "tick": 0,
+      "family": "counting_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q012",
+      "question": "How many times has Danvion moved to Moondrop Bathroom?",
+      "tick": 15,
+      "family": "counting_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB07/14/0",
+        "OAKSB07/5/1",
+        "OAKSB07/4/0"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q012",
+      "question": "How many times has Danvion moved to Moondrop Bathroom?",
+      "tick": 16,
+      "family": "counting_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB07/16/2",
+        "OAKSB07/16/0",
+        "OAKSB07/14/0"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q012",
+      "question": "How many times has Danvion moved to Moondrop Bathroom?",
+      "tick": 17,
+      "family": "counting_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB07/16/2",
+        "OAKSB07/17/0",
+        "OAKSB07/16/0"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q041",
+      "question": "Who most recently traveled directly from Copper Apron Kitchen to Larkhaven Bedroom?",
+      "tick": 0,
+      "family": "bridge_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q041",
+      "question": "Who most recently traveled directly from Copper Apron Kitchen to Larkhaven Bedroom?",
+      "tick": 26,
+      "family": "bridge_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB07/23/2",
+        "OAKSB07/22/0",
+        "OAKSB07/19/2"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q041",
+      "question": "Who most recently traveled directly from Copper Apron Kitchen to Larkhaven Bedroom?",
+      "tick": 27,
+      "family": "bridge_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB07/23/2",
+        "OAKSB07/22/0",
+        "OAKSB07/19/2"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q041",
+      "question": "Who most recently traveled directly from Copper Apron Kitchen to Larkhaven Bedroom?",
+      "tick": 28,
+      "family": "bridge_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB07/23/2",
+        "OAKSB07/22/0",
+        "OAKSB07/19/2"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q075",
+      "question": "Which location did Serava visit more often, Copper Apron Kitchen or Larkhaven Bedroom?",
+      "tick": 0,
+      "family": "comparison_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q075",
+      "question": "Which location did Serava visit more often, Copper Apron Kitchen or Larkhaven Bedroom?",
+      "tick": 26,
+      "family": "comparison_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB07/22/0",
+        "OAKSB07/25/0",
+        "OAKSB07/23/2"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q075",
+      "question": "Which location did Serava visit more often, Copper Apron Kitchen or Larkhaven Bedroom?",
+      "tick": 27,
+      "family": "comparison_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB07/22/0",
+        "OAKSB07/25/0",
+        "OAKSB07/23/2"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB07_q075",
+      "question": "Which location did Serava visit more often, Copper Apron Kitchen or Larkhaven Bedroom?",
+      "tick": 28,
+      "family": "comparison_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB07/22/0",
+        "OAKSB07/25/0",
+        "OAKSB07/23/2"
+      ],
+      "stream": "OAKSB07"
+    },
+    {
+      "qid": "OAKSB08_q001",
+      "question": "Where is Danvion?",
+      "tick": 0,
+      "family": "simple_facts",
+      "cohort": "first",
+      "ids": [
+        "OAKSB08/0/0"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q001",
+      "question": "Where is Danvion?",
+      "tick": 62,
+      "family": "simple_facts",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB08/52/1",
+        "OAKSB08/40/0",
+        "OAKSB08/34/0"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q001",
+      "question": "Where is Danvion?",
+      "tick": 63,
+      "family": "simple_facts",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB08/52/1",
+        "OAKSB08/40/0",
+        "OAKSB08/34/0"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q001",
+      "question": "Where is Danvion?",
+      "tick": 64,
+      "family": "simple_facts",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB08/52/1",
+        "OAKSB08/40/0",
+        "OAKSB08/34/0"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q020",
+      "question": "How many unique people have visited Latticewood Garden?",
+      "tick": 0,
+      "family": "counting_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q020",
+      "question": "How many unique people have visited Latticewood Garden?",
+      "tick": 15,
+      "family": "counting_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB08/15/0",
+        "OAKSB08/12/0"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q020",
+      "question": "How many unique people have visited Latticewood Garden?",
+      "tick": 16,
+      "family": "counting_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB08/16/0",
+        "OAKSB08/15/0",
+        "OAKSB08/12/0"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q020",
+      "question": "How many unique people have visited Latticewood Garden?",
+      "tick": 17,
+      "family": "counting_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB08/16/0",
+        "OAKSB08/15/0",
+        "OAKSB08/12/0"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q035",
+      "question": "Where was Serava the last time Danvion moved to the Moondrop Bathroom?",
+      "tick": 0,
+      "family": "bridge_fact",
+      "cohort": "first",
+      "ids": [
+        "OAKSB08/0/0"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q035",
+      "question": "Where was Serava the last time Danvion moved to the Moondrop Bathroom?",
+      "tick": 50,
+      "family": "bridge_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB08/34/0",
+        "OAKSB08/38/0",
+        "OAKSB08/17/3"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q035",
+      "question": "Where was Serava the last time Danvion moved to the Moondrop Bathroom?",
+      "tick": 51,
+      "family": "bridge_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB08/34/0",
+        "OAKSB08/38/0",
+        "OAKSB08/17/3"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q035",
+      "question": "Where was Serava the last time Danvion moved to the Moondrop Bathroom?",
+      "tick": 52,
+      "family": "bridge_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB08/34/0",
+        "OAKSB08/38/0",
+        "OAKSB08/17/3"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q086",
+      "question": "Who dropped more objects, Joralen or Serava?",
+      "tick": 0,
+      "family": "comparison_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q086",
+      "question": "Who dropped more objects, Joralen or Serava?",
+      "tick": 51,
+      "family": "comparison_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB08/35/2",
+        "OAKSB08/35/0",
+        "OAKSB08/35/1"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q086",
+      "question": "Who dropped more objects, Joralen or Serava?",
+      "tick": 52,
+      "family": "comparison_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB08/35/2",
+        "OAKSB08/35/0",
+        "OAKSB08/35/1"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB08_q086",
+      "question": "Who dropped more objects, Joralen or Serava?",
+      "tick": 53,
+      "family": "comparison_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB08/35/2",
+        "OAKSB08/35/0",
+        "OAKSB08/35/1"
+      ],
+      "stream": "OAKSB08"
+    },
+    {
+      "qid": "OAKSB09_q005",
+      "question": "Who last acquire Kickspire Football?",
+      "tick": 0,
+      "family": "simple_facts",
+      "cohort": "first",
+      "ids": [
+        "OAKSB09/0/3",
+        "OAKSB09/0/0"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q005",
+      "question": "Who last acquire Kickspire Football?",
+      "tick": 18,
+      "family": "simple_facts",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB09/17/1",
+        "OAKSB09/7/3",
+        "OAKSB09/6/2"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q005",
+      "question": "Who last acquire Kickspire Football?",
+      "tick": 19,
+      "family": "simple_facts",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB09/19/1",
+        "OAKSB09/17/1",
+        "OAKSB09/7/3"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q005",
+      "question": "Who last acquire Kickspire Football?",
+      "tick": 20,
+      "family": "simple_facts",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB09/19/1",
+        "OAKSB09/17/1",
+        "OAKSB09/7/3"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q026",
+      "question": "How many times has Joralen picked up Amberquill Apple?",
+      "tick": 0,
+      "family": "counting_fact",
+      "cohort": "first",
+      "ids": [
+        "OAKSB09/0/0",
+        "OAKSB09/0/2",
+        "OAKSB09/0/4"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q026",
+      "question": "How many times has Joralen picked up Amberquill Apple?",
+      "tick": 48,
+      "family": "counting_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB09/46/1",
+        "OAKSB09/7/0",
+        "OAKSB09/0/0"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q026",
+      "question": "How many times has Joralen picked up Amberquill Apple?",
+      "tick": 49,
+      "family": "counting_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB09/46/1",
+        "OAKSB09/7/0",
+        "OAKSB09/0/0"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q026",
+      "question": "How many times has Joralen picked up Amberquill Apple?",
+      "tick": 50,
+      "family": "counting_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB09/46/1",
+        "OAKSB09/7/0",
+        "OAKSB09/0/0"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q061",
+      "question": "Where was Marinth the last time Danvion moved to the Latticewood Garden?",
+      "tick": 0,
+      "family": "bridge_fact",
+      "cohort": "first",
+      "ids": [
+        "OAKSB09/0/4",
+        "OAKSB09/0/2"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q061",
+      "question": "Where was Marinth the last time Danvion moved to the Latticewood Garden?",
+      "tick": 14,
+      "family": "bridge_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB09/0/4",
+        "OAKSB09/14/1",
+        "OAKSB09/1/2"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q061",
+      "question": "Where was Marinth the last time Danvion moved to the Latticewood Garden?",
+      "tick": 15,
+      "family": "bridge_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB09/0/4",
+        "OAKSB09/14/1",
+        "OAKSB09/1/2"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q061",
+      "question": "Where was Marinth the last time Danvion moved to the Latticewood Garden?",
+      "tick": 16,
+      "family": "bridge_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB09/0/4",
+        "OAKSB09/14/1",
+        "OAKSB09/1/2"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q103",
+      "question": "Which location did Danvion visit more often, Latticewood Garden or Copper Apron Kitchen?",
+      "tick": 0,
+      "family": "comparison_fact",
+      "cohort": "first",
+      "ids": [
+        "OAKSB09/0/1",
+        "OAKSB09/0/4"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q103",
+      "question": "Which location did Danvion visit more often, Latticewood Garden or Copper Apron Kitchen?",
+      "tick": 28,
+      "family": "comparison_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB09/28/2",
+        "OAKSB09/5/0",
+        "OAKSB09/23/2"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q103",
+      "question": "Which location did Danvion visit more often, Latticewood Garden or Copper Apron Kitchen?",
+      "tick": 29,
+      "family": "comparison_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB09/28/2",
+        "OAKSB09/5/0",
+        "OAKSB09/23/2"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB09_q103",
+      "question": "Which location did Danvion visit more often, Latticewood Garden or Copper Apron Kitchen?",
+      "tick": 30,
+      "family": "comparison_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB09/28/2",
+        "OAKSB09/5/0",
+        "OAKSB09/23/2"
+      ],
+      "stream": "OAKSB09"
+    },
+    {
+      "qid": "OAKSB10_q008",
+      "question": "Who last dropped Amberquill Apple?",
+      "tick": 0,
+      "family": "simple_facts",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q008",
+      "question": "Who last dropped Amberquill Apple?",
+      "tick": 12,
+      "family": "simple_facts",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB10/7/0",
+        "OAKSB10/11/1"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q008",
+      "question": "Who last dropped Amberquill Apple?",
+      "tick": 13,
+      "family": "simple_facts",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB10/13/1",
+        "OAKSB10/7/0",
+        "OAKSB10/11/1"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q008",
+      "question": "Who last dropped Amberquill Apple?",
+      "tick": 14,
+      "family": "simple_facts",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB10/13/1",
+        "OAKSB10/7/0",
+        "OAKSB10/14/1"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q019",
+      "question": "How many unique people have visited Copper Quill Office?",
+      "tick": 0,
+      "family": "counting_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q019",
+      "question": "How many unique people have visited Copper Quill Office?",
+      "tick": 31,
+      "family": "counting_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB10/30/0",
+        "OAKSB10/29/0",
+        "OAKSB10/22/0"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q019",
+      "question": "How many unique people have visited Copper Quill Office?",
+      "tick": 32,
+      "family": "counting_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB10/30/0",
+        "OAKSB10/29/0",
+        "OAKSB10/22/0"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q019",
+      "question": "How many unique people have visited Copper Quill Office?",
+      "tick": 33,
+      "family": "counting_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB10/30/0",
+        "OAKSB10/29/0",
+        "OAKSB10/22/0"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q049",
+      "question": "Where was Danvion the last time Joralen moved to the Moondrop Bathroom?",
+      "tick": 0,
+      "family": "bridge_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q049",
+      "question": "Where was Danvion the last time Joralen moved to the Moondrop Bathroom?",
+      "tick": 44,
+      "family": "bridge_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB10/26/0",
+        "OAKSB10/32/1",
+        "OAKSB10/38/1"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q049",
+      "question": "Where was Danvion the last time Joralen moved to the Moondrop Bathroom?",
+      "tick": 45,
+      "family": "bridge_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB10/26/0",
+        "OAKSB10/32/1",
+        "OAKSB10/38/1"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q049",
+      "question": "Where was Danvion the last time Joralen moved to the Moondrop Bathroom?",
+      "tick": 46,
+      "family": "bridge_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB10/26/0",
+        "OAKSB10/32/1",
+        "OAKSB10/38/1"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q084",
+      "question": "Which location did Marinth visit more often, Larkhaven Bedroom or Copper Quill Office?",
+      "tick": 0,
+      "family": "comparison_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q084",
+      "question": "Which location did Marinth visit more often, Larkhaven Bedroom or Copper Quill Office?",
+      "tick": 52,
+      "family": "comparison_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB10/44/0",
+        "OAKSB10/29/0",
+        "OAKSB10/40/0"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q084",
+      "question": "Which location did Marinth visit more often, Larkhaven Bedroom or Copper Quill Office?",
+      "tick": 53,
+      "family": "comparison_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB10/44/0",
+        "OAKSB10/29/0",
+        "OAKSB10/40/0"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB10_q084",
+      "question": "Which location did Marinth visit more often, Larkhaven Bedroom or Copper Quill Office?",
+      "tick": 54,
+      "family": "comparison_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB10/44/0",
+        "OAKSB10/29/0",
+        "OAKSB10/40/0"
+      ],
+      "stream": "OAKSB10"
+    },
+    {
+      "qid": "OAKSB11_q002",
+      "question": "Where is Marinth?",
+      "tick": 0,
+      "family": "simple_facts",
+      "cohort": "first",
+      "ids": [
+        "OAKSB11/0/1"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q002",
+      "question": "Where is Marinth?",
+      "tick": 13,
+      "family": "simple_facts",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB11/10/0",
+        "OAKSB11/3/0",
+        "OAKSB11/1/1"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q002",
+      "question": "Where is Marinth?",
+      "tick": 14,
+      "family": "simple_facts",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB11/14/3",
+        "OAKSB11/14/1",
+        "OAKSB11/10/0"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q002",
+      "question": "Where is Marinth?",
+      "tick": 15,
+      "family": "simple_facts",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB11/14/3",
+        "OAKSB11/14/1",
+        "OAKSB11/10/0"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q011",
+      "question": "How many times has Marinth moved to Moondrop Bathroom?",
+      "tick": 0,
+      "family": "counting_fact",
+      "cohort": "first",
+      "ids": [
+        "OAKSB11/0/1"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q011",
+      "question": "How many times has Marinth moved to Moondrop Bathroom?",
+      "tick": 48,
+      "family": "counting_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB11/43/1",
+        "OAKSB11/14/2",
+        "OAKSB11/46/1"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q011",
+      "question": "How many times has Marinth moved to Moondrop Bathroom?",
+      "tick": 49,
+      "family": "counting_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB11/43/1",
+        "OAKSB11/14/2",
+        "OAKSB11/46/1"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q011",
+      "question": "How many times has Marinth moved to Moondrop Bathroom?",
+      "tick": 50,
+      "family": "counting_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB11/43/1",
+        "OAKSB11/14/2",
+        "OAKSB11/46/1"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q047",
+      "question": "Who most recently traveled directly from Larkhaven Bedroom to Moondrop Bathroom?",
+      "tick": 0,
+      "family": "bridge_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q047",
+      "question": "Who most recently traveled directly from Larkhaven Bedroom to Moondrop Bathroom?",
+      "tick": 16,
+      "family": "bridge_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB11/14/1",
+        "OAKSB11/14/3",
+        "OAKSB11/14/2"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q047",
+      "question": "Who most recently traveled directly from Larkhaven Bedroom to Moondrop Bathroom?",
+      "tick": 17,
+      "family": "bridge_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB11/17/0",
+        "OAKSB11/14/3",
+        "OAKSB11/14/2"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q047",
+      "question": "Who most recently traveled directly from Larkhaven Bedroom to Moondrop Bathroom?",
+      "tick": 18,
+      "family": "bridge_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB11/17/0",
+        "OAKSB11/14/3",
+        "OAKSB11/14/2"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q096",
+      "question": "Which location did Danvion visit more often, Moondrop Bathroom or Larkhaven Bedroom?",
+      "tick": 0,
+      "family": "comparison_fact",
+      "cohort": "first",
+      "ids": [],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q096",
+      "question": "Which location did Danvion visit more often, Moondrop Bathroom or Larkhaven Bedroom?",
+      "tick": 58,
+      "family": "comparison_fact",
+      "cohort": "prior",
+      "ids": [
+        "OAKSB11/46/0",
+        "OAKSB11/27/0",
+        "OAKSB11/19/2"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q096",
+      "question": "Which location did Danvion visit more often, Moondrop Bathroom or Larkhaven Bedroom?",
+      "tick": 59,
+      "family": "comparison_fact",
+      "cohort": "changed",
+      "ids": [
+        "OAKSB11/46/0",
+        "OAKSB11/27/0",
+        "OAKSB11/19/2"
+      ],
+      "stream": "OAKSB11"
+    },
+    {
+      "qid": "OAKSB11_q096",
+      "question": "Which location did Danvion visit more often, Moondrop Bathroom or Larkhaven Bedroom?",
+      "tick": 60,
+      "family": "comparison_fact",
+      "cohort": "stable",
+      "ids": [
+        "OAKSB11/46/0",
+        "OAKSB11/27/0",
+        "OAKSB11/19/2"
+      ],
+      "stream": "OAKSB11"
+    }
+  ]
+}

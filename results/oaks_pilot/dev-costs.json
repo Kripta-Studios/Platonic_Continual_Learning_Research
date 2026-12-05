@@ -1,0 +1,48 @@
+{
+  "manifest_sha256": "27f4427dd450a3b94b8076f37ad0b8898582e280d63d486fc21903d6701420d0",
+  "reader_sha256_before_after": "3713f4c18955d0297dee4cd6beae6cc50bc67a3a41cd3620357ab0e7a805abbb",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.17.0",
+  "python": "3.12.13",
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "load_reader_s": 10.158695499994792,
+  "source_verify_parse_materialize_s": 0.6238106999953743,
+  "mpnet": {
+    "release": "sentence-transformers/all-mpnet-base-v2",
+    "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "subdirectory": "",
+    "config_sha256": "d46a3e04ded82bba22528424480697d394eeda6a27484e08c5bb2bdf5906cfa0"
+  },
+  "qwen": {
+    "release": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "subdirectory": "",
+    "config_sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+  },
+  "projector_sha256": "58059fbf3cf5a225b306d58cc15deb094db951583d7cc3c23a2bf678fdabee48",
+  "ingest": {},
+  "arms": {
+    "text": {
+      "n": 15,
+      "mean_retrieval_plus_read_s": 2.2423222066650244,
+      "median_s": 1.1686904999951366,
+      "p95_s": 4.326347099995473,
+      "amortized_mean_s": 2.283909586664716,
+      "sum_input_tokens": 1250,
+      "generated_tokens": 98
+    }
+  },
+  "source_text_utf8_bytes": 14549,
+  "record_counts": {
+    "OAKSB00": 90,
+    "OAKSB01": 70,
+    "OAKSB02": 109,
+    "OAKSB03": 86
+  },
+  "source_code_sha256": {
+    "pcl/oaks_reader.py": "04778a4563c4b48629807e4606c458c42a6677b6a9f27427cffd9cdf69650dc3",
+    "pcl/oaks_pilot.py": "a427e2bdc914cc96e5c656c5fc8e172b07dd1bc617fdab10c149958f6d77bc10"
+  },
+  "peak_gpu_allocated_bytes": 1226513408,
+  "peak_gpu_reserved_bytes": 1256194048
+}

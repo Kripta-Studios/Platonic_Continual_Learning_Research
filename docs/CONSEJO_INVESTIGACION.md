@@ -1,5 +1,7 @@
 # Decisión del consejo de investigación
 
+Este documento conserva la decisión previa a los ensayos. La [ejecución y sus resultados](RESULTADOS_CONSEJO.md) incluyen la inversión sobre los vectores globales, el control de redacción emparejado, la prueba nativa de alineamiento y el piloto OAKS-B completo.
+
 Tres agentes Astra 6.2 con razonamiento alto revisaron por separado los artefactos y los artículos desde las perspectivas de inversión, aprendizaje continuo y alineamiento. Después contrastaron sus propuestas. Acordaron preparar **OAKS-B como evaluación principal**, reservar una calibración corta para averiguar qué conserva el vector global y condicionar el siguiente estudio de alineamiento a que exista un lector capaz de leer las claves nativas. La inversión exhaustiva e iterativa están pendientes de medición.
 
 ## Evidencia que cambia la decisión

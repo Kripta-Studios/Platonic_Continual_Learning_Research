@@ -1,0 +1,14 @@
+{
+  "scorer_sha256": "b3eac540056df231babf22a048841ebbd82081fa7e89b9aa1cd6f73a5ce3893b",
+  "upstream_parity_counts": {
+    "dev-scored.jsonl": 15,
+    "amendment-raw.jsonl": 44,
+    "test-scored.jsonl": 768
+  },
+  "heldout_rows": 512,
+  "distinct_reconstructed_inputs": 197,
+  "repeated_input_groups": 125,
+  "predictions_in_repeated_groups": 440,
+  "groups_with_token_differences": 0,
+  "differing_groups": []
+}

@@ -1,0 +1,330 @@
+{
+  "pairs": [
+    {
+      "qid": "OAKSB04_q006",
+      "family": "simple_facts",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB04_q012",
+      "family": "counting_fact",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB04_q048",
+      "family": "bridge_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB04_q078",
+      "family": "comparison_fact",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB05_q004",
+      "family": "simple_facts",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB05_q012",
+      "family": "counting_fact",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB05_q045",
+      "family": "bridge_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB05_q084",
+      "family": "comparison_fact",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB06_q007",
+      "family": "simple_facts",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB06_q031",
+      "family": "counting_fact",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB06_q052",
+      "family": "bridge_fact",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB06_q070",
+      "family": "comparison_fact",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB07_q007",
+      "family": "simple_facts",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB07_q012",
+      "family": "counting_fact",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB07_q041",
+      "family": "bridge_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB07_q075",
+      "family": "comparison_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB08_q001",
+      "family": "simple_facts",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB08_q020",
+      "family": "counting_fact",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB08_q035",
+      "family": "bridge_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB08_q086",
+      "family": "comparison_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB09_q005",
+      "family": "simple_facts",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB09_q026",
+      "family": "counting_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB09_q061",
+      "family": "bridge_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB09_q103",
+      "family": "comparison_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB10_q008",
+      "family": "simple_facts",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB10_q019",
+      "family": "counting_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB10_q049",
+      "family": "bridge_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB10_q084",
+      "family": "comparison_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB11_q002",
+      "family": "simple_facts",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB11_q011",
+      "family": "counting_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    },
+    {
+      "qid": "OAKSB11_q047",
+      "family": "bridge_fact",
+      "identical_text_and_latent": false,
+      "identical_hybrid": false
+    },
+    {
+      "qid": "OAKSB11_q096",
+      "family": "comparison_fact",
+      "identical_text_and_latent": true,
+      "identical_hybrid": true
+    }
+  ],
+  "blind_witnesses": [
+    {
+      "qid": "OAKSB04_q006",
+      "witness": "OAKSB04/28/1",
+      "implied": "Marinth",
+      "gold": [
+        "Marinth"
+      ],
+      "previous_gold": [
+        "Danvion"
+      ],
+      "in_retrieval": true,
+      "in_raw_chunk": true,
+      "matches_gold": true,
+      "witness_tick": 28,
+      "label_change_tick": 31
+    },
+    {
+      "qid": "OAKSB05_q004",
+      "witness": "OAKSB05/51/2",
+      "implied": "Serava",
+      "gold": [
+        "Serava"
+      ],
+      "previous_gold": [
+        "Danvion"
+      ],
+      "in_retrieval": true,
+      "in_raw_chunk": true,
+      "matches_gold": true,
+      "witness_tick": 51,
+      "label_change_tick": 57
+    },
+    {
+      "qid": "OAKSB06_q007",
+      "witness": "OAKSB06/52/1",
+      "implied": "Danvion",
+      "gold": [
+        "Danvion"
+      ],
+      "previous_gold": [
+        "Joralen"
+      ],
+      "in_retrieval": true,
+      "in_raw_chunk": true,
+      "matches_gold": true,
+      "witness_tick": 52,
+      "label_change_tick": 54
+    },
+    {
+      "qid": "OAKSB07_q007",
+      "witness": "OAKSB07/16/1",
+      "implied": "Serava",
+      "gold": [
+        "Serava"
+      ],
+      "previous_gold": [
+        "Danvion"
+      ],
+      "in_retrieval": true,
+      "in_raw_chunk": true,
+      "matches_gold": true,
+      "witness_tick": 16,
+      "label_change_tick": 16
+    },
+    {
+      "qid": "OAKSB08_q001",
+      "witness": "OAKSB08/52/1",
+      "implied": "Latticewood Garden",
+      "gold": [
+        "Latticewood Garden"
+      ],
+      "previous_gold": [
+        "Copper Quill Office"
+      ],
+      "in_retrieval": true,
+      "in_raw_chunk": true,
+      "matches_gold": true,
+      "witness_tick": 52,
+      "label_change_tick": 63
+    },
+    {
+      "qid": "OAKSB09_q005",
+      "witness": "OAKSB09/17/1",
+      "implied": "Marinth",
+      "gold": [
+        "Marinth"
+      ],
+      "previous_gold": [
+        "Serava"
+      ],
+      "in_retrieval": true,
+      "in_raw_chunk": true,
+      "matches_gold": true,
+      "witness_tick": 17,
+      "label_change_tick": 19
+    },
+    {
+      "qid": "OAKSB10_q008",
+      "witness": "OAKSB10/13/1",
+      "implied": "Serava",
+      "gold": [
+        "Serava"
+      ],
+      "previous_gold": [
+        "NA",
+        "Unknown"
+      ],
+      "in_retrieval": true,
+      "in_raw_chunk": true,
+      "matches_gold": true,
+      "witness_tick": 13,
+      "label_change_tick": 13
+    },
+    {
+      "qid": "OAKSB11_q002",
+      "witness": "OAKSB11/14/3",
+      "implied": "Moondrop Bathroom",
+      "gold": [
+        "Larkhaven Bedroom"
+      ],
+      "previous_gold": [
+        "Driftstone Hallway"
+      ],
+      "in_retrieval": true,
+      "in_raw_chunk": true,
+      "matches_gold": false,
+      "witness_tick": 14,
+      "label_change_tick": 14
+    }
+  ],
+  "identical_text_and_latent": 18,
+  "identical_hybrid": 18,
+  "matches_released_label": 7
+}

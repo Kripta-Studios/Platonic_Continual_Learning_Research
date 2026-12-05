@@ -1,0 +1,160 @@
+{
+  "protocol": "44a87ee285b2b96588db5ff1f28f5e76efbfe3706a37fd9ec8b878fc82ed8ef4",
+  "manifest_sha256": "27f4427dd450a3b94b8076f37ad0b8898582e280d63d486fc21903d6701420d0",
+  "dev_fresh": [
+    {
+      "qid": "OAKSB00_q003",
+      "question": "Where is Joralen?",
+      "tick": 44,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB00/44/0"
+      ],
+      "stream": "OAKSB00"
+    },
+    {
+      "qid": "OAKSB00_q000",
+      "question": "Where is Serava?",
+      "tick": 36,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB00/36/0"
+      ],
+      "stream": "OAKSB00"
+    },
+    {
+      "qid": "OAKSB00_q001",
+      "question": "Where is Danvion?",
+      "tick": 5,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB00/5/0"
+      ],
+      "stream": "OAKSB00"
+    },
+    {
+      "qid": "OAKSB00_q002",
+      "question": "Where is Marinth?",
+      "tick": 9,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB00/9/0"
+      ],
+      "stream": "OAKSB00"
+    },
+    {
+      "qid": "OAKSB01_q003",
+      "question": "Where is Joralen?",
+      "tick": 50,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB01/50/0"
+      ],
+      "stream": "OAKSB01"
+    },
+    {
+      "qid": "OAKSB01_q001",
+      "question": "Where is Danvion?",
+      "tick": 3,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB01/3/0"
+      ],
+      "stream": "OAKSB01"
+    },
+    {
+      "qid": "OAKSB02_q000",
+      "question": "Where is Serava?",
+      "tick": 3,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB02/3/2"
+      ],
+      "stream": "OAKSB02"
+    },
+    {
+      "qid": "OAKSB02_q002",
+      "question": "Where is Marinth?",
+      "tick": 22,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB02/22/1"
+      ],
+      "stream": "OAKSB02"
+    },
+    {
+      "qid": "OAKSB02_q001",
+      "question": "Where is Danvion?",
+      "tick": 3,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB02/3/1"
+      ],
+      "stream": "OAKSB02"
+    },
+    {
+      "qid": "OAKSB02_q003",
+      "question": "Where is Joralen?",
+      "tick": 1,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB02/1/3"
+      ],
+      "stream": "OAKSB02"
+    },
+    {
+      "qid": "OAKSB03_q003",
+      "question": "Where is Joralen?",
+      "tick": 2,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB03/2/0"
+      ],
+      "stream": "OAKSB03"
+    },
+    {
+      "qid": "OAKSB03_q001",
+      "question": "Where is Danvion?",
+      "tick": 5,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB03/5/1"
+      ],
+      "stream": "OAKSB03"
+    },
+    {
+      "qid": "OAKSB03_q000",
+      "question": "Where is Serava?",
+      "tick": 3,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB03/3/0"
+      ],
+      "stream": "OAKSB03"
+    },
+    {
+      "qid": "OAKSB03_q002",
+      "question": "Where is Marinth?",
+      "tick": 34,
+      "family": "simple_facts",
+      "cohort": "readability",
+      "ids": [
+        "OAKSB03/34/0"
+      ],
+      "stream": "OAKSB03"
+    }
+  ]
+}

@@ -1,0 +1,1866 @@
+{
+  "phase": "test",
+  "manifest_sha256": "27f4427dd450a3b94b8076f37ad0b8898582e280d63d486fc21903d6701420d0",
+  "raw_sha256": "fba2d4e9611480038d1d24db97d1ccf5ce9a6b8f04a31ae6d86285da01b8fa1c",
+  "groups": {
+    "text/all": {
+      "n": 128,
+      "correct": 26,
+      "strict": 26,
+      "stale": 5
+    },
+    "text/first": {
+      "n": 32,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "text/OAKSB04": {
+      "n": 16,
+      "correct": 5,
+      "strict": 5,
+      "stale": 0
+    },
+    "text/simple_facts": {
+      "n": 32,
+      "correct": 8,
+      "strict": 8,
+      "stale": 1
+    },
+    "text/OAKSB04/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/all": {
+      "n": 128,
+      "correct": 17,
+      "strict": 17,
+      "stale": 7
+    },
+    "persist_initial_text_prediction/first": {
+      "n": 32,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB04": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 1
+    },
+    "persist_initial_text_prediction/simple_facts": {
+      "n": 32,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB04/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/all": {
+      "n": 128,
+      "correct": 16,
+      "strict": 16,
+      "stale": 9
+    },
+    "latent/first": {
+      "n": 32,
+      "correct": 3,
+      "strict": 3,
+      "stale": 0
+    },
+    "latent/OAKSB04": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 1
+    },
+    "latent/simple_facts": {
+      "n": 32,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB04/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/all": {
+      "n": 128,
+      "correct": 16,
+      "strict": 16,
+      "stale": 5
+    },
+    "hybrid/first": {
+      "n": 32,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "hybrid/OAKSB04": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 0
+    },
+    "hybrid/simple_facts": {
+      "n": 32,
+      "correct": 5,
+      "strict": 5,
+      "stale": 0
+    },
+    "hybrid/OAKSB04/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/all": {
+      "n": 128,
+      "correct": 16,
+      "strict": 16,
+      "stale": 7
+    },
+    "empty/first": {
+      "n": 32,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "empty/OAKSB04": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 1
+    },
+    "empty/simple_facts": {
+      "n": 32,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB04/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/prior": {
+      "n": 32,
+      "correct": 6,
+      "strict": 6,
+      "stale": 0
+    },
+    "latent/OAKSB04/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/prior": {
+      "n": 32,
+      "correct": 6,
+      "strict": 6,
+      "stale": 0
+    },
+    "hybrid/OAKSB04/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "empty/prior": {
+      "n": 32,
+      "correct": 7,
+      "strict": 7,
+      "stale": 0
+    },
+    "empty/OAKSB04/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/prior": {
+      "n": 32,
+      "correct": 7,
+      "strict": 7,
+      "stale": 0
+    },
+    "text/OAKSB04/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/prior": {
+      "n": 32,
+      "correct": 7,
+      "strict": 7,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB04/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/changed": {
+      "n": 32,
+      "correct": 4,
+      "strict": 4,
+      "stale": 5
+    },
+    "hybrid/OAKSB04/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "empty/changed": {
+      "n": 32,
+      "correct": 4,
+      "strict": 4,
+      "stale": 7
+    },
+    "empty/OAKSB04/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "text/changed": {
+      "n": 32,
+      "correct": 8,
+      "strict": 8,
+      "stale": 5
+    },
+    "text/OAKSB04/changed": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/changed": {
+      "n": 32,
+      "correct": 4,
+      "strict": 4,
+      "stale": 7
+    },
+    "persist_initial_text_prediction/OAKSB04/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "carry_previous_text_prediction/all": {
+      "n": 64,
+      "correct": 16,
+      "strict": 16,
+      "stale": 7
+    },
+    "carry_previous_text_prediction/changed": {
+      "n": 32,
+      "correct": 8,
+      "strict": 8,
+      "stale": 7
+    },
+    "carry_previous_text_prediction/OAKSB04": {
+      "n": 8,
+      "correct": 2,
+      "strict": 2,
+      "stale": 1
+    },
+    "carry_previous_text_prediction/simple_facts": {
+      "n": 16,
+      "correct": 8,
+      "strict": 8,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB04/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "previous_gold_diagnostic/all": {
+      "n": 64,
+      "correct": 32,
+      "strict": 32,
+      "stale": 32
+    },
+    "previous_gold_diagnostic/changed": {
+      "n": 32,
+      "correct": 0,
+      "strict": 0,
+      "stale": 32
+    },
+    "previous_gold_diagnostic/OAKSB04": {
+      "n": 8,
+      "correct": 4,
+      "strict": 4,
+      "stale": 4
+    },
+    "previous_gold_diagnostic/simple_facts": {
+      "n": 16,
+      "correct": 8,
+      "strict": 8,
+      "stale": 8
+    },
+    "previous_gold_diagnostic/OAKSB04/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 4
+    },
+    "latent/changed": {
+      "n": 32,
+      "correct": 3,
+      "strict": 3,
+      "stale": 9
+    },
+    "latent/OAKSB04/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "empty/stable": {
+      "n": 32,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "empty/OAKSB04/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/stable": {
+      "n": 32,
+      "correct": 9,
+      "strict": 9,
+      "stale": 0
+    },
+    "text/OAKSB04/stable": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/stable": {
+      "n": 32,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB04/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/stable": {
+      "n": 32,
+      "correct": 8,
+      "strict": 8,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB04/stable": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/stable": {
+      "n": 32,
+      "correct": 32,
+      "strict": 32,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/OAKSB04/stable": {
+      "n": 4,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "latent/stable": {
+      "n": 32,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "latent/OAKSB04/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/stable": {
+      "n": 32,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "hybrid/OAKSB04/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/counting_fact": {
+      "n": 32,
+      "correct": 7,
+      "strict": 7,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/counting_fact": {
+      "n": 32,
+      "correct": 7,
+      "strict": 7,
+      "stale": 2
+    },
+    "latent/counting_fact": {
+      "n": 32,
+      "correct": 6,
+      "strict": 6,
+      "stale": 5
+    },
+    "hybrid/counting_fact": {
+      "n": 32,
+      "correct": 3,
+      "strict": 3,
+      "stale": 2
+    },
+    "empty/counting_fact": {
+      "n": 32,
+      "correct": 7,
+      "strict": 7,
+      "stale": 3
+    },
+    "carry_previous_text_prediction/counting_fact": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 3
+    },
+    "previous_gold_diagnostic/counting_fact": {
+      "n": 16,
+      "correct": 8,
+      "strict": 8,
+      "stale": 8
+    },
+    "text/bridge_fact": {
+      "n": 32,
+      "correct": 3,
+      "strict": 3,
+      "stale": 1
+    },
+    "persist_initial_text_prediction/bridge_fact": {
+      "n": 32,
+      "correct": 3,
+      "strict": 3,
+      "stale": 1
+    },
+    "latent/bridge_fact": {
+      "n": 32,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "hybrid/bridge_fact": {
+      "n": 32,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "empty/bridge_fact": {
+      "n": 32,
+      "correct": 3,
+      "strict": 3,
+      "stale": 1
+    },
+    "carry_previous_text_prediction/bridge_fact": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 1
+    },
+    "previous_gold_diagnostic/bridge_fact": {
+      "n": 16,
+      "correct": 8,
+      "strict": 8,
+      "stale": 8
+    },
+    "text/comparison_fact": {
+      "n": 32,
+      "correct": 8,
+      "strict": 8,
+      "stale": 3
+    },
+    "persist_initial_text_prediction/comparison_fact": {
+      "n": 32,
+      "correct": 7,
+      "strict": 7,
+      "stale": 4
+    },
+    "latent/comparison_fact": {
+      "n": 32,
+      "correct": 9,
+      "strict": 9,
+      "stale": 3
+    },
+    "hybrid/comparison_fact": {
+      "n": 32,
+      "correct": 7,
+      "strict": 7,
+      "stale": 2
+    },
+    "empty/comparison_fact": {
+      "n": 32,
+      "correct": 6,
+      "strict": 6,
+      "stale": 3
+    },
+    "carry_previous_text_prediction/comparison_fact": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 3
+    },
+    "previous_gold_diagnostic/comparison_fact": {
+      "n": 16,
+      "correct": 8,
+      "strict": 8,
+      "stale": 8
+    },
+    "text/OAKSB05": {
+      "n": 16,
+      "correct": 6,
+      "strict": 6,
+      "stale": 1
+    },
+    "text/OAKSB05/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB05": {
+      "n": 16,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "persist_initial_text_prediction/OAKSB05/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB05": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 2
+    },
+    "latent/OAKSB05/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB05": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 2
+    },
+    "hybrid/OAKSB05/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB05": {
+      "n": 16,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "empty/OAKSB05/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB05/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB05/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "empty/OAKSB05/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB05/prior": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB05/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB05/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 2
+    },
+    "empty/OAKSB05/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "text/OAKSB05/changed": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 1
+    },
+    "persist_initial_text_prediction/OAKSB05/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "carry_previous_text_prediction/OAKSB05": {
+      "n": 8,
+      "correct": 4,
+      "strict": 4,
+      "stale": 2
+    },
+    "carry_previous_text_prediction/OAKSB05/changed": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 2
+    },
+    "previous_gold_diagnostic/OAKSB05": {
+      "n": 8,
+      "correct": 4,
+      "strict": 4,
+      "stale": 4
+    },
+    "previous_gold_diagnostic/OAKSB05/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 4
+    },
+    "latent/OAKSB05/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 2
+    },
+    "empty/OAKSB05/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB05/stable": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB05/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB05/stable": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/OAKSB05/stable": {
+      "n": 4,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "latent/OAKSB05/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB05/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB06": {
+      "n": 16,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB06/first": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB06": {
+      "n": 16,
+      "correct": 4,
+      "strict": 4,
+      "stale": 1
+    },
+    "persist_initial_text_prediction/OAKSB06/first": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "latent/OAKSB06": {
+      "n": 16,
+      "correct": 1,
+      "strict": 1,
+      "stale": 2
+    },
+    "latent/OAKSB06/first": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB06": {
+      "n": 16,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB06/first": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "empty/OAKSB06": {
+      "n": 16,
+      "correct": 4,
+      "strict": 4,
+      "stale": 1
+    },
+    "empty/OAKSB06/first": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "latent/OAKSB06/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB06/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB06/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB06/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB06/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB06/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB06/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "text/OAKSB06/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB06/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "carry_previous_text_prediction/OAKSB06": {
+      "n": 8,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB06/changed": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/OAKSB06": {
+      "n": 8,
+      "correct": 4,
+      "strict": 4,
+      "stale": 4
+    },
+    "previous_gold_diagnostic/OAKSB06/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 4
+    },
+    "latent/OAKSB06/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 2
+    },
+    "empty/OAKSB06/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB06/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB06/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB06/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/OAKSB06/stable": {
+      "n": 4,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "latent/OAKSB06/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB06/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB07": {
+      "n": 16,
+      "correct": 5,
+      "strict": 5,
+      "stale": 1
+    },
+    "text/OAKSB07/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB07": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 1
+    },
+    "persist_initial_text_prediction/OAKSB07/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB07": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 1
+    },
+    "latent/OAKSB07/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB07": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 2
+    },
+    "hybrid/OAKSB07/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB07": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 1
+    },
+    "empty/OAKSB07/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB07/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB07/prior": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "empty/OAKSB07/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB07/prior": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB07/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB07/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 2
+    },
+    "empty/OAKSB07/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "text/OAKSB07/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "persist_initial_text_prediction/OAKSB07/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "carry_previous_text_prediction/OAKSB07": {
+      "n": 8,
+      "correct": 2,
+      "strict": 2,
+      "stale": 2
+    },
+    "carry_previous_text_prediction/OAKSB07/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 2
+    },
+    "previous_gold_diagnostic/OAKSB07": {
+      "n": 8,
+      "correct": 4,
+      "strict": 4,
+      "stale": 4
+    },
+    "previous_gold_diagnostic/OAKSB07/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 4
+    },
+    "latent/OAKSB07/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "empty/OAKSB07/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB07/stable": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB07/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB07/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/OAKSB07/stable": {
+      "n": 4,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "latent/OAKSB07/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB07/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB08": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "text/OAKSB08/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB08": {
+      "n": 16,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "persist_initial_text_prediction/OAKSB08/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB08": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "latent/OAKSB08/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB08": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "hybrid/OAKSB08/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB08": {
+      "n": 16,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "empty/OAKSB08/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB08/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB08/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB08/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB08/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB08/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB08/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "empty/OAKSB08/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "text/OAKSB08/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB08/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "carry_previous_text_prediction/OAKSB08": {
+      "n": 8,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB08/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/OAKSB08": {
+      "n": 8,
+      "correct": 4,
+      "strict": 4,
+      "stale": 4
+    },
+    "previous_gold_diagnostic/OAKSB08/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 4
+    },
+    "latent/OAKSB08/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "empty/OAKSB08/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB08/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB08/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB08/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/OAKSB08/stable": {
+      "n": 4,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "latent/OAKSB08/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB08/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB09": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "text/OAKSB09/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB09": {
+      "n": 16,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "persist_initial_text_prediction/OAKSB09/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB09": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 1
+    },
+    "latent/OAKSB09/first": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB09": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "hybrid/OAKSB09/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB09": {
+      "n": 16,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "empty/OAKSB09/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB09/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB09/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB09/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB09/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB09/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB09/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "empty/OAKSB09/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "text/OAKSB09/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB09/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "carry_previous_text_prediction/OAKSB09": {
+      "n": 8,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB09/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/OAKSB09": {
+      "n": 8,
+      "correct": 4,
+      "strict": 4,
+      "stale": 4
+    },
+    "previous_gold_diagnostic/OAKSB09/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 4
+    },
+    "latent/OAKSB09/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "empty/OAKSB09/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB09/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB09/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB09/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/OAKSB09/stable": {
+      "n": 4,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "latent/OAKSB09/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB09/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB10": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 1
+    },
+    "text/OAKSB10/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB10": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB10/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB10": {
+      "n": 16,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB10/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB10": {
+      "n": 16,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB10/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB10": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "empty/OAKSB10/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB10/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB10/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB10/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB10/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB10/prior": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB10/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB10/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB10/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "persist_initial_text_prediction/OAKSB10/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB10": {
+      "n": 8,
+      "correct": 2,
+      "strict": 2,
+      "stale": 1
+    },
+    "carry_previous_text_prediction/OAKSB10/changed": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "previous_gold_diagnostic/OAKSB10": {
+      "n": 8,
+      "correct": 4,
+      "strict": 4,
+      "stale": 4
+    },
+    "previous_gold_diagnostic/OAKSB10/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 4
+    },
+    "latent/OAKSB10/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "empty/OAKSB10/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB10/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB10/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB10/stable": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/OAKSB10/stable": {
+      "n": 4,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "latent/OAKSB10/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB10/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB11": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 2
+    },
+    "text/OAKSB11/first": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB11": {
+      "n": 16,
+      "correct": 2,
+      "strict": 2,
+      "stale": 1
+    },
+    "persist_initial_text_prediction/OAKSB11/first": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "latent/OAKSB11": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 2
+    },
+    "latent/OAKSB11/first": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB11": {
+      "n": 16,
+      "correct": 3,
+      "strict": 3,
+      "stale": 1
+    },
+    "hybrid/OAKSB11/first": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "empty/OAKSB11": {
+      "n": 16,
+      "correct": 1,
+      "strict": 1,
+      "stale": 1
+    },
+    "empty/OAKSB11/first": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "latent/OAKSB11/prior": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "hybrid/OAKSB11/prior": {
+      "n": 4,
+      "correct": 2,
+      "strict": 2,
+      "stale": 0
+    },
+    "empty/OAKSB11/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "text/OAKSB11/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB11/prior": {
+      "n": 4,
+      "correct": 1,
+      "strict": 1,
+      "stale": 0
+    },
+    "hybrid/OAKSB11/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "empty/OAKSB11/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "text/OAKSB11/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 2
+    },
+    "persist_initial_text_prediction/OAKSB11/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "carry_previous_text_prediction/OAKSB11": {
+      "n": 8,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "carry_previous_text_prediction/OAKSB11/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 1
+    },
+    "previous_gold_diagnostic/OAKSB11": {
+      "n": 8,
+      "correct": 4,
+      "strict": 4,
+      "stale": 4
+    },
+    "previous_gold_diagnostic/OAKSB11/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 4
+    },
+    "latent/OAKSB11/changed": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 2
+    },
+    "empty/OAKSB11/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB11/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "persist_initial_text_prediction/OAKSB11/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "carry_previous_text_prediction/OAKSB11/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "previous_gold_diagnostic/OAKSB11/stable": {
+      "n": 4,
+      "correct": 4,
+      "strict": 4,
+      "stale": 0
+    },
+    "latent/OAKSB11/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "hybrid/OAKSB11/stable": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    }
+  },
+  "primary_hybrid_minus_text_changed": {
+    "estimate": -0.125,
+    "interval95": [
+      -0.21875,
+      -0.03125
+    ],
+    "per_stream": [
+      -0.25,
+      -0.25,
+      0.0,
+      -0.25,
+      0.0,
+      0.0,
+      -0.25,
+      0.0
+    ]
+  }
+}

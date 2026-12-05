@@ -1,0 +1,151 @@
+{
+  "analysis": "post-hoc paired canonical versus reserved write rendering",
+  "lane": "mpnet/native",
+  "device": "cuda",
+  "batch_size": 96,
+  "fit_seconds": 3.460418100003153,
+  "encoder": {
+    "release": "sentence-transformers/all-mpnet-base-v2",
+    "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "subdirectory": "",
+    "config_sha256": "d46a3e04ded82bba22528424480697d394eeda6a27484e08c5bb2bdf5906cfa0"
+  },
+  "e2_sha256": "6d7ed9b2f5d967408134ec622bb49f8ac4effb4d5482db0488d16712d0e7e202",
+  "design_sha256": "092eae89b78e4258869e0c6334e48babfc4b5ae94a4b68ee28e43f5457372f2e",
+  "reserved_report_sha256": "78a70ededc9377bfd70b5bf3c465c8af115eb0a19bbc7a0c127ffaa7ee37d94e",
+  "reserved_prediction_sha256": "1e186a1b5e7295ea462b24862afffbd35341deb2c6ec74d26c57fb7b6a570df5",
+  "implementation_sha256": {
+    "canonical_inversion_control.py": "6269b503327b5ee4c746083e813b2fa8b71b2a206872efa87e06e26841af4c8a",
+    "iterative_inversion.py": "d9d8da34a594a2ea11dc5095d6932db1d30d39e1ed3ecb5e9061a44198a6f8ed",
+    "global_inversion.py": "797017db2215a1520b5dbd579071da3288ac9e028169e2d9d8b6f06a22d38668",
+    "heldout_inversion.py": "4aba4c643edcf8553017f77d2c1a3054bcc56ded5ac84b6aca7c75ad1a3caed0"
+  },
+  "target_payloads_sha256_in_query_order": "d632d0f3e314b343169defc9cda78b5403cf37867fc6d693d1c5ceb2eb523bf7",
+  "prediction_archive_sha256": "5fdf6315b25b24810fde3c7fedbf7b2b70509e3b4cb143138dc4da9e08e004eb",
+  "costs": {
+    "edits": {
+      "physical_hypotheses": 4096,
+      "encoder_batches": 44,
+      "candidate_scores": 4096,
+      "elapsed_seconds": 6.145750299998326,
+      "encode_seconds": 5.360940999991726,
+      "by_budget": {
+        "16": {
+          "physical_hypotheses": 1024,
+          "encoder_batches": 11,
+          "elapsed_seconds": 2.20775020000292,
+          "encode_seconds": 1.526343999998062
+        },
+        "32": {
+          "physical_hypotheses": 2048,
+          "encoder_batches": 22,
+          "elapsed_seconds": 3.512199700002384,
+          "encode_seconds": 2.7898517999929027
+        },
+        "64": {
+          "physical_hypotheses": 4096,
+          "encoder_batches": 44,
+          "elapsed_seconds": 6.145591899999999,
+          "encode_seconds": 5.360940999991726
+        }
+      },
+      "mean_batched_elapsed_seconds_per_question": 0.09602734843747385
+    },
+    "learned-correction": {
+      "physical_hypotheses": 4096,
+      "encoder_batches": 44,
+      "candidate_scores": 4096,
+      "elapsed_seconds": 5.952236400000402,
+      "encode_seconds": 4.831554099997447,
+      "by_budget": {
+        "16": {
+          "physical_hypotheses": 1024,
+          "encoder_batches": 11,
+          "elapsed_seconds": 1.6928642999992007,
+          "encode_seconds": 1.099727199994959
+        },
+        "32": {
+          "physical_hypotheses": 2048,
+          "encoder_batches": 22,
+          "elapsed_seconds": 3.036892900003295,
+          "encode_seconds": 2.191955299997062
+        },
+        "64": {
+          "physical_hypotheses": 4096,
+          "encoder_batches": 44,
+          "elapsed_seconds": 5.9520584999991115,
+          "encode_seconds": 4.831554099997447
+        }
+      },
+      "mean_batched_elapsed_seconds_per_question": 0.09300369375000628
+    }
+  },
+  "paired": {
+    "edits/16": {
+      "subjects": 64,
+      "canonical_exact": 0,
+      "reserved_exact": 0,
+      "reserved_rows": 192,
+      "canonical_minus_reserved_mean": 0.0,
+      "paired_subject_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "edits/32": {
+      "subjects": 64,
+      "canonical_exact": 0,
+      "reserved_exact": 0,
+      "reserved_rows": 192,
+      "canonical_minus_reserved_mean": 0.0,
+      "paired_subject_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "edits/64": {
+      "subjects": 64,
+      "canonical_exact": 3,
+      "reserved_exact": 1,
+      "reserved_rows": 192,
+      "canonical_minus_reserved_mean": 0.04166666666666667,
+      "paired_subject_bootstrap_95": [
+        0.0,
+        0.09375
+      ]
+    },
+    "learned-correction/16": {
+      "subjects": 64,
+      "canonical_exact": 0,
+      "reserved_exact": 0,
+      "reserved_rows": 192,
+      "canonical_minus_reserved_mean": 0.0,
+      "paired_subject_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "learned-correction/32": {
+      "subjects": 64,
+      "canonical_exact": 14,
+      "reserved_exact": 2,
+      "reserved_rows": 192,
+      "canonical_minus_reserved_mean": 0.20833333333333334,
+      "paired_subject_bootstrap_95": [
+        0.109375,
+        0.31770833333333337
+      ]
+    },
+    "learned-correction/64": {
+      "subjects": 64,
+      "canonical_exact": 41,
+      "reserved_exact": 4,
+      "reserved_rows": 192,
+      "canonical_minus_reserved_mean": 0.6197916666666667,
+      "paired_subject_bootstrap_95": [
+        0.5,
+        0.7395833333333334
+      ]
+    }
+  }
+}

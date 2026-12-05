@@ -1,0 +1,37 @@
+{
+  "manifest_sha256": "27f4427dd450a3b94b8076f37ad0b8898582e280d63d486fc21903d6701420d0",
+  "selected": "e2",
+  "selection": {
+    "e2": {
+      "correct": 15,
+      "n": 15,
+      "read_s": 33.009600400000636
+    },
+    "demonstrations": {
+      "correct": 15,
+      "n": 15,
+      "read_s": 29.458648700019694
+    }
+  },
+  "confirmation": {
+    "correct": 14,
+    "n": 14,
+    "read_s": 25.75731769999402
+  },
+  "passed": true,
+  "instruction": "Reply with only the exact answer from the evidence. Do not add punctuation or explanation.",
+  "demonstrations": [
+    [
+      "Evidence: [2.0] Lina moved to the Silver Mill.\nQuestion: Where is Lina?",
+      "Silver Mill"
+    ],
+    [
+      "Evidence: [1.0] Remy visited the lake.\n[3.0] Remy visited the lake.\nQuestion: How many times did Remy visit the lake?",
+      "2"
+    ]
+  ],
+  "frozen_reader_sha256": "3713f4c18955d0297dee4cd6beae6cc50bc67a3a41cd3620357ab0e7a805abbb",
+  "fixture_sha256": "5d872c4d8f4967a2af73af82daa7bb9797dc59529556bca7b39453786fd1fefa",
+  "raw_sha256": "6a5a19b90515569f336295042447ee565d98af221a39c7098364981f7222ea8e",
+  "torch": "2.11.0+cu128"
+}

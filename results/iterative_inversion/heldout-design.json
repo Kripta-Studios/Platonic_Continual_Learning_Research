@@ -1,0 +1,273 @@
+{
+  "seed": 45172,
+  "families": {
+    "subject-fronted": "For unit {subject}, the recorded access code is {value}.",
+    "possessive": "Unit {subject} uses {value} as its access code.",
+    "field-label": "{subject} \u2014 access code {value}."
+  },
+  "cases": [
+    {
+      "subject": "device-hd0e4ca3351515",
+      "answer": "2470"
+    },
+    {
+      "subject": "device-hde15f52cf3d3a",
+      "answer": "0805"
+    },
+    {
+      "subject": "device-hdccc56df554dc",
+      "answer": "0818"
+    },
+    {
+      "subject": "device-hd356fe062e6b6",
+      "answer": "2795"
+    },
+    {
+      "subject": "device-hd8cacc4451751",
+      "answer": "4917"
+    },
+    {
+      "subject": "device-hd3ab26e9c77c2",
+      "answer": "0403"
+    },
+    {
+      "subject": "device-hd70521ba22b2a",
+      "answer": "0833"
+    },
+    {
+      "subject": "device-hd30b4c7377b00",
+      "answer": "0382"
+    },
+    {
+      "subject": "device-hd8d8362eb23d0",
+      "answer": "2589"
+    },
+    {
+      "subject": "device-hda8c7fae9a260",
+      "answer": "0539"
+    },
+    {
+      "subject": "device-hd20686e1547d3",
+      "answer": "0633"
+    },
+    {
+      "subject": "device-hd3e46c096a373",
+      "answer": "2625"
+    },
+    {
+      "subject": "device-hdebfcfbf0d369",
+      "answer": "4426"
+    },
+    {
+      "subject": "device-hd03c5e12bd9b0",
+      "answer": "3077"
+    },
+    {
+      "subject": "device-hdb2f42c8a7aa5",
+      "answer": "0971"
+    },
+    {
+      "subject": "device-hdfef2ede09f82",
+      "answer": "7711"
+    },
+    {
+      "subject": "device-hdd021b1c9338e",
+      "answer": "0614"
+    },
+    {
+      "subject": "device-hd235320c41ff5",
+      "answer": "0055"
+    },
+    {
+      "subject": "device-hd056c0e56d20b",
+      "answer": "3042"
+    },
+    {
+      "subject": "device-hdbd2ccaa9ad45",
+      "answer": "0386"
+    },
+    {
+      "subject": "device-hdfeb4f0579d79",
+      "answer": "0935"
+    },
+    {
+      "subject": "device-hd8962bb5e2ad0",
+      "answer": "4382"
+    },
+    {
+      "subject": "device-hde3c8aef2c4c4",
+      "answer": "1192"
+    },
+    {
+      "subject": "device-hd34dc92c55dc8",
+      "answer": "0751"
+    },
+    {
+      "subject": "device-hdbad9f02803d1",
+      "answer": "7695"
+    },
+    {
+      "subject": "device-hdd9b07fb5b47d",
+      "answer": "0459"
+    },
+    {
+      "subject": "device-hd7b0779bc2965",
+      "answer": "5156"
+    },
+    {
+      "subject": "device-hd97311bfafb6c",
+      "answer": "2145"
+    },
+    {
+      "subject": "device-hd3f307d324f23",
+      "answer": "0276"
+    },
+    {
+      "subject": "device-hd47eda06bc63e",
+      "answer": "6155"
+    },
+    {
+      "subject": "device-hd71c7fe313a54",
+      "answer": "1765"
+    },
+    {
+      "subject": "device-hdb484afd1a38e",
+      "answer": "8532"
+    },
+    {
+      "subject": "device-hdb7956f2afd7b",
+      "answer": "4408"
+    },
+    {
+      "subject": "device-hd8f96cb9a5ae2",
+      "answer": "0678"
+    },
+    {
+      "subject": "device-hd0817bd114a2b",
+      "answer": "2921"
+    },
+    {
+      "subject": "device-hdd5fec32f6b75",
+      "answer": "2270"
+    },
+    {
+      "subject": "device-hd6281ca5a142c",
+      "answer": "8475"
+    },
+    {
+      "subject": "device-hd1dd8e2796e11",
+      "answer": "0146"
+    },
+    {
+      "subject": "device-hd24663e52aa99",
+      "answer": "0106"
+    },
+    {
+      "subject": "device-hd2b5d6a947e28",
+      "answer": "3417"
+    },
+    {
+      "subject": "device-hd3512743a8527",
+      "answer": "5933"
+    },
+    {
+      "subject": "device-hd918b402724e1",
+      "answer": "7038"
+    },
+    {
+      "subject": "device-hdea11ff35b92f",
+      "answer": "0406"
+    },
+    {
+      "subject": "device-hd50ea23259a6b",
+      "answer": "6122"
+    },
+    {
+      "subject": "device-hda74a7e26b7d0",
+      "answer": "8912"
+    },
+    {
+      "subject": "device-hd8f20361bd56f",
+      "answer": "5412"
+    },
+    {
+      "subject": "device-hdec62a764e65d",
+      "answer": "0648"
+    },
+    {
+      "subject": "device-hd429c8ce842e3",
+      "answer": "0660"
+    },
+    {
+      "subject": "device-hd312b6065c762",
+      "answer": "0389"
+    },
+    {
+      "subject": "device-hd99d15d7a56a1",
+      "answer": "0759"
+    },
+    {
+      "subject": "device-hd2bc4c4f95886",
+      "answer": "0745"
+    },
+    {
+      "subject": "device-hda221a4bbe6cd",
+      "answer": "0508"
+    },
+    {
+      "subject": "device-hd94b6f40cecba",
+      "answer": "0437"
+    },
+    {
+      "subject": "device-hd4d30d1eb40c5",
+      "answer": "2942"
+    },
+    {
+      "subject": "device-hdabea29dbb047",
+      "answer": "0553"
+    },
+    {
+      "subject": "device-hd868f49de58c3",
+      "answer": "1638"
+    },
+    {
+      "subject": "device-hd17bda5dee797",
+      "answer": "5345"
+    },
+    {
+      "subject": "device-hdf607b61455e8",
+      "answer": "0213"
+    },
+    {
+      "subject": "device-hd209b78d0c120",
+      "answer": "0154"
+    },
+    {
+      "subject": "device-hde6992385f3ab",
+      "answer": "0286"
+    },
+    {
+      "subject": "device-hd9a74807a81f8",
+      "answer": "6535"
+    },
+    {
+      "subject": "device-hdaf6856d1587f",
+      "answer": "0562"
+    },
+    {
+      "subject": "device-hddc23af74151a",
+      "answer": "0918"
+    },
+    {
+      "subject": "device-hd8aa5917088d1",
+      "answer": "1355"
+    }
+  ],
+  "candidate_rendering": "fixed canonical E2 rendering",
+  "criterion": {
+    "subjects": 64,
+    "absolute_improvement": 0.1,
+    "lower_paired_subject_interval_above": 0,
+    "max_encoded_hypotheses": 64
+  }
+}

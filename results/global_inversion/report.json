@@ -1,0 +1,404 @@
+{
+  "counts": {
+    "mpnet/native": {
+      "all": {
+        "n": 20,
+        "vector_exact": 20,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 20,
+        "leading_zero": 8
+      },
+      "replaced-current": {
+        "n": 7,
+        "vector_exact": 7,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 7,
+        "leading_zero": 3
+      },
+      "historical-replacement": {
+        "n": 7,
+        "vector_exact": 7,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 7,
+        "leading_zero": 1
+      },
+      "leading-zero": {
+        "n": 8,
+        "vector_exact": 8,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 8,
+        "leading_zero": 8
+      },
+      "historical-retraction": {
+        "n": 3,
+        "vector_exact": 3,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 3,
+        "leading_zero": 2
+      },
+      "protected-current": {
+        "n": 2,
+        "vector_exact": 2,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 2,
+        "leading_zero": 2
+      },
+      "acquired-current": {
+        "n": 1,
+        "vector_exact": true,
+        "qwen_exact": false,
+        "top_tie": false,
+        "gold_top_5": true,
+        "leading_zero": false
+      }
+    },
+    "jepa/canonical": {
+      "all": {
+        "n": 20,
+        "vector_exact": 20,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 20,
+        "leading_zero": 8
+      },
+      "replaced-current": {
+        "n": 7,
+        "vector_exact": 7,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 7,
+        "leading_zero": 3
+      },
+      "historical-replacement": {
+        "n": 7,
+        "vector_exact": 7,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 7,
+        "leading_zero": 1
+      },
+      "leading-zero": {
+        "n": 8,
+        "vector_exact": 8,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 8,
+        "leading_zero": 8
+      },
+      "historical-retraction": {
+        "n": 3,
+        "vector_exact": 3,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 3,
+        "leading_zero": 2
+      },
+      "protected-current": {
+        "n": 2,
+        "vector_exact": 2,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 2,
+        "leading_zero": 2
+      },
+      "acquired-current": {
+        "n": 1,
+        "vector_exact": true,
+        "qwen_exact": false,
+        "top_tie": false,
+        "gold_top_5": true,
+        "leading_zero": false
+      }
+    },
+    "jepa/value_first": {
+      "all": {
+        "n": 4,
+        "vector_exact": 4,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 4,
+        "leading_zero": 2
+      },
+      "replaced-current": {
+        "n": 3,
+        "vector_exact": 3,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 3,
+        "leading_zero": 2
+      },
+      "leading-zero": {
+        "n": 2,
+        "vector_exact": 2,
+        "qwen_exact": 0,
+        "top_tie": 0,
+        "gold_top_5": 2,
+        "leading_zero": 2
+      },
+      "acquired-current": {
+        "n": 1,
+        "vector_exact": true,
+        "qwen_exact": false,
+        "top_tie": false,
+        "gold_top_5": true,
+        "leading_zero": false
+      }
+    }
+  },
+  "fixture": {
+    "mpnet/native": [
+      {
+        "lane": "mpnet/native",
+        "query_id": "pair-0739",
+        "evidence_id": "pair-0739",
+        "subject": "device-fix-a71c",
+        "cohort": "transposition-fixture",
+        "cutoff": null,
+        "answer": "0739",
+        "candidate_byte_matches": 1,
+        "prediction": "0739",
+        "exact": true,
+        "score": 1.0000001192092896,
+        "runner_up": "0735",
+        "runner_up_score": 0.9988425970077515,
+        "top_margin": 0.001157522201538086,
+        "top_ties": 1,
+        "gold_score": 1.0000001192092896,
+        "gold_rank_lexicographic": 1,
+        "gold_ties": 1,
+        "hypotheses": 10000,
+        "reader": {
+          "completion": "5555",
+          "generated_ids": [
+            20,
+            20,
+            20,
+            20,
+            151645
+          ],
+          "truncated": false,
+          "source": "mpnet E2 projector"
+        }
+      },
+      {
+        "lane": "mpnet/native",
+        "query_id": "pair-0793",
+        "evidence_id": "pair-0793",
+        "subject": "device-fix-a71c",
+        "cohort": "transposition-fixture",
+        "cutoff": null,
+        "answer": "0793",
+        "candidate_byte_matches": 0,
+        "prediction": "0793",
+        "exact": true,
+        "score": 1.0000001192092896,
+        "runner_up": "0792",
+        "runner_up_score": 0.999638557434082,
+        "top_margin": 0.00036156177520751953,
+        "top_ties": 1,
+        "gold_score": 1.0000001192092896,
+        "gold_rank_lexicographic": 1,
+        "gold_ties": 1,
+        "hypotheses": 10000,
+        "reader": {
+          "completion": "5555",
+          "generated_ids": [
+            20,
+            20,
+            20,
+            20,
+            151645
+          ],
+          "truncated": false,
+          "source": "mpnet E2 projector"
+        }
+      }
+    ],
+    "jepa/canonical": [
+      {
+        "lane": "jepa/canonical",
+        "query_id": "pair-0739",
+        "evidence_id": "pair-0739",
+        "subject": "device-fix-a71c",
+        "cohort": "transposition-fixture",
+        "cutoff": null,
+        "answer": "0739",
+        "candidate_byte_matches": 1,
+        "prediction": "0739",
+        "exact": true,
+        "score": 1.0,
+        "runner_up": "0839",
+        "runner_up_score": 0.9996895790100098,
+        "top_margin": 0.0003104209899902344,
+        "top_ties": 1,
+        "gold_score": 1.0,
+        "gold_rank_lexicographic": 1,
+        "gold_ties": 1,
+        "hypotheses": 10000,
+        "reader": {
+          "completion": "1000",
+          "generated_ids": [
+            16,
+            15,
+            15,
+            15,
+            151645
+          ],
+          "truncated": false,
+          "source": "jepa E2 projector"
+        }
+      },
+      {
+        "lane": "jepa/canonical",
+        "query_id": "pair-0793",
+        "evidence_id": "pair-0793",
+        "subject": "device-fix-a71c",
+        "cohort": "transposition-fixture",
+        "cutoff": null,
+        "answer": "0793",
+        "candidate_byte_matches": 0,
+        "prediction": "0793",
+        "exact": true,
+        "score": 1.0,
+        "runner_up": "0792",
+        "runner_up_score": 0.9999446868896484,
+        "top_margin": 5.53131103515625e-05,
+        "top_ties": 1,
+        "gold_score": 1.0,
+        "gold_rank_lexicographic": 1,
+        "gold_ties": 1,
+        "hypotheses": 10000,
+        "reader": {
+          "completion": "1000",
+          "generated_ids": [
+            16,
+            15,
+            15,
+            15,
+            151645
+          ],
+          "truncated": false,
+          "source": "jepa E2 projector"
+        }
+      }
+    ],
+    "jepa/value_first": []
+  },
+  "candidate_format": "0000..9999",
+  "repeated_writes": {
+    "mpnet/native": {
+      "n": 19,
+      "exact_same_statement_across_batches": 12,
+      "exact_repeated_to_stored": 9,
+      "max_abs_across_batches": 3.0517578125e-05
+    },
+    "jepa/canonical": {
+      "n": 19,
+      "exact_same_statement_across_batches": 12,
+      "exact_repeated_to_stored": 19,
+      "max_abs_across_batches": 0.000244140625
+    },
+    "jepa/value_first": {
+      "n": 4,
+      "exact_same_statement_across_batches": 3,
+      "exact_repeated_to_stored": 2,
+      "max_abs_across_batches": 0.000244140625
+    }
+  },
+  "cohort_sha256": "a987078f0ef18373d206ed2dbd5246ad09717ea9e14f2bc4d02740cb786554bc",
+  "tie_policy": "Ascending lexicographic zero-padded code among exactly equal cosine scores",
+  "source_archive_sha256": {
+    "events.jsonl.gz": "1006eb9f61d9068c439c288a41a3a355562fe06bce16826495bba026fb8319f4",
+    "predictions.jsonl.gz": "e361a793a6e51fa140276ebacaa01110f4b29482ff46f3acbe8722bf1328f726",
+    "questions.jsonl.gz": "4803f752aefebf5d1ed9974c8a69b831d518042e08bee7facf8b03d4dee9e459",
+    "ranked.jsonl.gz": "891040d5c3357078361542cb71fb7158c8925f799baa6ca1a963dd7b16529b71"
+  },
+  "source_payload_sha256": {
+    "mpnet/native": "b14df0316e5461634dfcf0999469488c923d205d20cbd6783fbf403b4efe609d",
+    "jepa/value_first": "072f85236ef52818563c3bc30838cb37386e858331dfc7f233613867ede918d1"
+  },
+  "projector_sha256": {
+    "mpnet": "58059fbf3cf5a225b306d58cc15deb094db951583d7cc3c23a2bf678fdabee48",
+    "jepa": "41c6a242de5520da79938d5ac562c3b8bfae8f729573b1b65af36cd39b735ad3"
+  },
+  "decoder_before_and_after_sha256": "3713f4c18955d0297dee4cd6beae6cc50bc67a3a41cd3620357ab0e7a805abbb",
+  "qwen_synchronized_baseline": {
+    "mpnet/native": {
+      "seconds": 4.398675299999013,
+      "batch": 32,
+      "n": 20,
+      "archived_completion_matches": 18,
+      "archived_token_matches": 5
+    },
+    "jepa/canonical": {
+      "seconds": 2.622203899998567,
+      "batch": 32,
+      "n": 20
+    },
+    "jepa/value_first": {
+      "seconds": 2.741982300001837,
+      "batch": 32,
+      "n": 4
+    }
+  },
+  "checkpoints": {
+    "mpnet": {
+      "release": "sentence-transformers/all-mpnet-base-v2",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "subdirectory": "",
+      "config_sha256": "d46a3e04ded82bba22528424480697d394eeda6a27484e08c5bb2bdf5906cfa0"
+    },
+    "jepa": {
+      "release": "galilai-group/platonic-captioner-photo",
+      "revision": "c93499dfd07fc19c03469074216d9ae26f409f39",
+      "subdirectory": "text_jepa",
+      "config_sha256": "0f09cd12b0080d1161d4f958d32dc6700be5f08767dd38a11417560001d79d14"
+    },
+    "qwen": {
+      "release": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "subdirectory": "",
+      "config_sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+    }
+  },
+  "costs": {
+    "mpnet/native": {
+      "banks": 12,
+      "actual_candidates": 120000,
+      "naive_online_candidates": 200000,
+      "bank_seconds": 96.4778942999983,
+      "online_equivalent_seconds": 156.2449848000033
+    },
+    "jepa/canonical": {
+      "banks": 12,
+      "actual_candidates": 120000,
+      "naive_online_candidates": 200000,
+      "bank_seconds": 135.15588450001087,
+      "online_equivalent_seconds": 222.07824350002193
+    },
+    "jepa/value_first": {
+      "banks": 4,
+      "actual_candidates": 40000,
+      "naive_online_candidates": 40000,
+      "bank_seconds": 49.95495459999802,
+      "online_equivalent_seconds": 49.95495459999802
+    }
+  },
+  "batch": 256,
+  "device": "cuda",
+  "torch": "2.11.0+cu128",
+  "matmul_precision": "highest",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "artifact_sha256": {
+    "costs.jsonl.gz": "9886aec49a7daf6cc3f9289ed6be9c08e0dad3339da51b6c1ce9e353d2acacd8",
+    "jepa-canonical.jsonl.gz": "43e9ec0b57ca3797d764c180ba3341a0736345b3468755e286b65cbd2b701085",
+    "jepa-value_first.jsonl.gz": "cf61fa0ef9f002319dd9c4f2b517c339ca08eaac10bd313ee06a3c73b694c763",
+    "mpnet-native.jsonl.gz": "e372ce0c926ddeec231b686fb16fb2258c3ce485e439cf6cea6650e7804752df"
+  }
+}

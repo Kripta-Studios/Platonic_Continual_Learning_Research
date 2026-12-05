@@ -1,0 +1,164 @@
+{
+  "seed": 541033,
+  "device": "cpu",
+  "checkpoints": {
+    "mpnet": {
+      "release": "sentence-transformers/all-mpnet-base-v2",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "subdirectory": "",
+      "config_sha256": "d46a3e04ded82bba22528424480697d394eeda6a27484e08c5bb2bdf5906cfa0"
+    },
+    "jepa": {
+      "release": "galilai-group/platonic-captioner-photo",
+      "revision": "c93499dfd07fc19c03469074216d9ae26f409f39",
+      "subdirectory": "text_jepa",
+      "config_sha256": "0f09cd12b0080d1161d4f958d32dc6700be5f08767dd38a11417560001d79d14"
+    }
+  },
+  "results": {
+    "mpnet": {
+      "encoding_and_load_seconds": 621.0366170000052,
+      "ridge-256": {
+        "0": {
+          "n": 128,
+          "exact": 13,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        },
+        "2": {
+          "n": 128,
+          "exact": 1,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        },
+        "3": {
+          "n": 128,
+          "exact": 1,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        }
+      },
+      "ridge-4096": {
+        "0": {
+          "n": 128,
+          "exact": 55,
+          "subjects": 64,
+          "both": 19,
+          "wrong_vector_exact": 0
+        },
+        "2": {
+          "n": 128,
+          "exact": 8,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        },
+        "3": {
+          "n": 128,
+          "exact": 0,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        }
+      },
+      "mlp-4096": {
+        "0": {
+          "n": 128,
+          "exact": 51,
+          "subjects": 64,
+          "both": 11,
+          "wrong_vector_exact": 0
+        },
+        "2": {
+          "n": 128,
+          "exact": 8,
+          "subjects": 64,
+          "both": 1,
+          "wrong_vector_exact": 0
+        },
+        "3": {
+          "n": 128,
+          "exact": 0,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        }
+      }
+    },
+    "jepa": {
+      "encoding_and_load_seconds": 585.6713228000008,
+      "ridge-256": {
+        "0": {
+          "n": 128,
+          "exact": 1,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        },
+        "2": {
+          "n": 128,
+          "exact": 0,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        },
+        "3": {
+          "n": 128,
+          "exact": 0,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        }
+      },
+      "ridge-4096": {
+        "0": {
+          "n": 128,
+          "exact": 2,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        },
+        "2": {
+          "n": 128,
+          "exact": 0,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        },
+        "3": {
+          "n": 128,
+          "exact": 0,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        }
+      },
+      "mlp-4096": {
+        "0": {
+          "n": 128,
+          "exact": 0,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        },
+        "2": {
+          "n": 128,
+          "exact": 0,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        },
+        "3": {
+          "n": 128,
+          "exact": 0,
+          "subjects": 64,
+          "both": 0,
+          "wrong_vector_exact": 0
+        }
+      }
+    }
+  }
+}

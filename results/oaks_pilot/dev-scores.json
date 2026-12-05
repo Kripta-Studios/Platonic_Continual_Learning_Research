@@ -1,0 +1,74 @@
+{
+  "phase": "dev",
+  "manifest_sha256": "27f4427dd450a3b94b8076f37ad0b8898582e280d63d486fc21903d6701420d0",
+  "raw_sha256": "d030d82b536e4ae355f965d4fbe17c648fd5613d77c0ca2893f2259cb9dadb4c",
+  "groups": {
+    "text/all": {
+      "n": 15,
+      "correct": 2,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/readability": {
+      "n": 15,
+      "correct": 2,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB00": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/simple_facts": {
+      "n": 15,
+      "correct": 2,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB00/readability": {
+      "n": 4,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB01": {
+      "n": 3,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB01/readability": {
+      "n": 3,
+      "correct": 0,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB02": {
+      "n": 4,
+      "correct": 1,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB02/readability": {
+      "n": 4,
+      "correct": 1,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB03": {
+      "n": 4,
+      "correct": 1,
+      "strict": 0,
+      "stale": 0
+    },
+    "text/OAKSB03/readability": {
+      "n": 4,
+      "correct": 1,
+      "strict": 0,
+      "stale": 0
+    }
+  },
+  "passed": false
+}
