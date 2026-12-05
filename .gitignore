@@ -4,6 +4,7 @@ __pycache__/
 runs/
 *.pt
 !results/e2/*-projector.pt
+!results/e2/*-vectors.pt
 *.sqlite*
 .pytest_cache/
 

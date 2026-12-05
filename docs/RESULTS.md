@@ -12,6 +12,31 @@ A bootstrap-trained four-color linear probe transferred to held-out subjects and
 
 Qwen3-0.6B correctly generated 32/32 calibration colors with the fact in text and 0/32 with empty evidence. The first projector on raw JEPA vectors reached 21/32 in 100 updates. MPNet reached 32/32 in 50. The matched repair subtracted the training-vector mean and scaled each representation to the same global root-mean-square magnitude before the projector. Both reached the calibration threshold after 75 updates on the 32 training facts: JEPA scored 30/32, MPNet 32/32. Both scored 0/32 with wrong-value donor vectors. Fresh processes reproduced every predicted token. The decoder weight digest remained unchanged. This establishes that the instrument can fit a small dataset. The held-out transfer measurement uses separate subjects, new projectors and conditioning statistics fit on bootstrap data. [Calibration runs](../results/p0)
 
+## Exact generation from a frozen decoder
+
+The final readers each saw the same 1,600 bootstrap presentations over 200 optimizer updates. For each of 128 held-out subjects per family, the test asked an identical question twice and supplied two different authoritative values. Neither the encoder nor the decoder changed during this test. The latent prompt contained the question and eight projected embeddings. The frozen decoder's full parameter hash was identical before and after the experiment.
+
+| Oracle evidence | Color exact | Correct on both colors | Code exact |
+| --- | ---: | ---: | ---: |
+| Text | 256/256 | 128/128 | 256/256 |
+| MPNet latent | 230/256 | 104/128 | 0/256 |
+| Released JEPA latent | 112/256 | 19/128 | 0/256 |
+| Empty | 0/256 | 0/128 | 0/256 |
+
+MPNet scored 89.84% on colors, compared with JEPA's 43.75%. The subject-paired difference in favor of MPNet was 46.09 percentage points (95% interval 39.84 to 51.95). Wrong-value donor vectors reduced the counts to 7/256 and 18/256 respectively. The intact-minus-deranged contrasts were +87.11 points for MPNet (95% interval 82.81 to 91.02) and +36.72 for JEPA (30.47 to 42.97). With stale evidence deliberately reinserted, the MPNet reader emitted the old color on 114/128 revised questions and the JEPA reader on 62/128. Under deterministic generation, replaying the old vector repeats the original prediction and supplies no independent trial.
+
+Neither latent reader recovered an unseen four-digit code. MPNet still produced a four-digit string on 200/256 intact trials and JEPA on 249/256. No intact code generation hit the token limit. Supplying the right record was insufficient for these trained interfaces to transmit the exact string. This does not establish that the encoders discard every digit or that a different reader cannot recover codes. The confidence intervals condition on the trained readers.
+
+The temporal gate required at least 231/256 correct colors against the perfect text control plus thresholds for evidence responsiveness. MPNet reached 230. We retained the cutoff and skipped neural stream QA, cross-encoder recovery and matched-accuracy profiling. The structured store and retrieval measurements below proceed independently. [Predictions, source snapshots and projector weights](../results/e2) · [Paired contrasts](../results/e2/contrasts.json)
+
+## Which code information survived encoding?
+
+After observing the code failures, we fitted four position-specific linear classifiers per representation on the same 256 bootstrap codes. Complete strings and subjects in evaluation were unseen. The JEPA probes predicted 31.25% of digits in their correct positions and recovered 2/256 complete strings. MPNet reached 24.51% and 0/256. With wrong donor vectors the digit scores fell to 10.74% and 9.47%. The training-set majority classifier scored 10.45%. The subject-paired difference in digit accuracy between the two intact representations favored JEPA by 6.74 points (95% interval 3.42 to 9.96). Neither recovered both versions of a code for any subject.
+
+At least some exact-field information survived in both vectors. Its accessibility depended on the readout and metric: MPNet transmitted more familiar colors through Qwen, while a position-specific classifier recovered more digits from JEPA. This follow-up reuses the E2 test subjects. It cannot separate projector training, decoder behavior and encoder information loss as causes of the zero complete-code scores. [Fixed follow-up protocol and paired outcomes](DIGIT_PROBE.md)
+
+The two frozen representations shared 34.36% of their top-ten nearest neighbors across 512 bootstrap subjects (random correspondence expectation 1.96%). The first centered principal component accounted for 91.67% of JEPA variance and 53.07% of MPNet variance in this two-family sample. These descriptive geometry measurements are sensitive to the data mixture and do not predict exact string transmission on their own. [Bootstrap geometry](../results/e2/geometry.json)
+
 ## Chronological store and retrieval
 
 In one synthetic world the store processed 1,000 initial facts and 10,000 mutations. It retained 8,000 active bindings. An independent chronological reconstruction matched the answers and supporting events for all 5,685 queries. A fresh process replayed the store and reproduced a 256-query panel.

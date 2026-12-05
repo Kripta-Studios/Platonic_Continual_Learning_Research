@@ -2,6 +2,19 @@
 
 Can a frozen language model answer a question about a newly written fact using only a compact vector? This repository compares factual discrimination by two released encoders and trains a small projector to supply oracle evidence to Qwen3-0.6B. It also contains a versioned CPU store, temporal retrieval benchmark and encoder-alignment utilities.
 
+## Measured result
+
+| Evidence given to frozen Qwen3-0.6B | Color answers correct | Subjects correct before and after a color replacement | New four-digit codes correct |
+| --- | ---: | ---: | ---: |
+| Oracle text | 256/256 | 128/128 | 256/256 |
+| MPNet vector | 230/256 | 104/128 | 0/256 |
+| Released JEPA vector | 112/256 | 19/128 | 0/256 |
+| Empty evidence | 0/256 | 0/128 | 0/256 |
+
+Both readers followed familiar color values better with intact evidence than with wrong-value vectors. Neither recovered a single unseen complete code through the latent prefix. MPNet missed the predeclared temporal promotion gate by one answer. These conclusions apply to the tested eight-slot interface, oracle retrieval and one reader training seed. The study also measures how easily lexical overlap and unchanged temporal labels can inflate aggregate scores. [Results and controls](docs/RESULTS.md) · [Independent review](docs/REVIEW.md) · [Reproduction](docs/REPRODUCTION.md)
+
+![Factual discrimination across eight field types and exact answers from frozen Qwen](results/factual_fidelity.png)
+
 ## Reproduce the pilot
 
 The experiments load already available local snapshots and make no network requests for weights. On the study workstation use the neighboring environment verified in [the runtime guide](docs/RUNTIME.md). Elsewhere, supply a compatible PyTorch environment with transformers, huggingface-hub, scikit-learn, threadpoolctl and NumPy. Matplotlib is needed only for the figure. Use the same revisions for direct replication. Local checkpoint directories can be supplied through `PCL_JEPA` (the `text_jepa` subfolder), `PCL_MPNET` and `PCL_QWEN`. Otherwise the loaders resolve existing snapshots from the Hugging Face cache.

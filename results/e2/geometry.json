@@ -1,0 +1,19 @@
+{
+  "subjects": 512,
+  "k": 10,
+  "split": "bootstrap",
+  "arms": {
+    "jepa": {
+      "effective_covariance_rank": 1.7999474646197755,
+      "top_component_variance_share": 0.9166748647966138,
+      "total_centered_variance": 15.659861343904575
+    },
+    "mpnet": {
+      "effective_covariance_rank": 9.097576573848578,
+      "top_component_variance_share": 0.5306781062017784,
+      "total_centered_variance": 0.4044745460189946
+    }
+  },
+  "shared_neighbor_fraction": 0.3435546875,
+  "random_correspondence_expectation": 0.019569471624266144
+}
