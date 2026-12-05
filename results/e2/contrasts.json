@@ -1,0 +1,146 @@
+{
+  "subject_paired_contrasts": {
+    "category": {
+      "jepa_minus_mpnet": {
+        "subjects": 128,
+        "difference": -0.4609375,
+        "ci95": [
+          -0.51953125,
+          -0.3984375
+        ]
+      },
+      "jepa_minus_text": {
+        "subjects": 128,
+        "difference": -0.5625,
+        "ci95": [
+          -0.6171875,
+          -0.5078125
+        ]
+      },
+      "mpnet_minus_text": {
+        "subjects": 128,
+        "difference": -0.1015625,
+        "ci95": [
+          -0.140625,
+          -0.06640625
+        ]
+      }
+    },
+    "code": {
+      "jepa_minus_mpnet": {
+        "subjects": 128,
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "jepa_minus_text": {
+        "subjects": 128,
+        "difference": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ]
+      },
+      "mpnet_minus_text": {
+        "subjects": 128,
+        "difference": -1.0,
+        "ci95": [
+          -1.0,
+          -1.0
+        ]
+      }
+    }
+  },
+  "four_digit_screen": {
+    "jepa/deranged": {
+      "n": 256,
+      "four_digit_responses": 246,
+      "matching_digits_in_position": [
+        18,
+        23,
+        24,
+        27
+      ],
+      "unique_completions": 17
+    },
+    "jepa/intact": {
+      "n": 256,
+      "four_digit_responses": 249,
+      "matching_digits_in_position": [
+        42,
+        24,
+        21,
+        28
+      ],
+      "unique_completions": 22
+    },
+    "jepa/previous": {
+      "n": 128,
+      "four_digit_responses": 124,
+      "matching_digits_in_position": [
+        10,
+        12,
+        11,
+        16
+      ],
+      "unique_completions": 15
+    },
+    "mpnet/deranged": {
+      "n": 256,
+      "four_digit_responses": 197,
+      "matching_digits_in_position": [
+        15,
+        15,
+        20,
+        28
+      ],
+      "unique_completions": 74
+    },
+    "mpnet/intact": {
+      "n": 256,
+      "four_digit_responses": 200,
+      "matching_digits_in_position": [
+        14,
+        19,
+        18,
+        23
+      ],
+      "unique_completions": 68
+    },
+    "mpnet/previous": {
+      "n": 128,
+      "four_digit_responses": 102,
+      "matching_digits_in_position": [
+        6,
+        9,
+        8,
+        13
+      ],
+      "unique_completions": 45
+    },
+    "text/text": {
+      "n": 256,
+      "four_digit_responses": 256,
+      "matching_digits_in_position": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "unique_completions": 256
+    },
+    "empty/empty": {
+      "n": 256,
+      "four_digit_responses": 0,
+      "matching_digits_in_position": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "unique_completions": 128
+    }
+  }
+}

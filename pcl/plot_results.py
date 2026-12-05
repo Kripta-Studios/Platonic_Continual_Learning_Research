@@ -37,8 +37,11 @@ def main():
             scores = (e2["controls"][f]["text"] if arm == "text"
                       else e2["arms"][arm]["evaluation"][f]["intact"])
             values.append(100 * scores["exact"] / scores["n"])
-        axes[1].bar(np.arange(2) + (i - (len(arms)-1)/2) * 0.22, values,
-                    width=0.20, color=colors[arm], label=names[arm])
+        positions = np.arange(2) + (i - (len(arms)-1)/2) * 0.22
+        axes[1].bar(positions, values, width=0.20, color=colors[arm], label=names[arm])
+        for x, value in zip(positions, values):
+            if value == 0:
+                axes[1].text(x, 1, "0", ha="center", color=colors[arm], fontsize=9)
     axes[1].set_xticks([0, 1], ["Color binding", "New four-digit code"])
     axes[1].set_ylabel("Exact generated answer (%)")
     axes[1].set_title("E2 · Frozen Qwen3-0.6B", loc="left")

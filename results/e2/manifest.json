@@ -1,0 +1,96 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "pcl.reader",
+    "--stage",
+    "e2",
+    "--p0",
+    "results/p0/center-rms"
+  ],
+  "stage": "e2",
+  "device": "cuda",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.17.0",
+  "source_sha256": {
+    "reader.py": "df2b1166d86d37ca5d2ff1345a6c00de38b37d5d213ca0f56573323d7370deda",
+    "models.py": "0e51a79e507bb655a345851bd311562882e520a3a6859aa3fccd11fd175d7bf1"
+  },
+  "facts_sha256": "6d7ed9b2f5d967408134ec622bb49f8ac4effb4d5482db0488d16712d0e7e202",
+  "optimizer_seed": 7,
+  "generator_seed": 7251,
+  "derangement_seed": 7731,
+  "train_facts": 512,
+  "evaluation_facts": 512,
+  "checkpoints": {
+    "jepa": {
+      "release": "galilai-group/platonic-captioner-photo",
+      "revision": "c93499dfd07fc19c03469074216d9ae26f409f39",
+      "subdirectory": "text_jepa",
+      "config_sha256": "0f09cd12b0080d1161d4f958d32dc6700be5f08767dd38a11417560001d79d14"
+    },
+    "mpnet": {
+      "release": "sentence-transformers/all-mpnet-base-v2",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "subdirectory": "",
+      "config_sha256": "d46a3e04ded82bba22528424480697d394eeda6a27484e08c5bb2bdf5906cfa0"
+    },
+    "qwen": {
+      "release": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "subdirectory": "",
+      "config_sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+    }
+  },
+  "pooling": {
+    "jepa": "last-layer CLS, raw",
+    "mpnet": "attention-mask mean, L2-normalized"
+  },
+  "conditioning": "center-rms",
+  "conditioning_rule": "Training-only mean subtraction and shared RMS rescaling to 0.25; saved in projector",
+  "projector": "768 -> 256 -> 8 x decoder width; GELU; PyTorch default Linear initialization",
+  "prompt": "Qwen chat template, thinking disabled, evidence first; same questions and instructions",
+  "mask": "left padding masked; eight evidence slots included; positions count nonpadding tokens",
+  "labels": "mask padding and all prompt tokens; supervise context-tokenized answer and im_end",
+  "optimizer": {
+    "class": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "effective_batch": 8
+  },
+  "updates_max": 200,
+  "max_new_tokens": 16,
+  "generation": "greedy, KV cache; exact after strip",
+  "skipped_arms": [],
+  "qualifying_p0_path": "results/p0/center-rms",
+  "decisions": [
+    "Use synthetic color labels and four-digit code strings, with independent P0 and E2 subjects.",
+    "No E2 validation split because optimization and final checkpoint are fixed.",
+    "Evaluation questions use held-out templates, identical between versions."
+  ],
+  "vectors": {
+    "jepa": {
+      "shape": [
+        1024,
+        768
+      ],
+      "dtype": "torch.float32",
+      "padding_check_max_abs_delta": 4.76837158203125e-07,
+      "max_tokens": 17,
+      "truncated": 0
+    },
+    "mpnet": {
+      "shape": [
+        1024,
+        768
+      ],
+      "dtype": "torch.float32",
+      "padding_check_max_abs_delta": 5.960464477539063e-08,
+      "max_tokens": 17,
+      "truncated": 0
+    }
+  },
+  "decoder_dtype": "torch.bfloat16",
+  "decoder_sha256_before": "3713f4c18955d0297dee4cd6beae6cc50bc67a3a41cd3620357ab0e7a805abbb",
+  "fingerprint_load_seconds": 15.402211699998588
+}
