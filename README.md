@@ -1,0 +1,32 @@
+# Platonic continual learning research
+
+Can a frozen language model answer a question about a newly written fact using only a compact vector? This repository compares factual discrimination by two released encoders and trains a small projector to supply oracle evidence to Qwen3-0.6B. It also contains a versioned CPU store, temporal retrieval benchmark and encoder-alignment utilities.
+
+## Reproduce the pilot
+
+The experiments load already available local snapshots and make no network requests for weights. On the study workstation use the neighboring environment verified in [the runtime guide](docs/RUNTIME.md). Elsewhere, supply a compatible PyTorch environment with transformers, huggingface-hub, scikit-learn, threadpoolctl and NumPy. Matplotlib is needed only for the figure. Use the same revisions for direct replication. Local checkpoint directories can be supplied through `PCL_JEPA` (the `text_jepa` subfolder), `PCL_MPNET` and `PCL_QWEN`. Otherwise the loaders resolve existing snapshots from the Hugging Face cache.
+
+```powershell
+$py = (Resolve-Path '..\marine-echo-jepa\.venv\Scripts\python.exe').Path
+$env:HF_HUB_OFFLINE = '1'
+& $py -m unittest discover -s tests -v
+& $py -m pcl.e1 --out runs/e1
+& $py -m pcl.reader --stage p0 --out runs/p0
+& $py -m pcl.reader --stage e2 --p0 runs/p0 --out runs/e2
+& $py -m pcl.stream --seed 20261205 --partition pilot --output runs/stream
+```
+
+Use a new output directory for each run. P0 trains on 32 calibration facts. E2 uses new subjects and a held-out question formulation to test eight familiar colors and previously unseen four-digit strings. Each question is evaluated twice with different authoritative values. Oracle text, empty evidence, wrong-value vectors and obsolete vectors help distinguish successful factual transmission from guessing. The frozen decoder is checked by parameter digest across training. Ignore local checkpoints and caches when publishing results.
+
+## Study design and source
+
+| Document | Contents |
+| --- | --- |
+| [Implementation plan](docs/IMPLEMENTATION.md) | Component boundaries, phased execution and audit requirements |
+| [Methods](docs/METHODS.md) | Splits, estimands, controls and thresholds |
+| [Binding-swap follow-up](docs/BINDING_SWAP.md) | Paired two-binding evaluation that holds lexical overlap constant |
+| [Temporal pilot](docs/TEMPORAL_PILOT.md) | Criteria for running a frozen reader on writes and replacements |
+| [Memory protocol](docs/MEMORY.md) | Versioning, replay, retrieval, migration and external validation |
+| [Adaptation](docs/ADAPTATION.md) | Matched objectives and anchor-based correction |
+| [Supplied proposal](proposal/README.md) | Original research design, references and archive checksums |
+

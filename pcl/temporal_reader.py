@@ -68,7 +68,8 @@ def main():
         parser.error("Finish the initial phase before applying replacements")
     new = initial if args.phase == "initial" else replacement
     encoder = Encoder(args.arm)
-    version = args.arm + "/" + str(checkpoint(args.arm).resolve().name)
+    # Include the weights digest even when a local checkpoint override is used.
+    version = args.arm + "/" + digest(checkpoint(args.arm) / "model.safetensors")
     vectors = encoder.encode([sentence(event) for event in new])
     del encoder
     gc.collect()
@@ -82,7 +83,7 @@ def main():
         (64, initial[:32], "historical")]
     reader = Reader("cuda")
     projector = Projector(768, reader.embeddings.embedding_dim).cuda()
-    projector.load_state_dict(torch.load(weights, weights_only=True))
+    projector.load_checkpoint(weights)
     projector.eval().requires_grad_(False)
     with LatentStore(out / "memory.sqlite") as db, (out / f"{args.phase}.jsonl").open("x") as log:
         for tick, truth, cohort in panels:

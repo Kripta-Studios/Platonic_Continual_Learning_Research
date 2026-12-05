@@ -9,6 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import time
 
 import torch
 from torch import nn
@@ -68,6 +69,7 @@ def main():
     optimizer = torch.optim.AdamW([*model.parameters(), *head.parameters()], lr=2e-5)
     updates = 0 if args.arm == "C0" else args.steps
     order = []
+    started = time.perf_counter()
     with (args.output / "loss.jsonl").open("w") as log:
         for step in range(updates):
             if len(order) < args.batch:
@@ -91,14 +93,18 @@ def main():
             loss.backward()
             torch.nn.utils.clip_grad_norm_([*model.parameters(), *head.parameters()], 1.0)
             optimizer.step()
-            log.write(json.dumps({"step": step + 1, "loss": loss.item()}) + "\n")
+            log.write(json.dumps({"step": step + 1, "loss": loss.item(),
+                                  "elapsed_s": time.perf_counter() - started}) + "\n")
+            if (step + 1) % 10 == 0:
+                log.flush()
     model.save_pretrained(args.output)
     tok.save_pretrained(args.output)
     manifest = {"arm": args.arm, "seed": args.seed, "steps": updates, "batch": args.batch,
                 "sequences_per_update": 2 * args.batch, "input_checkpoint": args.model.name,
                 "input_sha256": hashlib.sha256(args.data.read_bytes()).hexdigest(),
                 "output_representation": "final encoder CLS before projection head",
-                "torch": str(torch.__version__)}
+                "torch": str(torch.__version__), "elapsed_s": time.perf_counter() - started,
+                "peak_reserved_bytes": torch.cuda.max_memory_reserved() if args.device.startswith("cuda") else 0}
     (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2))
 
 

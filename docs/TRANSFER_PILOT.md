@@ -1,0 +1,8 @@
+# Cross-encoder transfer pilot
+
+Run only if a frozen reader passes the category temporal gate. Select MPNet as reference if it passes, otherwise use the released JEPA. Use the other checkpoint as a replacement encoder. This is cross-checkpoint transfer. A claim about a single encoder adapting over time needs a separate same-initialization study.
+
+Freeze the E2 reader. Generate 1,000 calibration subjects with color facts, seed 1571, and 128 new test subjects with two successive independently sampled distinct colors, seed 1597. Use held-out subject IDs and the same color vocabulary. Compute original-reader accuracy on original embeddings, then accuracy when passing the replacement embeddings directly. Continue to map evaluation only if original accuracy exceeds uncorrected replacement accuracy by at least 10 percentage points. Fit paired anchor means, ridge with identity prior and fixed penalty 0.1, and orthogonal Procrustes. Use the first 10, 30, 100, 300 and 1,000 anchors in a shared deterministic order. Report all budgets and both methods. Do not select a winning budget on these test results.
+
+Record the observed centered rank, mapping error and exact answers on the held-out subjects. Report accuracy and the proportion of subjects for which both answers are correct. Prespecify the primary pilot comparison as ridge with 300 anchors versus uncorrected substitution. Its interval resamples 128 subject pairs, conditional on the fixed reader, model pair and anchor set. The re-encoding reference supplies original vectors for every test record. This trial uses one domain and one pair of released encoders; generalization across families, optimizer seeds and historical mixtures requires additional data.
+

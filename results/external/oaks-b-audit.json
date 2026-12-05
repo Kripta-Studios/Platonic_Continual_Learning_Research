@@ -1,0 +1,127 @@
+{
+  "streams": 12,
+  "counts": {
+    "all": {
+      "questions": 1224,
+      "annotated_chunks": 78994,
+      "adjacent_pairs": 77770,
+      "ordered_equal": 73215,
+      "multiset_equal": 73215
+    },
+    "OAKSB00": {
+      "questions": 111,
+      "annotated_chunks": 6882,
+      "adjacent_pairs": 6771,
+      "ordered_equal": 6347,
+      "multiset_equal": 6347
+    },
+    "type/simple_facts": {
+      "questions": 86,
+      "annotated_chunks": 5548,
+      "adjacent_pairs": 5462,
+      "ordered_equal": 4789,
+      "multiset_equal": 4789
+    },
+    "type/counting_fact": {
+      "questions": 341,
+      "annotated_chunks": 21991,
+      "adjacent_pairs": 21650,
+      "ordered_equal": 20037,
+      "multiset_equal": 20037
+    },
+    "type/bridge_fact": {
+      "questions": 373,
+      "annotated_chunks": 24068,
+      "adjacent_pairs": 23695,
+      "ordered_equal": 22921,
+      "multiset_equal": 22921
+    },
+    "type/comparison_fact": {
+      "questions": 424,
+      "annotated_chunks": 27387,
+      "adjacent_pairs": 26963,
+      "ordered_equal": 25468,
+      "multiset_equal": 25468
+    },
+    "OAKSB01": {
+      "questions": 93,
+      "annotated_chunks": 6138,
+      "adjacent_pairs": 6045,
+      "ordered_equal": 5720,
+      "multiset_equal": 5720
+    },
+    "OAKSB02": {
+      "questions": 109,
+      "annotated_chunks": 7085,
+      "adjacent_pairs": 6976,
+      "ordered_equal": 6539,
+      "multiset_equal": 6539
+    },
+    "OAKSB03": {
+      "questions": 100,
+      "annotated_chunks": 6200,
+      "adjacent_pairs": 6100,
+      "ordered_equal": 5731,
+      "multiset_equal": 5731
+    },
+    "OAKSB04": {
+      "questions": 88,
+      "annotated_chunks": 5808,
+      "adjacent_pairs": 5720,
+      "ordered_equal": 5442,
+      "multiset_equal": 5442
+    },
+    "OAKSB05": {
+      "questions": 105,
+      "annotated_chunks": 6825,
+      "adjacent_pairs": 6720,
+      "ordered_equal": 6304,
+      "multiset_equal": 6304
+    },
+    "OAKSB06": {
+      "questions": 111,
+      "annotated_chunks": 7104,
+      "adjacent_pairs": 6993,
+      "ordered_equal": 6558,
+      "multiset_equal": 6558
+    },
+    "OAKSB07": {
+      "questions": 91,
+      "annotated_chunks": 5824,
+      "adjacent_pairs": 5733,
+      "ordered_equal": 5418,
+      "multiset_equal": 5418
+    },
+    "OAKSB08": {
+      "questions": 88,
+      "annotated_chunks": 5808,
+      "adjacent_pairs": 5720,
+      "ordered_equal": 5416,
+      "multiset_equal": 5416
+    },
+    "OAKSB09": {
+      "questions": 115,
+      "annotated_chunks": 7475,
+      "adjacent_pairs": 7360,
+      "ordered_equal": 6909,
+      "multiset_equal": 6909
+    },
+    "OAKSB10": {
+      "questions": 105,
+      "annotated_chunks": 6825,
+      "adjacent_pairs": 6720,
+      "ordered_equal": 6331,
+      "multiset_equal": 6331
+    },
+    "OAKSB11": {
+      "questions": 108,
+      "annotated_chunks": 7020,
+      "adjacent_pairs": 6912,
+      "ordered_equal": 6500,
+      "multiset_equal": 6500
+    }
+  },
+  "stream_macro_previous_multiset_exact": 0.9417423099359548,
+  "input_sha256": "9e5c700464d0a1c7aff7b1a6a3e745a73f3e82de91b29116a7e7f9248decf31a",
+  "source_revision": "0bbc4b3877eae5f9335f07c5e485aabf1d9136e9"
+}

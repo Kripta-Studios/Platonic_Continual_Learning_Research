@@ -1,3 +1,6 @@
 proposal/** -text
-*.py text eol=lf
+# Hashes in run manifests cover exact source and artifact bytes.
+*.py -text
+results/** -text
+docs/*.md text eol=lf
 
