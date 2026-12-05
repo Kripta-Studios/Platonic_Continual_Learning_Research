@@ -1,0 +1,17 @@
+# Experiment decisions and deviations
+
+| Entry | Decision and evidence available at the time |
+| --- | --- |
+| 1 | Verified the supplied archive and preserved its original bytes under `proposal/`. The workstation had cached Qwen checkpoints and a CUDA-capable neighboring Python environment. The two released encoder fetches were initiated before the request to check all local resources first. Subsequent model runs used existing local checkpoints and libraries. |
+| 2 | The Astra council specified E1, P0 and E2. The pilot uses Qwen3-0.6B, a 256-wide projector bottleneck, eight prefix positions, effective batch eight and one reader optimizer seed. These are smaller pilot settings than the supplied 1.7B main-study proposal. |
+| 3 | E1 completed on five generated worlds. The 93.75% lexical score motivated a separately registered lexical-balanced two-binding test. The overlap finding preceded the follow-up design, which therefore is exploratory relative to the original screen. |
+| 4 | Raw-vector P0 passed for MPNet and failed for JEPA after the fixed budget. Before E2, a matched center-and-scale change was applied to both arms. A repair process started and was stopped before model training while the initial run completed. The matched repair ran serially. Both readers then passed, with identical predictions after process restart. |
+| 5 | The independent code review identified a collision in IDs for the proposed category and code subjects. This was corrected before the E2 dataset was generated. Added checks cover subject partitioning, complete-code disjointness and different-value derangements. All 1,024 E2 record IDs are unique. |
+| 6 | In the CPU store pilot a source change interrupted an early restart verification. The published run used one source version throughout and passed replay. Literal and token-hash retrieval, then BM25, were evaluated independently of any neural reader. |
+| 7 | E2 fitted both projectors on the same sequence of 1,600 presentations before any held-out generation. The code reader was scored with exact string equality after stripping outer whitespace. Both intact code arms scored zero. The temporal gate required 231/256 color answers and evidence-switch controls. Neither arm qualified. |
+| 8 | The code failure prompted a position-specific supervised probe with a fixed protocol, the same held-out E2 subjects, and per-subject derangements. Its confidence intervals describe those data and exclude model-selection or training-seed variation. |
+| 9 | The same-initialization objective screen used the existing released JEPA BERT backbone for all arms. After timing the 100-update C1 adaptation and before scoring any adapted model, the 800-update follow-through was fixed in commit `bbb4389`. Both budgets share test pairs and C0. |
+| 10 | The external OAKS-BABI audit measured the prevalence of unchanged gold answers over adjacent annotated chunks. It used the full twelve streams and reported no neural QA score. |
+
+The primary exclusions are the gated neural stream, cross-encoder QA correction and latency comparison. The proposed five-training-seed finalists, main 1.7B decoder, natural-document QA and parametric LoRA acquisition need separate experiments. All training/reload source snapshots for the reader, per-example predictions and paired comparisons used for the pilot findings are under `results/`. The published stream source at commit `8e2e14e` is the run version; the current entry point additionally protects existing output directories.
+

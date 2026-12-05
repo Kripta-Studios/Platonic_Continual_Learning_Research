@@ -30,7 +30,7 @@ $env:HF_HUB_OFFLINE = '1'
 & $py -m pcl.stream --seed 20261205 --partition pilot --output runs/stream
 ```
 
-Use a new output directory for each run. P0 trains on 32 calibration facts. E2 uses new subjects and a held-out question formulation to test eight familiar colors and previously unseen four-digit strings. Each question is evaluated twice with different authoritative values. Oracle text, empty evidence, wrong-value vectors and obsolete vectors help distinguish successful factual transmission from guessing. The frozen decoder is checked by parameter digest across training. Ignore local checkpoints and caches when publishing results.
+Use a new output directory for each run. P0 trains on 32 calibration facts. E2 uses new subjects and a held-out question formulation to test eight familiar colors and previously unseen four-digit strings. Each question is evaluated twice with different authoritative values. Oracle text, empty evidence, wrong-value vectors and obsolete vectors help distinguish successful factual transmission from guessing. The frozen decoder is checked by parameter digest across training. The public E2 artifacts include the two small projector checkpoints and their vector caches. Full encoder and decoder checkpoints stay local.
 
 ## Study design and source
 
@@ -42,5 +42,9 @@ Use a new output directory for each run. P0 trains on 32 calibration facts. E2 u
 | [Temporal pilot](docs/TEMPORAL_PILOT.md) | Criteria for running a frozen reader on writes and replacements |
 | [Memory protocol](docs/MEMORY.md) | Versioning, replay, retrieval, migration and external validation |
 | [Adaptation](docs/ADAPTATION.md) | Matched objectives and anchor-based correction |
+| [Objective budgets](docs/OBJECTIVE_BUDGET.md) | Fixed comparisons at 100 and 800 encoder updates |
+| [Digit probe](docs/DIGIT_PROBE.md) | Per-position readout of unseen codes and wrong-vector controls |
+| [External audit](docs/EXTERNAL_AUDIT.md) | Changing versus unchanged answers in OAKS-BABI |
+| [Run ledger](docs/RUN_LEDGER.md) | Calibration repairs, provenance, scope and gated experiments |
 | [Supplied proposal](proposal/README.md) | Original research design, references and archive checksums |
 

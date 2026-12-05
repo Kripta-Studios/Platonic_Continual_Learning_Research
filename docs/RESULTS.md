@@ -47,3 +47,7 @@ The fixed lexical retriever recovered all 2,000 final new direct facts at top on
 
 Across all 12 OAKS-BABI streams, 1,224 questions contributed 77,770 adjacent annotated question–chunk pairs. The previous chunk's gold answer stayed exactly correct on 73,215 pairs (94.14%). Only 4,555 pairs changed. A reader that missed every such change could therefore appear accurate in an aggregate dominated by unchanged answers. We used the previous annotated answer to measure label persistence. Evaluating a neural reader with actual evidence requires separate scoring on changed and unchanged targets. [Audit counts](../results/external/oaks-b-audit.json) · [Dataset source](https://github.com/adobe-research/OAKS/tree/0bbc4b3877eae5f9335f07c5e485aabf1d9136e9)
 
+## Resource interpretation
+
+The 1,024 factual sentences in the E2 cache occupy 36,336 UTF-8 bytes before framing, or 35.48 bytes per record. A compact 768-component BF16 vector needs 1,536 bytes per record, 43.3 times this short-sentence payload. Retaining source evidence, indexes and versions adds to storage. The published caches preserve FP32 encoder outputs for reproduction, whereas the writable store implements BF16 payloads. Eight positions per fact reach the decoder in the latent condition. This token budget and the storage calculation do not measure end-to-end inference cost. No arm reached the matched-accuracy profiling gate.
+

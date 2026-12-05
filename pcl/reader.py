@@ -445,6 +445,8 @@ def main():
         run["reload_source_sha256"] = digest(Path(__file__))
         write_json(out / "summary.json", run)
         return
+    if (out / "manifest.json").exists() or (out / "facts.jsonl").exists():
+        parser.error("Output contains a previous run. Choose a fresh --out directory.")
     conditioning = args.conditioning or "identity"
     if stage == "e2":
         p0 = json.loads((args.p0 / "summary.json").read_text(encoding="utf-8"))

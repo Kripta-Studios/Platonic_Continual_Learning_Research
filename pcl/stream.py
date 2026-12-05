@@ -669,6 +669,8 @@ def main():
     if args.reopen:
         reopen_check(args.reopen, args.output)
     else:
+        if (args.output / "events.jsonl.gz").exists():
+            parser.error("Output contains a previous stream. Choose a fresh --output directory.")
         run(args.seed, args.partition, args.output)
 
 

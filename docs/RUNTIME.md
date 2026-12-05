@@ -8,9 +8,10 @@ $env:HF_HUB_OFFLINE = '1'
 $env:TOKENIZERS_PARALLELISM = 'false'
 nvidia-smi --query-gpu=name,driver_version,memory.total,memory.free --format=csv
 & $py -c "import torch, transformers; print(torch.__version__, torch.version.cuda, transformers.__version__, torch.cuda.get_device_name(), torch.cuda.is_bf16_supported(), torch.cuda.mem_get_info())"
-& $py -m pcl.reader --stage p0
-& $py -m pcl.e1
-& $py -m pcl.reader --stage e2
+& $py -m pcl.reader --stage p0 --out runs/p0
+& $py -m pcl.e1 --out runs/e1
+& $py -m pcl.reader --stage p0 --conditioning center-rms --out runs/p0-calibrated
+& $py -m pcl.reader --stage e2 --p0 runs/p0-calibrated --out runs/e2
 ```
 
 Run each stage separately and inspect its artifacts before proceeding. Check the stage CLI help for the run configuration and output paths. The downstream stream entry point is `python -m pcl.stream`. Stream results require a frozen reader, a recorded split, and a passing oracle-evidence transfer check for the representation being tested.
