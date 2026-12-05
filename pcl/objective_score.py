@@ -31,6 +31,7 @@ def interval(rows, a, b):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", type=Path, required=True, help="Contains C0, C1, J1 and Jbad directories")
+    parser.add_argument("--c0", type=Path, help="Reuse an existing unchanged C0 checkpoint")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(exist_ok=False, parents=True)
@@ -39,7 +40,7 @@ def main():
     arms = ["C0", "C1", "J1", "Jbad"]
     summary = {"arms": {}}
     for arm in arms:
-        folder = args.models / arm
+        folder = args.c0 if arm == "C0" and args.c0 is not None else args.models / arm
         manifest = json.loads((folder / "manifest.json").read_text())
         if manifest["arm"] != arm:
             raise ValueError(f"Incorrect checkpoint for {arm}")
