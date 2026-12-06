@@ -208,17 +208,26 @@ class Reader:
         return F.cross_entropy(logits, labels[:, 1:][selected])
 
     @torch.inference_mode()
-    def generate(self, rows, evidence, projector=None, vectors=None, batch_size=32):
+    def generate(self, rows, evidence, projector=None, vectors=None, batch_size=32,
+                 *, fixed_output_tokens=None):
         results = []
         for start in range(0, len(rows), batch_size):
             chunk = rows[start:start + batch_size]
             prefix = None if projector is None else projector(vectors[start:start + batch_size])
             embed, mask, _ = self.batch(chunk, evidence, prefix)
             limit = 256 if getattr(self, "thinking", False) else MAX_NEW
+            generation_options = {}
+            if fixed_output_tokens is not None:
+                # Time the registered number of steps; still score up to the first EOS.
+                limit = fixed_output_tokens
+                generation_options["eos_token_id"] = None
             ids = self.decoder.generate(
                 inputs_embeds=embed, attention_mask=mask, do_sample=False,
                 max_new_tokens=limit, use_cache=True, pad_token_id=self.pad,
+                **generation_options,
             )
+            if fixed_output_tokens is not None and ids.shape[1] != fixed_output_tokens:
+                raise ValueError("Generation did not match registered latency cell")
             for sequence in ids.tolist():
                 stop = next((i for i, token in enumerate(sequence) if token in self.stops), None)
                 raw = self.tokenizer.decode(sequence[:stop], skip_special_tokens=False)

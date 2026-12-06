@@ -49,8 +49,9 @@ def git(root, *args):
 
 def snapshot(root):
     docs = sorted([root / "docs/CONSEJO_FASE3_ES.md", *root.glob("docs/FASE3_*.md")])
-    if len(docs) != 7 or root / "docs/FASE3_ENMIENDA_DIAG_JEPA.md" not in docs:
-        raise ValueError("Expected the six Phase 3 protocol documents and the JEPA amendment")
+    amendments = {"FASE3_ENMIENDA_DIAG_JEPA.md", "FASE3_ENMIENDA_SYS0_TERMAL.md"}
+    if len(docs) != 8 or not amendments.issubset(p.name for p in docs):
+        raise ValueError("Expected the six Phase 3 protocol documents and both amendments")
     sources = [p for d in ("pcl", "scripts", "tests") for p in (root / d).glob("*.py")]
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as archive:

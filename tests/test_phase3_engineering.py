@@ -344,7 +344,7 @@ def test_diag_data_gate_is_independent_of_whitening(tmp_path, monkeypatch, repla
 
 
 @pytest.mark.parametrize("qcam", [None, "qcam-v2.json", "qcam-longstream.json"])
-def test_reader_outcome_03_only_blocks_qcam(tmp_path, monkeypatch, qcam):
+def test_reader_outcome_03_only_blocks_qcam(tmp_path, monkeypatch, qcam, thermal_report):
     from pcl import stream_v3
     from scripts import verify_phase3_migration
 
@@ -354,8 +354,7 @@ def test_reader_outcome_03_only_blocks_qcam(tmp_path, monkeypatch, qcam):
                pre_run_source_sha256=hashlib.sha256(source).hexdigest()))
     monkeypatch.setattr(lock_phase3, "snapshot", lambda _: (source, "p"))
     monkeypatch.setattr(verify_phase3, "verify_diag", lambda *a, **kw: {"data_pass": True})
-    write_json(tmp_path / "sys0-breakeven.json", {})
-    monkeypatch.setattr(verify_phase3, "check_system", lambda _: True)
+    write_json(tmp_path / "sys0-breakeven.json", thermal_report)
     monkeypatch.setattr(verify_phase3, "verify_reader0", lambda *a: {"target_decoder": None})
     if qcam:
         (tmp_path / qcam).touch()
@@ -368,6 +367,8 @@ def test_reader_outcome_03_only_blocks_qcam(tmp_path, monkeypatch, qcam):
     (tmp_path / "external_manifest.json").touch()
     monkeypatch.setattr(verify_phase3, "audit_contrasts", lambda _: {"E1": {}})
     report = verify_phase3.verify(tmp_path)
+    assert report["G-SYS-0"] is False
+    assert report["G-SYS-0-integrity"] is True
     assert report["G-READER-0"]["target_decoder"] is None
     assert report["G-MIG-v3"] and report["G-TEMP-v3"] and report["G-EXT-v3"] == {"E1": {}}
 
@@ -398,14 +399,16 @@ def test_finalize_extends_only_temporary_ledger(tmp_path, monkeypatch):
     assert ledger.read_bytes() == old_ledger
 
 
-def test_system_rescores_raw_trials():
+@pytest.fixture
+def system_report():
     from pcl.breakeven import CELLS, run_trials
 
     models = {}
     for model in ("qwen", "qwen17"):
         cells = []
         for seed, (batch, length, output) in enumerate(CELLS):
-            samples = dict(text=(1.0, 0.1, 2.0), oracle=(0.5, 0.05, 1.0))
+            oracle_e2e = 1.0 if (batch, length, output) == (4, 2048, 4) else 1.5
+            samples = dict(text=(1.0, 0.1, 2.0), oracle=(0.5, 0.05, oracle_e2e))
             result = run_trials(str, samples.__getitem__, lambda: None, dict, 30, seed)
             cells.append(
                 dict(
@@ -419,10 +422,120 @@ def test_system_rescores_raw_trials():
         models[model] = dict(
             cells=cells, ghw_pass=True, graph_eager_parity_token_ids=list(range(12))
         )
-    assert verify_phase3.check_system(dict(models=models, **{"pass": True}))
-    models["qwen"]["cells"][0]["p95_ratio"] = 0.1
+    return {"models": models, "pass": True}
+
+
+@pytest.fixture
+def thermal_report(system_report):
+    from pcl.breakeven import summarize
+
+    for cell in system_report["models"]["qwen17"]["cells"]:
+        if cell["batch"] != 1:
+            continue
+        for row in cell["trials"][20:]:
+            row["samples"]["text"] = (1.0, 0.1, 2.4)
+        stats = summarize([row["samples"]["text"] for row in cell["trials"]])
+        cell["stats"]["text"] = stats
+        cell.update(thermal_parity_pass=False, cooldown=True, passes=False,
+                    p95_ratio=cell["stats"]["oracle"]["p95"][2] / stats["p95"][2])
+    system_report["pass"] = False
+    return system_report
+
+
+def test_system_rescores_raw_trials(system_report):
+    assert verify_phase3.check_system(system_report)
+    assert verify_phase3.check_system_integrity(system_report)
+    system_report["models"]["qwen"]["cells"][0]["p95_ratio"] = 0.1
     with pytest.raises(ValueError, match="eligibility"):
-        verify_phase3.check_system(dict(models=models, **{"pass": True}))
+        verify_phase3.check_system_integrity(system_report)
+
+
+def test_thermal_drift_preserves_accuracy_admission(tmp_path, monkeypatch, thermal_report):
+    from pcl import breakeven
+
+    assert verify_phase3.check_system(thermal_report) is False
+    assert verify_phase3.check_system_integrity(thermal_report) is True
+    (tmp_path / "lock_state.json").touch()
+    write_json(tmp_path / "sys0-breakeven.json", thermal_report)
+    monkeypatch.setattr(breakeven, "require_engineering_gate", lambda _: None)
+    monkeypatch.setattr(verify_phase3, "verify_reader0", lambda *_: {})
+    assert verify_phase3.require_stage_zero(tmp_path) == tmp_path
+    thermal_report["pass"] = True
+    with pytest.raises(ValueError, match="G-SYS-0"):
+        verify_phase3.check_system(thermal_report)
+    with pytest.raises(ValueError, match="G-SYS-0"):
+        verify_phase3.check_system_integrity(thermal_report)
+
+
+def test_integrity_requires_safe_vram_in_every_cell(thermal_report):
+    cell = next(c for c in thermal_report["models"]["qwen17"]["cells"] if c["batch"] == 1)
+    cell["peak_reserved_bytes"] = vram_cap("qwen17") + 1
+    assert verify_phase3.check_system_integrity(thermal_report) is False
+
+
+def test_reader_and_qcam_accuracy_runners_accept_integrity(tmp_path, monkeypatch, thermal_report):
+    import sys
+    from pcl import breakeven, qcam_v2, reader_gate
+
+    write_json(tmp_path / "sys0-breakeven.json", thermal_report)
+    monkeypatch.setattr(breakeven, "require_engineering_gate", lambda _: None)
+    monkeypatch.setattr(verify_phase3, "verify_reader0", lambda *_: {})
+    summary = dict(target_decoder="qwen17", target_decoder_ghw_pass=True, cells=[
+        dict(decoder="qwen17", dataset="binding", arm="text", thinking=False, accuracy=0.8)
+    ])
+    out = tmp_path / "reader0-ep31.json"
+    write_json(out, summary)
+    monkeypatch.setattr(torch.cuda, "mem_get_info", lambda: (2**32, 2**33))
+    monkeypatch.setattr(torch.cuda, "set_per_process_memory_fraction", lambda _: None)
+    qcam_v2.admit(tmp_path, "qwen17", ep33=False)
+
+    class ReaderAdmitted(Exception):
+        pass
+
+    def reach_reader(device, decoder):
+        raise ReaderAdmitted(decoder)
+
+    monkeypatch.setattr(reader_gate, "Reader", reach_reader)
+    monkeypatch.setattr(sys, "argv", ["reader", "--gate-0b", "--out", str(out)])
+    with pytest.raises(ReaderAdmitted, match="qwen"):
+        reader_gate.main()
+
+
+@pytest.mark.parametrize("decoder", ["qwen", "qwen17"])
+def test_latency_uses_only_eligible_longstream_cells(thermal_report, decoder):
+    from pcl.qcam_v2 import longstream_batches
+
+    assert tuple(longstream_batches(thermal_report, decoder)) == (4,)
+    for cell in thermal_report["models"][decoder]["cells"]:
+        cell["passes"] = cell["length"] != 2048 or cell["output"] != 4
+    with pytest.raises(ValueError):
+        longstream_batches(thermal_report, decoder)
+
+
+def test_integrity_requires_eligible_cell_for_each_model(system_report):
+    model = system_report["models"]["qwen17"]
+    cell = next(c for c in model["cells"] if c["passes"])
+    slower = next(c for c in model["cells"] if not c["passes"])
+    for field in ("trials", "blocks", "stats", "passes", "p95_ratio"):
+        cell[field] = slower[field]
+    model["ghw_pass"] = False
+    assert verify_phase3.check_system(system_report) is True
+    assert verify_phase3.check_system_integrity(system_report) is False
+
+
+@pytest.mark.parametrize("damage", ["parity", "order", "trace"])
+def test_integrity_verifies_evidence_in_ineligible_cells(thermal_report, damage):
+    model = thermal_report["models"]["qwen17"]
+    cell = next(c for c in model["cells"] if c["batch"] == 1)
+    if damage == "parity":
+        model["graph_eager_parity_token_ids"].pop()
+    elif damage == "order":
+        for row in cell["trials"]:
+            row["order"] = ["oracle", "text"]
+    else:
+        cell["trials"][0]["samples"]["text"] = (0, 0, 0)
+    with pytest.raises(ValueError):
+        verify_phase3.check_system_integrity(thermal_report)
 
 
 def test_temporal_failure_skips_model_loading(tmp_path, monkeypatch):

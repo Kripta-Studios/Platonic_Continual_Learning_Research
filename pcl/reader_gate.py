@@ -165,12 +165,12 @@ def main():
     args = parser.parse_args()
     out = args.out if args.out.suffix == ".json" else args.out / "reader0-ep31.json"
     from .breakeven import StageBudget, require_engineering_gate
-    from scripts.verify_phase3 import check_system
+    from scripts.verify_phase3 import check_system_integrity
 
-    require_engineering_gate(args.out.parent)
-    hardware = json.loads((args.out.parent / "sys0-breakeven.json").read_bytes())
-    if not hardware["pass"] or not check_system(hardware):
-        raise ValueError("G-SYS-0 must pass before reader evaluation")
+    require_engineering_gate(out.parent)
+    hardware = json.loads((out.parent / "sys0-breakeven.json").read_bytes())
+    if not check_system_integrity(hardware):
+        raise ValueError("G-SYS-0-integrity must pass before reader evaluation")
     out.parent.mkdir(parents=True, exist_ok=True)
     report = {"cells": [], "decoder_sha256": {}}
     budget = StageBudget("reader0", 0.5, 2 * 2 * (2 * 512 + 2 * 4 * 256))

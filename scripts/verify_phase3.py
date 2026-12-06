@@ -153,23 +153,29 @@ def verify_diag(folder, *, recompute_ranks=False):
     }
 
 
-def check_system(report):
+def check_system_integrity(report):
+    """Verify the strict decision and derive hardware admission for accuracy runs."""
     from pcl.breakeven import CELLS, summarize
     from pcl.hardware import vram_cap
 
     valid = True
+    integrity = True
     if set(report["models"]) != {"qwen", "qwen17"}:
         raise ValueError("Incomplete decoder grid")
     for decoder, model in report["models"].items():
         cells = model["cells"]
-        if len(model["graph_eager_parity_token_ids"]) != 12:
+        tokens = model["graph_eager_parity_token_ids"]
+        if len(tokens) != 12 or any(type(token) is not int or token < 0 for token in tokens):
             raise ValueError("Missing eager/graph token parity")
         flags = []
         if sorted((c["batch"], c["length"], c["output"]) for c in cells) != sorted(CELLS):
             raise ValueError("Incomplete hardware grid")
         for c in cells:
             if c.get("error"):
+                if c["passes"]:
+                    raise ValueError("Failed hardware cell marked eligible")
                 valid = False
+                integrity = False
                 flags.append(False)
                 continue
             orders = [tuple(row["order"]) for row in c["trials"]]
@@ -186,12 +192,22 @@ def check_system(report):
             flags.append(stable and safe and ratio <= 0.55)
             if flags[-1] != c["passes"] or not np.isclose(ratio, c["p95_ratio"]):
                 raise ValueError("Hardware eligibility differs from measured traces")
+            if stable != c["thermal_parity_pass"]:
+                raise ValueError("Thermal parity differs from measured traces")
             valid &= stable and safe
+            integrity &= safe
         if any(flags) != model["ghw_pass"]:
             raise ValueError("Incorrect hardware pre-gate")
+        integrity &= any(flags)
     if report["pass"] != valid:
         raise ValueError("Incorrect G-SYS-0 decision")
-    return bool(valid)
+    return bool(integrity)
+
+
+def check_system(report):
+    """Return the original strict gate after rescoring the entire hardware grid."""
+    check_system_integrity(report)
+    return report["pass"]
 
 
 def verify_reader0(folder, hardware):
@@ -255,7 +271,7 @@ def require_stage_zero(out):
         raise ValueError("Phase 3 requires a pre-run lock")
     require_engineering_gate(folder)
     hardware = read(folder / "sys0-breakeven.json")
-    if not check_system(hardware):
+    if not check_system_integrity(hardware):
         raise ValueError("Stage 3.0B has not qualified")
     verify_reader0(folder, hardware)
     return folder
@@ -395,9 +411,10 @@ def verify(folder):
             raise ValueError("Unexpected experimental evidence after failed Stage 3.0A gate")
         return {**report, "stop": "3.0A"}
     hardware = read(folder / "sys0-breakeven.json")
-    system = check_system(hardware)
-    report.update({"G-SYS-0": system, "used_checkpoints": ["qwen", "qwen17", "mpnet"]})
-    if not system:
+    integrity = check_system_integrity(hardware)
+    report.update({"G-SYS-0": hardware["pass"], "G-SYS-0-integrity": integrity,
+                   "used_checkpoints": ["qwen", "qwen17", "mpnet"]})
+    if not integrity:
         return {**report, "stop": "3.0B"}
     report["G-READER-0"] = verify_reader0(folder, hardware)
     has_qcam = any((folder / name).exists() for name in ("qcam-v2.json", "qcam-longstream.json"))

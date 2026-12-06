@@ -287,12 +287,12 @@ def release():
 
 def admit(out, decoder, ep33):
     from .breakeven import require_engineering_gate
-    from scripts.verify_phase3 import check_system, verify_reader0
+    from scripts.verify_phase3 import check_system_integrity, verify_reader0
 
     require_engineering_gate(out)
     hardware = json.loads((out / "sys0-breakeven.json").read_bytes())
-    if not check_system(hardware):
-        raise ValueError("G-SYS-0 did not pass")
+    if not check_system_integrity(hardware):
+        raise ValueError("G-SYS-0-integrity did not pass")
     verify_reader0(out, hardware)
     reader_gate = json.loads((out / "reader0-ep31.json").read_bytes())
     if (
@@ -462,6 +462,15 @@ def run_binding(out, work, decoder):
     )
 
 
+def longstream_batches(hardware, decoder):
+    """Batch sizes eligible for the four-token LongStream-2048 latency test."""
+    batches = sorted(c["batch"] for c in hardware["models"][decoder]["cells"]
+                     if c["length"] == 2048 and c["output"] == 4 and c["passes"])
+    if not batches:
+        raise ValueError("No qualified LongStream-2048, T=4 latency cell")
+    return tuple(batches)
+
+
 def run_longstream(out, work, decoder):
     from .qcam import prefix
     from .reader import derange
@@ -469,10 +478,14 @@ def run_longstream(out, work, decoder):
     from transformers import AutoTokenizer
     from .models import checkpoint
 
+    hardware = json.loads((out / "sys0-breakeven.json").read_bytes())
+    batches = longstream_batches(hardware, decoder)
+    reader0 = json.loads((out / "reader0-ep31.json").read_bytes())
+    if reader0["thinking"]:
+        raise ValueError("The qualified T=4 latency test cannot evaluate the thinking baseline")
     tokenizer = AutoTokenizer.from_pretrained(
         checkpoint(decoder), local_files_only=True
     )
-    reader0 = json.loads((out / "reader0-ep31.json").read_bytes())
     selective_profile = max(
         (
             r
@@ -485,8 +498,8 @@ def run_longstream(out, work, decoder):
         key=lambda r: (r["support_recall"], -r["p95_s"]),
     )
     selective_budget = int(selective_profile["arm"].split("-")[1])
-    cells, provenance, deltas = [], [], {size: [[], []] for size in (1, 4)}
-    budget = StageBudget("ep33", 3.0, len(SEEDS) * 2 * 256)
+    cells, provenance, deltas = [], [], {size: [[], []] for size in batches}
+    budget = StageBudget("ep33", 3.0, len(SEEDS) * len(batches) * 256)
     with gzip.open(out / "qcam-longstream.jsonl.gz", "xt", encoding="utf-8") as file:
         for seed in SEEDS:
             rows = list(passages(tokenizer, seed, 2048))
@@ -521,7 +534,7 @@ def run_longstream(out, work, decoder):
                 QCAMv2(reader.embeddings.embedding_dim, 1.0).to(reader.device).eval()
             )
             model.load_state_dict(state["model"])
-            for size in (1, 4):
+            for size in batches:
                 torch.cuda.reset_peak_memory_stats()
                 latency = {
                     arm: [] for arm in ("latent", "deranged", "text", "selective")
@@ -546,13 +559,7 @@ def run_longstream(out, work, decoder):
                                     else chunk
                                 )
                                 slots = prefix(model, bank, source)
-                                gens = reader.generate(
-                                    chunk,
-                                    "latent",
-                                    nn.Identity(),
-                                    slots,
-                                    batch_size=size,
-                                )
+                                generation_args = (chunk, "latent", nn.Identity(), slots)
                             else:
                                 evidence = (
                                     [
@@ -567,13 +574,17 @@ def run_longstream(out, work, decoder):
                                     if arm == "selective"
                                     else chunk
                                 )
-                                gens = reader.generate(
-                                    evidence, "text", batch_size=size
-                                )
+                                generation_args = (evidence, "text")
+                            timed = reader.generate(
+                                *generation_args, batch_size=size, fixed_output_tokens=4
+                            )
                         torch.cuda.synchronize()
                         elapsed = time.perf_counter() - start
                         latency[arm].append(elapsed)
-                        for r, g in zip(chunk, gens, strict=True):
+                        # The latency probe cannot shorten the registered accuracy completion.
+                        gens = (reader.generate(*generation_args, batch_size=size)
+                                if any(g["truncated"] for g in timed) else timed)
+                        for r, g, probe in zip(chunk, gens, timed, strict=True):
                             score = score_answer(
                                 g["completion"], r["answer"], reader.thinking
                             )
@@ -585,6 +596,7 @@ def run_longstream(out, work, decoder):
                                         seed=seed,
                                         arm=arm,
                                         batch=size,
+                                        latency_token_ids=probe["generated_ids"],
                                         answer=r["answer"],
                                         completion=g["completion"],
                                         **score,
@@ -629,6 +641,8 @@ def run_longstream(out, work, decoder):
                     dict(
                         seed=seed,
                         batch=size,
+                        length=2048,
+                        output=4,
                         p95_s=p95,
                         latency_s=latency,
                         drift=drift,
@@ -665,7 +679,7 @@ def run_longstream(out, work, decoder):
     passed = any(
         all(c["passes"] for c in cells if c["batch"] == size)
         and all(x["p_holm"] < 0.05 for x in tests[size])
-        for size in (1, 4)
+        for size in batches
     )
     write_json(
         out / "qcam-longstream.json",
@@ -698,7 +712,7 @@ def main():
     parser.add_argument("--seeds", nargs="+", default=["7", "17", "29"])
     parser.add_argument("--regimes", choices=["A,B"], default="A,B")
     parser.add_argument("--length", "--eval-longstream", type=int, choices=[2048])
-    parser.add_argument("--batches", choices=["1,4"])
+    parser.add_argument("--batches", choices=["1", "4", "1,4"])
     parser.add_argument("--repetitions", type=int, choices=[30])
     parser.add_argument("--compare-selective", action="store_true")
     args = parser.parse_args()
@@ -716,6 +730,10 @@ def main():
     )
     decoder = {"qwen3-0.6b": "qwen", "qwen3-1.7b": "qwen17"}.get(decoder, decoder)
     ep33 = args.ep33 or (args.v2 and args.length == 2048)
+    if ep33 and args.batches:
+        hardware = json.loads((out / "sys0-breakeven.json").read_bytes())
+        if tuple(map(int, args.batches.split(","))) != longstream_batches(hardware, decoder):
+            parser.error("--batches must match the hardware-qualified LongStream cells")
     admit(out, decoder, ep33)
     (run_longstream if ep33 else run_binding)(out, args.work, decoder)
 
@@ -807,6 +825,13 @@ def verify_qcam(folder):
     if not passed:
         raise ValueError("Ineligible E-P3-3 evidence")
     long, rows = checked_report(folder, "qcam-longstream")
+    hardware = json.loads((folder / "sys0-breakeven.json").read_bytes())
+    batches = longstream_batches(hardware, report["decoder"])
+    reader0 = json.loads((folder / "reader0-ep31.json").read_bytes())
+    if reader0["thinking"] or any(
+        r["thinking"] or r["batch"] not in batches or len(r["latency_token_ids"]) != 4 for r in rows
+    ) or any((c["length"], c["output"]) != (2048, 4) for c in long["cells"]):
+        raise ValueError("Unqualified E-P3-3 latency cell")
     if long["decoder"] != report["decoder"] or [
         r["seed"] for r in long["provenance"]
     ] != list(SEEDS):
@@ -821,13 +846,13 @@ def verify_qcam(folder):
     index = {key(r): r for r in rows}
     if (
         len(rows) != len(index)
-        or len(rows) != 3 * 2 * 4 * 256
-        or len(long["cells"]) != 6
+        or len(rows) != len(SEEDS) * len(batches) * 4 * 256
+        or len(long["cells"]) != len(SEEDS) * len(batches)
     ):
         raise ValueError("Incomplete or duplicated E-P3-3 panel")
     cells = {(r["seed"], r["batch"]): r for r in long["cells"]}
     any_pass = False
-    for b in (1, 4):
+    for b in batches:
         qualities, latencies, eligible = [], [], True
         for seed in SEEDS:
             cell = cells[seed, b]
