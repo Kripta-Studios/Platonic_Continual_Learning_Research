@@ -1,0 +1,190 @@
+{
+  "facts_sha256": "6d7ed9b2f5d967408134ec622bb49f8ac4effb4d5482db0488d16712d0e7e202",
+  "models": {
+    "jepa": {
+      "release": "galilai-group/platonic-captioner-photo",
+      "revision": "c93499dfd07fc19c03469074216d9ae26f409f39",
+      "subdirectory": "text_jepa",
+      "config_sha256": "0f09cd12b0080d1161d4f958d32dc6700be5f08767dd38a11417560001d79d14"
+    },
+    "mpnet": {
+      "release": "sentence-transformers/all-mpnet-base-v2",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "subdirectory": "",
+      "config_sha256": "d46a3e04ded82bba22528424480697d394eeda6a27484e08c5bb2bdf5906cfa0"
+    },
+    "minilm": {
+      "release": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "subdirectory": "",
+      "config_sha256": "6300193cb75e01cf80c96decef7187dfb33094d97cc1490b7ead6ff134476e4e"
+    }
+  },
+  "n_fit": 384,
+  "n_validation": 128,
+  "n_test": 256,
+  "padding_max_absolute_error": {
+    "jepa": 1.4901161193847656e-06,
+    "mpnet": 1.1920928955078125e-07,
+    "minilm": 5.960464477539063e-08
+  },
+  "arms": {
+    "torch.float32": {
+      "rank": 128,
+      "shrinkage": 0.1,
+      "validation_overlap": 0.52421875,
+      "raw": {
+        "geometry": {
+          "jepa": {
+            "effective_covariance_rank": 1.9551533258623153,
+            "top_component_variance_share": 0.8982713847219277,
+            "total_centered_variance": 15.820263459304403
+          },
+          "mpnet": {
+            "effective_covariance_rank": 9.761640430006624,
+            "top_component_variance_share": 0.516092638714581,
+            "total_centered_variance": 0.42299706011090166
+          },
+          "minilm": {
+            "effective_covariance_rank": 10.525390114929682,
+            "top_component_variance_share": 0.4602534549017296,
+            "total_centered_variance": 0.4386251907296267
+          }
+        },
+        "overlap": {
+          "jepa/mpnet": 0.383984375,
+          "jepa/minilm": 0.317578125,
+          "mpnet/minilm": 0.501171875
+        }
+      },
+      "centered": {
+        "geometry": {
+          "jepa": {
+            "effective_covariance_rank": 1.9551533258623153,
+            "top_component_variance_share": 0.8982713847219277,
+            "total_centered_variance": 15.820263459304403
+          },
+          "mpnet": {
+            "effective_covariance_rank": 9.761640430006624,
+            "top_component_variance_share": 0.516092638714581,
+            "total_centered_variance": 0.42299706011090166
+          },
+          "minilm": {
+            "effective_covariance_rank": 10.525390114929682,
+            "top_component_variance_share": 0.4602534549017296,
+            "total_centered_variance": 0.4386251907296267
+          }
+        },
+        "overlap": {
+          "jepa/mpnet": 0.384765625,
+          "jepa/minilm": 0.319140625,
+          "mpnet/minilm": 0.508984375
+        }
+      },
+      "whitened": {
+        "geometry": {
+          "jepa": {
+            "effective_covariance_rank": 7.990372072927906,
+            "top_component_variance_share": 0.6258598287364675,
+            "total_centered_variance": 265.80555981878797
+          },
+          "mpnet": {
+            "effective_covariance_rank": 10.786412518894007,
+            "top_component_variance_share": 0.592056219548562,
+            "total_centered_variance": 369.8075209805678
+          },
+          "minilm": {
+            "effective_covariance_rank": 4.146927077830222,
+            "top_component_variance_share": 0.7805770711262965,
+            "total_centered_variance": 420.6455836867473
+          }
+        },
+        "overlap": {
+          "jepa/mpnet": 0.46523437500000003,
+          "jepa/minilm": 0.26445312499999996,
+          "mpnet/minilm": 0.310546875
+        }
+      },
+      "whitening_gate": false
+    },
+    "torch.bfloat16": {
+      "rank": 128,
+      "shrinkage": 0.1,
+      "validation_overlap": 0.525,
+      "raw": {
+        "geometry": {
+          "jepa": {
+            "effective_covariance_rank": 1.9555413145756464,
+            "top_component_variance_share": 0.8982522131430388,
+            "total_centered_variance": 15.820962976504585
+          },
+          "mpnet": {
+            "effective_covariance_rank": 9.762155546464289,
+            "top_component_variance_share": 0.5160892843399367,
+            "total_centered_variance": 0.42299042274637977
+          },
+          "minilm": {
+            "effective_covariance_rank": 10.526105358263125,
+            "top_component_variance_share": 0.4602416957305985,
+            "total_centered_variance": 0.4386207232158592
+          }
+        },
+        "overlap": {
+          "jepa/mpnet": 0.38359374999999996,
+          "jepa/minilm": 0.31796875,
+          "mpnet/minilm": 0.501171875
+        }
+      },
+      "centered": {
+        "geometry": {
+          "jepa": {
+            "effective_covariance_rank": 1.9555413145756464,
+            "top_component_variance_share": 0.8982522131430388,
+            "total_centered_variance": 15.820962976504585
+          },
+          "mpnet": {
+            "effective_covariance_rank": 9.762155546464289,
+            "top_component_variance_share": 0.5160892843399367,
+            "total_centered_variance": 0.42299042274637977
+          },
+          "minilm": {
+            "effective_covariance_rank": 10.526105358263125,
+            "top_component_variance_share": 0.4602416957305985,
+            "total_centered_variance": 0.4386207232158592
+          }
+        },
+        "overlap": {
+          "jepa/mpnet": 0.38437499999999997,
+          "jepa/minilm": 0.319140625,
+          "mpnet/minilm": 0.51015625
+        }
+      },
+      "whitened": {
+        "geometry": {
+          "jepa": {
+            "effective_covariance_rank": 8.034352280668152,
+            "top_component_variance_share": 0.6246456151362487,
+            "total_centered_variance": 264.8064187733371
+          },
+          "mpnet": {
+            "effective_covariance_rank": 10.79641634790598,
+            "top_component_variance_share": 0.5918656973728696,
+            "total_centered_variance": 369.5394375746711
+          },
+          "minilm": {
+            "effective_covariance_rank": 4.147430795409252,
+            "top_component_variance_share": 0.7805373596374652,
+            "total_centered_variance": 420.61300072056315
+          }
+        },
+        "overlap": {
+          "jepa/mpnet": 0.46562500000000007,
+          "jepa/minilm": 0.264453125,
+          "mpnet/minilm": 0.312109375
+        }
+      },
+      "whitening_gate": false
+    }
+  },
+  "migration_design": "primary_mpnet_minilm_stress_jepa"
+}

@@ -1,0 +1,1100 @@
+{
+  "bm25_r10": 0.0013020833333333333,
+  "store_size": 10000,
+  "seeds": [
+    7,
+    17,
+    29
+  ],
+  "mini_vec2vec": "ineligible: fewer than 50000 diverse bootstrap documents",
+  "cells": [
+    {
+      "source": "mpnet",
+      "target": "minilm",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0013020833333333333,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.6796875,
+      "paired_native": {
+        "difference": -0.7740885416666666,
+        "ci95": [
+          -0.8092447916666667,
+          -0.7350260416666667
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "minilm",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.0006510416666666666,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.52734375,
+      "paired_native": {
+        "difference": -0.7747395833333333,
+        "ci95": [
+          -0.8098958333333334,
+          -0.7356770833333334
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "minilm",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.005859375,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.6875,
+      "paired_native": {
+        "difference": -0.76953125,
+        "ci95": [
+          -0.8046875,
+          -0.7311197916666666
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "minilm",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.004557291666666667,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.5390625,
+      "paired_native": {
+        "difference": -0.7708333333333333,
+        "ci95": [
+          -0.806640625,
+          -0.7324055989583335
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "minilm",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.16145833333333334,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.6471354166666666,
+      "paired_native": {
+        "difference": -0.6139322916666667,
+        "ci95": [
+          -0.6516927083333333,
+          -0.5742024739583335
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "minilm",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.162109375,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.5130208333333334,
+      "paired_native": {
+        "difference": -0.61328125,
+        "ci95": [
+          -0.6516927083333333,
+          -0.572265625
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "minilm",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.427734375,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.6380208333333334,
+      "paired_native": {
+        "difference": -0.34765625,
+        "ci95": [
+          -0.3912760416666667,
+          -0.30143229166666663
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "minilm",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.4186197916666667,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.5559895833333334,
+      "paired_native": {
+        "difference": -0.35677083333333337,
+        "ci95": [
+          -0.400390625,
+          -0.3118326822916667
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "jepa",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.001953125,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.6796875,
+      "paired_native": {
+        "difference": -0.650390625,
+        "ci95": [
+          -0.6901041666666666,
+          -0.6087239583333333
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "jepa",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.001953125,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.5208333333333334,
+      "paired_native": {
+        "difference": -0.650390625,
+        "ci95": [
+          -0.6901041666666666,
+          -0.6087239583333333
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "jepa",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0032552083333333335,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.6770833333333334,
+      "paired_native": {
+        "difference": -0.6490885416666666,
+        "ci95": [
+          -0.6888020833333333,
+          -0.607421875
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "jepa",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.0026041666666666665,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.5221354166666666,
+      "paired_native": {
+        "difference": -0.6497395833333333,
+        "ci95": [
+          -0.689453125,
+          -0.6080729166666667
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "jepa",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.11848958333333333,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.6536458333333334,
+      "paired_native": {
+        "difference": -0.5338541666666666,
+        "ci95": [
+          -0.576171875,
+          -0.48763020833333337
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "jepa",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.11653645833333333,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.51953125,
+      "paired_native": {
+        "difference": -0.5358072916666667,
+        "ci95": [
+          -0.578125,
+          -0.4908854166666667
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "jepa",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.3509114583333333,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.60546875,
+      "paired_native": {
+        "difference": -0.30143229166666663,
+        "ci95": [
+          -0.3502604166666667,
+          -0.25
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "jepa",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.3359375,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.5104166666666666,
+      "paired_native": {
+        "difference": -0.31640625,
+        "ci95": [
+          -0.36394856770833334,
+          -0.2656087239583334
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "mpnet",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0006510416666666666,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.4375,
+      "paired_native": {
+        "difference": -0.8313802083333334,
+        "ci95": [
+          -0.8645996093749999,
+          -0.7988118489583335
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "mpnet",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.0013020833333333333,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.24739583333333334,
+      "paired_native": {
+        "difference": -0.8307291666666666,
+        "ci95": [
+          -0.8639322916666666,
+          -0.7981770833333333
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "mpnet",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.001953125,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.453125,
+      "paired_native": {
+        "difference": -0.830078125,
+        "ci95": [
+          -0.86328125,
+          -0.796875
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "mpnet",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.001953125,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.2721354166666667,
+      "paired_native": {
+        "difference": -0.830078125,
+        "ci95": [
+          -0.86328125,
+          -0.796875
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "mpnet",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.09505208333333333,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.4088541666666667,
+      "paired_native": {
+        "difference": -0.7369791666666667,
+        "ci95": [
+          -0.771484375,
+          -0.7024739583333333
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "mpnet",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.087890625,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.2747395833333333,
+      "paired_native": {
+        "difference": -0.744140625,
+        "ci95": [
+          -0.7786458333333333,
+          -0.7102864583333333
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "mpnet",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.21549479166666666,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.3854166666666667,
+      "paired_native": {
+        "difference": -0.6165364583333334,
+        "ci95": [
+          -0.654296875,
+          -0.5781087239583335
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "mpnet",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.197265625,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.3072916666666667,
+      "paired_native": {
+        "difference": -0.634765625,
+        "ci95": [
+          -0.6718749999999999,
+          -0.5970052083333334
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "jepa",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0006510416666666666,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.4309895833333333,
+      "paired_native": {
+        "difference": -0.6516927083333334,
+        "ci95": [
+          -0.690771484375,
+          -0.609375
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "jepa",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.0013020833333333333,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.2578125,
+      "paired_native": {
+        "difference": -0.6510416666666666,
+        "ci95": [
+          -0.6907552083333333,
+          -0.6087239583333334
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "jepa",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.001953125,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.4283854166666667,
+      "paired_native": {
+        "difference": -0.650390625,
+        "ci95": [
+          -0.6894694010416667,
+          -0.6080566406250001
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "jepa",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.001953125,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.2604166666666667,
+      "paired_native": {
+        "difference": -0.650390625,
+        "ci95": [
+          -0.6894694010416667,
+          -0.6080566406250001
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "jepa",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.07682291666666667,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.4075520833333333,
+      "paired_native": {
+        "difference": -0.5755208333333334,
+        "ci95": [
+          -0.6165364583333333,
+          -0.5319010416666667
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "jepa",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.06510416666666667,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.2721354166666667,
+      "paired_native": {
+        "difference": -0.5872395833333334,
+        "ci95": [
+          -0.6282552083333333,
+          -0.5455729166666667
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "jepa",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.20572916666666666,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.35546875,
+      "paired_native": {
+        "difference": -0.4466145833333333,
+        "ci95": [
+          -0.48958333333333337,
+          -0.40104166666666663
+        ]
+      }
+    },
+    {
+      "source": "minilm",
+      "target": "jepa",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.19270833333333334,
+      "native_r5": 0.65234375,
+      "post_write_r5": 0.2877604166666667,
+      "paired_native": {
+        "difference": -0.45963541666666663,
+        "ci95": [
+          -0.5013020833333333,
+          -0.416015625
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "mpnet",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0013020833333333333,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.6276041666666666,
+      "paired_native": {
+        "difference": -0.8307291666666666,
+        "ci95": [
+          -0.8645833333333333,
+          -0.7981770833333333
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "mpnet",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.0013020833333333333,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.4361979166666667,
+      "paired_native": {
+        "difference": -0.8307291666666666,
+        "ci95": [
+          -0.8645833333333333,
+          -0.7981770833333333
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "mpnet",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0006510416666666666,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.6184895833333334,
+      "paired_native": {
+        "difference": -0.8313802083333333,
+        "ci95": [
+          -0.8645833333333333,
+          -0.7988118489583335
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "mpnet",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.001953125,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.4479166666666667,
+      "paired_native": {
+        "difference": -0.830078125,
+        "ci95": [
+          -0.86328125,
+          -0.7975260416666666
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "mpnet",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.09830729166666667,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.5872395833333334,
+      "paired_native": {
+        "difference": -0.7337239583333333,
+        "ci95": [
+          -0.7701822916666666,
+          -0.6998535156250001
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "mpnet",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.095703125,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.4453125,
+      "paired_native": {
+        "difference": -0.736328125,
+        "ci95": [
+          -0.7740885416666666,
+          -0.7011555989583335
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "mpnet",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.349609375,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.4973958333333333,
+      "paired_native": {
+        "difference": -0.482421875,
+        "ci95": [
+          -0.5280110677083334,
+          -0.43619791666666663
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "mpnet",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.3404947916666667,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.4361979166666667,
+      "paired_native": {
+        "difference": -0.49153645833333337,
+        "ci95": [
+          -0.5371256510416667,
+          -0.4459635416666667
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "minilm",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0006510416666666666,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.64453125,
+      "paired_native": {
+        "difference": -0.7747395833333333,
+        "ci95": [
+          -0.8092610677083333,
+          -0.736328125
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "minilm",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.001953125,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.4427083333333333,
+      "paired_native": {
+        "difference": -0.7734375,
+        "ci95": [
+          -0.8086100260416667,
+          -0.7350260416666666
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "minilm",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0032552083333333335,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.6354166666666666,
+      "paired_native": {
+        "difference": -0.7721354166666667,
+        "ci95": [
+          -0.806640625,
+          -0.7337239583333333
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "minilm",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.00390625,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.4479166666666667,
+      "paired_native": {
+        "difference": -0.771484375,
+        "ci95": [
+          -0.8059895833333334,
+          -0.7330729166666667
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "minilm",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.12434895833333333,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.5833333333333334,
+      "paired_native": {
+        "difference": -0.6510416666666666,
+        "ci95": [
+          -0.6888020833333333,
+          -0.6106770833333334
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "minilm",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.12044270833333333,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.4453125,
+      "paired_native": {
+        "difference": -0.6549479166666666,
+        "ci95": [
+          -0.6927083333333333,
+          -0.6152180989583335
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "minilm",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.3587239583333333,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.5247395833333334,
+      "paired_native": {
+        "difference": -0.41666666666666663,
+        "ci95": [
+          -0.462255859375,
+          -0.37109375
+        ]
+      }
+    },
+    {
+      "source": "jepa",
+      "target": "minilm",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.3567708333333333,
+      "native_r5": 0.775390625,
+      "post_write_r5": 0.4518229166666667,
+      "paired_native": {
+        "difference": -0.41861979166666663,
+        "ci95": [
+          -0.46484375,
+          -0.37369791666666663
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "pca",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0006510416666666666,
+      "native_r5": 0.84375,
+      "post_write_r5": 0.6861979166666666,
+      "paired_native": {
+        "difference": -0.8430989583333334,
+        "ci95": [
+          -0.873046875,
+          -0.8118489583333334
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "pca",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.0013020833333333333,
+      "native_r5": 0.84375,
+      "post_write_r5": 0.5260416666666666,
+      "paired_native": {
+        "difference": -0.8424479166666667,
+        "ci95": [
+          -0.873046875,
+          -0.8118489583333333
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "pca",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0013020833333333333,
+      "native_r5": 0.84375,
+      "post_write_r5": 0.6692708333333334,
+      "paired_native": {
+        "difference": -0.8424479166666666,
+        "ci95": [
+          -0.8723958333333333,
+          -0.8111979166666666
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "pca",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.0013020833333333333,
+      "native_r5": 0.84375,
+      "post_write_r5": 0.5208333333333334,
+      "paired_native": {
+        "difference": -0.8424479166666666,
+        "ci95": [
+          -0.8723958333333333,
+          -0.8111979166666666
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "pca",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.2936197916666667,
+      "native_r5": 0.84375,
+      "post_write_r5": 0.6028645833333334,
+      "paired_native": {
+        "difference": -0.5501302083333333,
+        "ci95": [
+          -0.5872395833333333,
+          -0.5123535156250002
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "pca",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.2916666666666667,
+      "native_r5": 0.84375,
+      "post_write_r5": 0.51953125,
+      "paired_native": {
+        "difference": -0.5520833333333333,
+        "ci95": [
+          -0.5911458333333334,
+          -0.5143229166666666
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "pca",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.4889322916666667,
+      "native_r5": 0.84375,
+      "post_write_r5": 0.4700520833333333,
+      "paired_native": {
+        "difference": -0.3548177083333333,
+        "ci95": [
+          -0.3958333333333333,
+          -0.3131510416666667
+        ]
+      }
+    },
+    {
+      "source": "mpnet",
+      "target": "pca",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.4622395833333333,
+      "native_r5": 0.84375,
+      "post_write_r5": 0.48828125,
+      "paired_native": {
+        "difference": -0.3815104166666667,
+        "ci95": [
+          -0.421875,
+          -0.34244791666666663
+        ]
+      }
+    },
+    {
+      "source": "pca",
+      "target": "mpnet",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0013020833333333333,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.7174479166666666,
+      "paired_native": {
+        "difference": -0.8307291666666667,
+        "ci95": [
+          -0.8632975260416667,
+          -0.7975260416666666
+        ]
+      }
+    },
+    {
+      "source": "pca",
+      "target": "mpnet",
+      "anchors": 5,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.0026041666666666665,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.54296875,
+      "paired_native": {
+        "difference": -0.8294270833333333,
+        "ci95": [
+          -0.8626302083333333,
+          -0.7962239583333333
+        ]
+      }
+    },
+    {
+      "source": "pca",
+      "target": "mpnet",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.0078125,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.7161458333333334,
+      "paired_native": {
+        "difference": -0.82421875,
+        "ci95": [
+          -0.8567871093749999,
+          -0.7916666666666666
+        ]
+      }
+    },
+    {
+      "source": "pca",
+      "target": "mpnet",
+      "anchors": 10,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.009114583333333334,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.5377604166666666,
+      "paired_native": {
+        "difference": -0.8229166666666667,
+        "ci95": [
+          -0.85546875,
+          -0.7897135416666667
+        ]
+      }
+    },
+    {
+      "source": "pca",
+      "target": "mpnet",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.314453125,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.6315104166666666,
+      "paired_native": {
+        "difference": -0.517578125,
+        "ci95": [
+          -0.552734375,
+          -0.4798014322916667
+        ]
+      }
+    },
+    {
+      "source": "pca",
+      "target": "mpnet",
+      "anchors": 50,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.3118489583333333,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.5390625,
+      "paired_native": {
+        "difference": -0.5201822916666667,
+        "ci95": [
+          -0.5559895833333334,
+          -0.4830566406250001
+        ]
+      }
+    },
+    {
+      "source": "pca",
+      "target": "mpnet",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "cosine",
+      "r5": 0.4934895833333333,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.5182291666666666,
+      "paired_native": {
+        "difference": -0.33854166666666663,
+        "ci95": [
+          -0.37955729166666663,
+          -0.2975260416666667
+        ]
+      }
+    },
+    {
+      "source": "pca",
+      "target": "mpnet",
+      "anchors": 300,
+      "method": "geodesic",
+      "metric": "csls",
+      "r5": 0.4720052083333333,
+      "native_r5": 0.83203125,
+      "post_write_r5": 0.4973958333333333,
+      "paired_native": {
+        "difference": -0.36002604166666663,
+        "ci95": [
+          -0.39910481770833334,
+          -0.3203125
+        ]
+      }
+    }
+  ]
+}

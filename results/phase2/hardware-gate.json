@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "config": {
+    "batch": 4,
+    "output": 4,
+    "length": 2048,
+    "p95_ratio": 0.15985989708274512
+  },
+  "memory_probes": [
+    {
+      "batch": 4,
+      "output": 4,
+      "peak_reserved": 1306525696
+    }
+  ]
+}

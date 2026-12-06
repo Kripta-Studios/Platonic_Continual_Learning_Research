@@ -1,5 +1,6 @@
 """Descriptive geometry on the E2 bootstrap subjects; no fitted evaluation data."""
 import argparse
+from dataclasses import dataclass
 import json
 from pathlib import Path
 
@@ -9,8 +10,13 @@ from torch.nn.functional import normalize
 
 
 def describe(matrix):
+    if matrix.ndim != 2 or len(matrix) < 2:
+        raise ValueError("Geometry requires at least two observations")
     centered = matrix.double() - matrix.double().mean(0)
     power = torch.linalg.svdvals(centered).square()
+    if not power.numel() or power.sum() == 0:
+        return {"effective_covariance_rank": 0.0, "top_component_variance_share": 0.0,
+                "total_centered_variance": 0.0}
     prob = power / power.sum()
     effective = torch.exp(-torch.special.xlogy(prob, prob).sum())
     return {"effective_covariance_rank": effective.item(),
@@ -18,8 +24,37 @@ def describe(matrix):
             "total_centered_variance": (power.sum() / (len(matrix) - 1)).item()}
 
 
-def neighbors(matrix, k):
-    unit = normalize(matrix)
+@dataclass
+class Whitening:
+    center: torch.Tensor
+    axes: torch.Tensor
+    scales: torch.Tensor
+
+    def transform(self, matrix):
+        return ((matrix.to(self.axes) - self.center) @ self.axes) / self.scales
+
+    def inverse(self, matrix):
+        return (matrix.to(self.axes) * self.scales) @ self.axes.T + self.center
+
+    @classmethod
+    def fit(cls, matrix, rank, shrinkage):
+        if matrix.ndim != 2 or len(matrix) < 2 or rank < 1 or not 0 < shrinkage <= 1:
+            raise ValueError("Invalid whitening data, rank or shrinkage")
+        x = matrix.detach().double()
+        center = x.mean(0)
+        _, s, axes = torch.linalg.svd(x - center, full_matrices=False)
+        rank = min(rank, int((s > s[0] * max(x.shape) * torch.finfo(x.dtype).eps).sum()))
+        if not rank:
+            raise ValueError("Whitening needs nonconstant anchors")
+        variance = s.square() / (len(x) - 1)
+        scales = ((1 - shrinkage) * variance[:rank] + shrinkage * variance.sum() / x.size(1)).sqrt()
+        return cls(center, axes[:rank].T, scales)
+
+
+def neighbors(matrix, k, *, center=True):
+    if not 0 < k < len(matrix):
+        raise ValueError("k must exclude the query itself")
+    unit = normalize(matrix - matrix.mean(0) if center else matrix)
     sims = unit @ unit.T
     sims.fill_diagonal_(-torch.inf)
     return torch.topk(sims, k).indices.tolist()

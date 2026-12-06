@@ -169,7 +169,7 @@ class Reader:
 
     def batch(self, rows, evidence, prefix=None, training=False):
         parts = [self.parts(row, evidence, training) for row in rows]
-        prefix_len = 8 if evidence == "latent" else 0
+        prefix_len = (prefix.size(1) if prefix is not None else 8) if evidence == "latent" else 0
         lengths = [len(pre) + prefix_len + len(tail) + (len(y) if training else 0)
                    for pre, tail, y in parts]
         width = max(lengths)
@@ -189,7 +189,7 @@ class Reader:
             if training:
                 targets[i, width - len(y):] = torch.tensor(y, dtype=torch.long)
         # Interned prompt/answer embeddings are frozen. Replace only the declared latent slots.
-        embed = self.embeddings(ids.to(self.device))
+        embed = self.embeddings(ids.to(self.device)).detach()
         if prefix is not None:
             pos = torch.tensor(insertion, device=self.device)[:, None]
             pos = pos + torch.arange(prefix_len, device=self.device)

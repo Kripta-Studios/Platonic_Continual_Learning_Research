@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "migrated/7": [
+      38,
+      235
+    ],
+    "shuffled/7": [
+      2,
+      33
+    ],
+    "native/7": [
+      40,
+      251
+    ],
+    "migrated/17": [
+      37,
+      232
+    ],
+    "shuffled/17": [
+      2,
+      33
+    ],
+    "migrated/29": [
+      35,
+      235
+    ],
+    "shuffled/29": [
+      2,
+      33
+    ]
+  },
+  "denominators": [
+    40,
+    256
+  ],
+  "decoder_sha256": "3713f4c18955d0297dee4cd6beae6cc50bc67a3a41cd3620357ab0e7a805abbb",
+  "projector_sha256": "58059fbf3cf5a225b306d58cc15deb094db951583d7cc3c23a2bf678fdabee48"
+}

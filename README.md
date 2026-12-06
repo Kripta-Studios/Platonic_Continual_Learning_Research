@@ -54,6 +54,7 @@ Use a new output directory for each run. P0 trains on 32 calibration facts. E2 u
 
 | Document | Contents |
 | --- | --- |
+| [Fase 2: implementación y resultados](docs/PHASE2_EXECUTION_ES.md) | Migración entre codificadores, lectura de colores, memoria temporal y mediciones de hardware |
 | [Implementation plan](docs/IMPLEMENTATION.md) | Component boundaries, phased execution and audit requirements |
 | [Methods](docs/METHODS.md) | Splits, estimands, controls and thresholds |
 | [Binding-swap follow-up](docs/BINDING_SWAP.md) | Paired two-binding evaluation that holds lexical overlap constant |

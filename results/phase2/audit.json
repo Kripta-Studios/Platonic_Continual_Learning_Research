@@ -1,0 +1,165 @@
+{
+  "reader_gate": true,
+  "reader_vs_shuffled": {
+    "units": 256,
+    "delta": 0.78515625,
+    "ci95": [
+      0.7369791666666666,
+      0.8333333333333334
+    ]
+  },
+  "migration_bounds": {
+    "mpnet/minilm": {
+      "qualifying_configurations": [],
+      "best_r5": 0.8209635416666666,
+      "native_r5": 0.775390625,
+      "threshold": 0.85,
+      "passes_retention_bound": true
+    },
+    "minilm/mpnet": {
+      "qualifying_configurations": [],
+      "best_r5": 0.62109375,
+      "native_r5": 0.83203125,
+      "threshold": 0.85,
+      "passes_retention_bound": false
+    },
+    "mpnet/jepa": {
+      "qualifying_configurations": [],
+      "best_r5": 0.11848958333333333,
+      "native_r5": 0.65234375,
+      "threshold": 0.75,
+      "passes_retention_bound": false
+    },
+    "jepa/mpnet": {
+      "qualifying_configurations": [],
+      "best_r5": 0.4928385416666667,
+      "native_r5": 0.83203125,
+      "threshold": 0.75,
+      "passes_retention_bound": false
+    }
+  },
+  "migration_gate_possible": false,
+  "noise_minus_clean": {
+    "stream/0.1/two_hop": {
+      "units": 256,
+      "delta": -0.20963541666666666,
+      "ci95": [
+        -0.23828125,
+        -0.18229166666666666
+      ]
+    },
+    "stream/0.25/two_hop": {
+      "units": 256,
+      "delta": -0.45963541666666663,
+      "ci95": [
+        -0.4934895833333333,
+        -0.42578125
+      ]
+    },
+    "stream/0.1/replace": {
+      "units": 256,
+      "delta": -0.11588541666666666,
+      "ci95": [
+        -0.13932291666666666,
+        -0.09505208333333333
+      ]
+    },
+    "stream/0.25/replace": {
+      "units": 256,
+      "delta": -0.26432291666666663,
+      "ci95": [
+        -0.29557291666666663,
+        -0.23307291666666666
+      ]
+    },
+    "stream-misbinding/0.1/two_hop": {
+      "units": 256,
+      "delta": -0.18880208333333331,
+      "ci95": [
+        -0.21614583333333331,
+        -0.16276041666666666
+      ]
+    },
+    "stream-misbinding/0.25/two_hop": {
+      "units": 256,
+      "delta": -0.40494791666666663,
+      "ci95": [
+        -0.4388020833333333,
+        -0.3723958333333333
+      ]
+    },
+    "stream-misbinding/0.1/replace": {
+      "units": 256,
+      "delta": -0.11588541666666666,
+      "ci95": [
+        -0.13932291666666666,
+        -0.09505208333333333
+      ]
+    },
+    "stream-misbinding/0.25/replace": {
+      "units": 256,
+      "delta": -0.26432291666666663,
+      "ci95": [
+        -0.29557291666666663,
+        -0.23307291666666666
+      ]
+    }
+  },
+  "oaks_delta": 0.4375,
+  "oaks_by_stream": {
+    "units": 8,
+    "delta": 0.4375,
+    "ci95": [
+      0.3671875,
+      0.5390625
+    ]
+  },
+  "temporal_gate_by_noise": {
+    "0": {
+      "replaced": 1.0,
+      "two_hop": 1.0,
+      "far": 0.0,
+      "pass": true
+    },
+    "0.1": {
+      "replaced": 0.8841145833333334,
+      "two_hop": 0.7903645833333334,
+      "far": 0.005859375,
+      "pass": false
+    },
+    "0.25": {
+      "replaced": 0.7356770833333334,
+      "two_hop": 0.5403645833333334,
+      "far": 0.06770833333333333,
+      "pass": false
+    }
+  },
+  "external_gate_possible": false,
+  "hardware_latency_pass": true,
+  "binding_vs_shuffled": {
+    "units": 256,
+    "delta": 0.04036458333333333,
+    "ci95": [
+      0.025390625,
+      0.055338541666666664
+    ]
+  },
+  "binding_pass": false,
+  "local_adapter_checkpoints": {
+    "runs/phase2-qcam/binding-7.pt": "1b626833205c5b11006082941e9e6bf4b7146dc1b01d8a71849f45fdb6a50455",
+    "runs/phase2-qcam/binding-17.pt": "c8be91a420eeda8aa9917160313bd7f0796e286fc19b9e5e3e0f2db0365cd8f2",
+    "runs/phase2-qcam/binding-29.pt": "432f013e8eb5e3c657f8c304c0dcd86760e73ebb90ca228dcc387a82658636cf"
+  },
+  "kv_gate": false,
+  "base_commit": "933850f04d36309d5f4f125230857521d5f8ff68",
+  "python": "3.12.13 (main, Mar 10 2026, 18:15:39) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3",
+    "pyarrow": "25.0.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "source_sha256": "a84518d0db0e39cda41cf77d4f01c77845a996a5612373186288347b5a6d5b3e"
+}

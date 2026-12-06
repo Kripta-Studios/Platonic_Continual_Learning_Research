@@ -1,0 +1,25 @@
+{
+  "n": 768,
+  "seeds": [
+    7,
+    17,
+    29
+  ],
+  "decoder_sha256": "3713f4c18955d0297dee4cd6beae6cc50bc67a3a41cd3620357ab0e7a805abbb",
+  "single_block_parity": true,
+  "full_exact": 0.0,
+  "kv_exact": 0.0,
+  "paired": {
+    "difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "p95_ratio": 1.6070699184054742,
+  "max_cache_bytes": 88083456,
+  "cache_to_text_bytes": 20036.6072190094,
+  "mean_ingest_s": 0.5514475733065561,
+  "mean_latency_break_even_reuses": null,
+  "gate": false
+}

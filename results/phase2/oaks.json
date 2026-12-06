@@ -1,0 +1,1831 @@
+{
+  "counts": {
+    "curated": 688,
+    "raw_regex_occurrences": 871,
+    "normalized_sentence_matches": 997,
+    "simple_n": 3767,
+    "simple_correct": 2606,
+    "changes_n": 446,
+    "changes_correct": 292,
+    "lag_zero_n": 3,
+    "lag_zero_correct": 2
+  },
+  "delta": 0.4375,
+  "gate": true,
+  "predictions": [
+    {
+      "qid": "OAKSB04_q006",
+      "tick": 0,
+      "cohort": "first",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB04_q006",
+      "tick": 30,
+      "cohort": "prior",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Marinth",
+      "gold": [
+        "Danvion"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB04_q006",
+      "tick": 31,
+      "cohort": "changed",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Marinth",
+      "gold": [
+        "Marinth"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB04_q006",
+      "tick": 32,
+      "cohort": "stable",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Marinth",
+      "gold": [
+        "Marinth"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB04_q012",
+      "tick": 0,
+      "cohort": "first",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "0",
+      "gold": [
+        0,
+        "Unknown",
+        "zero",
+        "never",
+        "0"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB04_q012",
+      "tick": 2,
+      "cohort": "prior",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "1",
+      "gold": [
+        1,
+        "one",
+        "once",
+        "1"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB04_q012",
+      "tick": 3,
+      "cohort": "changed",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "2",
+      "gold": [
+        2,
+        "two",
+        "twice",
+        "2"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB04_q012",
+      "tick": 4,
+      "cohort": "stable",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "2",
+      "gold": [
+        2,
+        "two",
+        "twice",
+        "2"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB04_q048",
+      "tick": 0,
+      "cohort": "first",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB04_q048",
+      "tick": 27,
+      "cohort": "prior",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Copper Quill Office",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB04_q048",
+      "tick": 28,
+      "cohort": "changed",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Copper Quill Office",
+      "gold": [
+        "Copper Quill Office"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB04_q048",
+      "tick": 29,
+      "cohort": "stable",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Copper Quill Office",
+      "gold": [
+        "Copper Quill Office"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB04_q078",
+      "tick": 0,
+      "cohort": "first",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same",
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB04_q078",
+      "tick": 7,
+      "cohort": "prior",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same",
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB04_q078",
+      "tick": 8,
+      "cohort": "changed",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Copper Apron Kitchen",
+      "gold": [
+        "Copper Apron Kitchen"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB04_q078",
+      "tick": 9,
+      "cohort": "stable",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Copper Apron Kitchen",
+      "gold": [
+        "Copper Apron Kitchen"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB05_q004",
+      "tick": 0,
+      "cohort": "first",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB05_q004",
+      "tick": 56,
+      "cohort": "prior",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Serava",
+      "gold": [
+        "Danvion"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB05_q004",
+      "tick": 57,
+      "cohort": "changed",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Serava",
+      "gold": [
+        "Serava"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB05_q004",
+      "tick": 58,
+      "cohort": "stable",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Serava",
+      "gold": [
+        "Serava"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB05_q012",
+      "tick": 0,
+      "cohort": "first",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "0",
+      "gold": [
+        0,
+        "Unknown",
+        "zero",
+        "never",
+        "0"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB05_q012",
+      "tick": 8,
+      "cohort": "prior",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "2",
+      "gold": [
+        2,
+        "two",
+        "twice",
+        "2"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB05_q012",
+      "tick": 9,
+      "cohort": "changed",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "3",
+      "gold": [
+        3,
+        "three",
+        "thrice",
+        "three times",
+        "3"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB05_q012",
+      "tick": 10,
+      "cohort": "stable",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "3",
+      "gold": [
+        3,
+        "three",
+        "thrice",
+        "three times",
+        "3"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB05_q045",
+      "tick": 0,
+      "cohort": "first",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB05_q045",
+      "tick": 44,
+      "cohort": "prior",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Larkhaven Bedroom",
+      "gold": [
+        "Copper Quill Office"
+      ],
+      "correct": false,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB05_q045",
+      "tick": 45,
+      "cohort": "changed",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Larkhaven Bedroom",
+      "gold": [
+        "Larkhaven Bedroom"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB05_q045",
+      "tick": 46,
+      "cohort": "stable",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Larkhaven Bedroom",
+      "gold": [
+        "Larkhaven Bedroom"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB05_q084",
+      "tick": 0,
+      "cohort": "first",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same",
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB05_q084",
+      "tick": 2,
+      "cohort": "prior",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same",
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB05_q084",
+      "tick": 3,
+      "cohort": "changed",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Driftstone Hallway",
+      "gold": [
+        "Driftstone Hallway"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB05_q084",
+      "tick": 4,
+      "cohort": "stable",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Driftstone Hallway",
+      "gold": [
+        "Driftstone Hallway"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB06_q007",
+      "tick": 0,
+      "cohort": "first",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q007",
+      "tick": 53,
+      "cohort": "prior",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Danvion",
+      "gold": [
+        "Joralen"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q007",
+      "tick": 54,
+      "cohort": "changed",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Danvion",
+      "gold": [
+        "Danvion"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q007",
+      "tick": 55,
+      "cohort": "stable",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Danvion",
+      "gold": [
+        "Danvion"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q031",
+      "tick": 0,
+      "cohort": "first",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "0",
+      "gold": [
+        0,
+        "Unknown",
+        "zero",
+        "never",
+        "0"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q031",
+      "tick": 2,
+      "cohort": "prior",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "0",
+      "gold": [
+        0,
+        "Unknown",
+        "zero",
+        "never",
+        "0"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q031",
+      "tick": 3,
+      "cohort": "changed",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "1",
+      "gold": [
+        1,
+        "one",
+        "once",
+        "1"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q031",
+      "tick": 4,
+      "cohort": "stable",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "1",
+      "gold": [
+        1,
+        "one",
+        "once",
+        "1"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q052",
+      "tick": 0,
+      "cohort": "first",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q052",
+      "tick": 10,
+      "cohort": "prior",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q052",
+      "tick": 11,
+      "cohort": "changed",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Copper Quill Office",
+      "gold": [
+        "Copper Quill Office"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q052",
+      "tick": 12,
+      "cohort": "stable",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Copper Quill Office",
+      "gold": [
+        "Copper Quill Office"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q070",
+      "tick": 0,
+      "cohort": "first",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Latticewood Garden",
+      "gold": [
+        "Latticewood Garden"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB06_q070",
+      "tick": 11,
+      "cohort": "prior",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Latticewood Garden",
+      "gold": [
+        "Latticewood Garden"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q070",
+      "tick": 12,
+      "cohort": "changed",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB06_q070",
+      "tick": 13,
+      "cohort": "stable",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB07_q007",
+      "tick": 0,
+      "cohort": "first",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB07_q007",
+      "tick": 15,
+      "cohort": "prior",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Danvion",
+      "gold": [
+        "Danvion"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB07_q007",
+      "tick": 16,
+      "cohort": "changed",
+      "family": "simple_facts",
+      "lag_zero": true,
+      "prediction": "Serava",
+      "gold": [
+        "Serava"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB07_q007",
+      "tick": 17,
+      "cohort": "stable",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Serava",
+      "gold": [
+        "Serava"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB07_q012",
+      "tick": 0,
+      "cohort": "first",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "0",
+      "gold": [
+        0,
+        "Unknown",
+        "zero",
+        "never",
+        "0"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB07_q012",
+      "tick": 15,
+      "cohort": "prior",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "0",
+      "gold": [
+        0,
+        "Unknown",
+        "zero",
+        "never",
+        "0"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB07_q012",
+      "tick": 16,
+      "cohort": "changed",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "1",
+      "gold": [
+        1,
+        "one",
+        "once",
+        "1"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB07_q012",
+      "tick": 17,
+      "cohort": "stable",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "1",
+      "gold": [
+        1,
+        "one",
+        "once",
+        "1"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB07_q041",
+      "tick": 0,
+      "cohort": "first",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB07_q041",
+      "tick": 26,
+      "cohort": "prior",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Serava",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB07_q041",
+      "tick": 27,
+      "cohort": "changed",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Serava",
+      "gold": [
+        "Serava"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB07_q041",
+      "tick": 28,
+      "cohort": "stable",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Serava",
+      "gold": [
+        "Serava"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB07_q075",
+      "tick": 0,
+      "cohort": "first",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same",
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB07_q075",
+      "tick": 26,
+      "cohort": "prior",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "Copper Apron Kitchen"
+      ],
+      "correct": false,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB07_q075",
+      "tick": 27,
+      "cohort": "changed",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB07_q075",
+      "tick": 28,
+      "cohort": "stable",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q001",
+      "tick": 0,
+      "cohort": "first",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q001",
+      "tick": 62,
+      "cohort": "prior",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Latticewood Garden",
+      "gold": [
+        "Copper Quill Office"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q001",
+      "tick": 63,
+      "cohort": "changed",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Latticewood Garden",
+      "gold": [
+        "Latticewood Garden"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB08_q001",
+      "tick": 64,
+      "cohort": "stable",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Latticewood Garden",
+      "gold": [
+        "Latticewood Garden"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB08_q020",
+      "tick": 0,
+      "cohort": "first",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "0",
+      "gold": [
+        0,
+        "Unknown",
+        "zero",
+        "never",
+        "0"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q020",
+      "tick": 15,
+      "cohort": "prior",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "2",
+      "gold": [
+        1,
+        "one",
+        "once",
+        "1"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q020",
+      "tick": 16,
+      "cohort": "changed",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "3",
+      "gold": [
+        3,
+        "three",
+        "thrice",
+        "three times",
+        "3"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q020",
+      "tick": 17,
+      "cohort": "stable",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "3",
+      "gold": [
+        3,
+        "three",
+        "thrice",
+        "three times",
+        "3"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q035",
+      "tick": 0,
+      "cohort": "first",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q035",
+      "tick": 50,
+      "cohort": "prior",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Copper Apron Kitchen",
+      "gold": [
+        "Driftstone Hallway"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q035",
+      "tick": 51,
+      "cohort": "changed",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Copper Apron Kitchen",
+      "gold": [
+        "Copper Apron Kitchen"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q035",
+      "tick": 52,
+      "cohort": "stable",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Copper Apron Kitchen",
+      "gold": [
+        "Copper Apron Kitchen"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q086",
+      "tick": 0,
+      "cohort": "first",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same",
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q086",
+      "tick": 51,
+      "cohort": "prior",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q086",
+      "tick": 52,
+      "cohort": "changed",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "Serava"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB08_q086",
+      "tick": 53,
+      "cohort": "stable",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "Serava"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q005",
+      "tick": 0,
+      "cohort": "first",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Joralen",
+      "gold": [
+        "Joralen"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q005",
+      "tick": 18,
+      "cohort": "prior",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Marinth",
+      "gold": [
+        "Serava"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q005",
+      "tick": 19,
+      "cohort": "changed",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Marinth",
+      "gold": [
+        "Marinth"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB09_q005",
+      "tick": 20,
+      "cohort": "stable",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Marinth",
+      "gold": [
+        "Marinth"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB09_q026",
+      "tick": 0,
+      "cohort": "first",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "0",
+      "gold": [
+        0,
+        "Unknown",
+        "zero",
+        "never",
+        "0"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q026",
+      "tick": 48,
+      "cohort": "prior",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "2",
+      "gold": [
+        1,
+        "one",
+        "once",
+        "1"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q026",
+      "tick": 49,
+      "cohort": "changed",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "3",
+      "gold": [
+        2,
+        "two",
+        "twice",
+        "2"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q026",
+      "tick": 50,
+      "cohort": "stable",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "3",
+      "gold": [
+        2,
+        "two",
+        "twice",
+        "2"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q061",
+      "tick": 0,
+      "cohort": "first",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q061",
+      "tick": 14,
+      "cohort": "prior",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Larkhaven Bedroom",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q061",
+      "tick": 15,
+      "cohort": "changed",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Larkhaven Bedroom",
+      "gold": [
+        "Larkhaven Bedroom"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q061",
+      "tick": 16,
+      "cohort": "stable",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Larkhaven Bedroom",
+      "gold": [
+        "Larkhaven Bedroom"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q103",
+      "tick": 0,
+      "cohort": "first",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same",
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q103",
+      "tick": 28,
+      "cohort": "prior",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "Latticewood Garden"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q103",
+      "tick": 29,
+      "cohort": "changed",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB09_q103",
+      "tick": 30,
+      "cohort": "stable",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q008",
+      "tick": 0,
+      "cohort": "first",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q008",
+      "tick": 12,
+      "cohort": "prior",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q008",
+      "tick": 13,
+      "cohort": "changed",
+      "family": "simple_facts",
+      "lag_zero": true,
+      "prediction": "Serava",
+      "gold": [
+        "Serava"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q008",
+      "tick": 14,
+      "cohort": "stable",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Serava",
+      "gold": [
+        "Serava"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q019",
+      "tick": 0,
+      "cohort": "first",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "0",
+      "gold": [
+        0,
+        "Unknown",
+        "zero",
+        "never",
+        "0"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q019",
+      "tick": 31,
+      "cohort": "prior",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "4",
+      "gold": [
+        3,
+        "three",
+        "thrice",
+        "three times",
+        "3"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q019",
+      "tick": 32,
+      "cohort": "changed",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "4",
+      "gold": [
+        4,
+        "four",
+        "four times",
+        "4"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q019",
+      "tick": 33,
+      "cohort": "stable",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "4",
+      "gold": [
+        4,
+        "four",
+        "four times",
+        "4"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q049",
+      "tick": 0,
+      "cohort": "first",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q049",
+      "tick": 44,
+      "cohort": "prior",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Moondrop Bathroom",
+      "gold": [
+        "Copper Apron Kitchen"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q049",
+      "tick": 45,
+      "cohort": "changed",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Moondrop Bathroom",
+      "gold": [
+        "Moondrop Bathroom"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB10_q049",
+      "tick": 46,
+      "cohort": "stable",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Moondrop Bathroom",
+      "gold": [
+        "Moondrop Bathroom"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB10_q084",
+      "tick": 0,
+      "cohort": "first",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same",
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q084",
+      "tick": 52,
+      "cohort": "prior",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "Larkhaven Bedroom"
+      ],
+      "correct": false,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB10_q084",
+      "tick": 53,
+      "cohort": "changed",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB10_q084",
+      "tick": 54,
+      "cohort": "stable",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q002",
+      "tick": 0,
+      "cohort": "first",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q002",
+      "tick": 13,
+      "cohort": "prior",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Driftstone Hallway",
+      "gold": [
+        "Driftstone Hallway"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q002",
+      "tick": 14,
+      "cohort": "changed",
+      "family": "simple_facts",
+      "lag_zero": true,
+      "prediction": "Moondrop Bathroom",
+      "gold": [
+        "Larkhaven Bedroom"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q002",
+      "tick": 15,
+      "cohort": "stable",
+      "family": "simple_facts",
+      "lag_zero": false,
+      "prediction": "Moondrop Bathroom",
+      "gold": [
+        "Larkhaven Bedroom"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q011",
+      "tick": 0,
+      "cohort": "first",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "0",
+      "gold": [
+        0,
+        "Unknown",
+        "zero",
+        "never",
+        "0"
+      ],
+      "correct": true,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB11_q011",
+      "tick": 48,
+      "cohort": "prior",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "2",
+      "gold": [
+        1,
+        "one",
+        "once",
+        "1"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q011",
+      "tick": 49,
+      "cohort": "changed",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "2",
+      "gold": [
+        2,
+        "two",
+        "twice",
+        "2"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q011",
+      "tick": 50,
+      "cohort": "stable",
+      "family": "counting_fact",
+      "lag_zero": false,
+      "prediction": "2",
+      "gold": [
+        2,
+        "two",
+        "twice",
+        "2"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q047",
+      "tick": 0,
+      "cohort": "first",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Unknown",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q047",
+      "tick": 16,
+      "cohort": "prior",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Marinth",
+      "gold": [
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q047",
+      "tick": 17,
+      "cohort": "changed",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Marinth",
+      "gold": [
+        "Marinth"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q047",
+      "tick": 18,
+      "cohort": "stable",
+      "family": "bridge_fact",
+      "lag_zero": false,
+      "prediction": "Marinth",
+      "gold": [
+        "Marinth"
+      ],
+      "correct": true,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q096",
+      "tick": 0,
+      "cohort": "first",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same",
+        "NA",
+        "Unknown"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q096",
+      "tick": 58,
+      "cohort": "prior",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "Larkhaven Bedroom"
+      ],
+      "correct": false,
+      "flat": true
+    },
+    {
+      "qid": "OAKSB11_q096",
+      "tick": 59,
+      "cohort": "changed",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same"
+      ],
+      "correct": false,
+      "flat": false
+    },
+    {
+      "qid": "OAKSB11_q096",
+      "tick": 60,
+      "cohort": "stable",
+      "family": "comparison_fact",
+      "lag_zero": false,
+      "prediction": "Equal",
+      "gold": [
+        "same"
+      ],
+      "correct": false,
+      "flat": false
+    }
+  ]
+}

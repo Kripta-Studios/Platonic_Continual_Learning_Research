@@ -16,9 +16,9 @@ class Alignment:
 
 
 def fit(source, reference, method="ridge", penalty=0.1):
-    """Fit on paired bootstrap anchors only. Ridge preserves identity off their span."""
-    if source.shape != reference.shape or source.ndim != 2 or len(source) < 2:
-        raise ValueError("Provide two equal matrices with at least two paired anchors")
+    """Fit on paired anchors. Ridge has zero weight outside the anchor span."""
+    if source.ndim != 2 or reference.ndim != 2 or len(source) != len(reference) or len(source) < 2:
+        raise ValueError("Provide matrices with at least two paired anchor rows")
     x = source.detach().cpu().double()
     y = reference.detach().cpu().double()
     mu, nu = x.mean(0), y.mean(0)
@@ -29,8 +29,7 @@ def fit(source, reference, method="ridge", penalty=0.1):
             raise ValueError("Ridge penalty must be positive")
         # Thin SVD makes both low- and high-anchor regimes tractable.
         u, s, vh = torch.linalg.svd(x, full_matrices=False)
-        weight = torch.eye(x.size(1), dtype=x.dtype)
-        weight += (vh.T * (s / (s.square() + penalty))) @ (u.T @ (y - x))
+        weight = (vh.T * (s / (s.square() + penalty))) @ (u.T @ y)
     elif method == "procrustes":
         u, _, vh = torch.linalg.svd(x.T @ y, full_matrices=False)
         weight = u @ vh
