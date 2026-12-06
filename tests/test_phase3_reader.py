@@ -34,7 +34,8 @@ from pcl.reader_gate import (
     [(1.05, False, True), (1.12, True, True), (1.22, True, False)],
 )
 def test_single_live_cache_and_thermal_gate(factor, cools, passes):
-    refs, released, pauses = [], [], []
+    refs, arms, calls, charged = [], [], [], []
+    measured = {"text": 0, "oracle": 0}
 
     class Engine:
         pass
@@ -43,22 +44,35 @@ def test_single_live_cache_and_thermal_gate(factor, cools, passes):
         assert all(r() is None for r in refs)
         engine = Engine()
         engine.arm = arm
+        arms.append(arm)
+        calls.append(0)
         refs.append(weakref.ref(engine))
         return engine
 
     def measure(engine):
-        i = (len(refs) - 1) // 2 - 5
+        calls[-1] += 1
+        if calls[-1] <= 5:
+            return None
+        i = measured[engine.arm]
+        measured[engine.arm] += 1
         e2e = (1 if engine.arm == "oracle" else 4) * (factor if i >= 20 else 1)
         return [e2e / 4, e2e / 4, e2e]
 
-    report = breakeven.run_trials(
-        build, measure, lambda: released.append(len(refs)), dict, 30, 7, pauses.append
-    )
+    released = []
+
+    def release():
+        assert refs[-1]() is None
+        released.append(len(refs))
+
+    report = breakeven.run_trials(build, measure, release, lambda: {"calls": calls[-1]},
+                                  30, 7, budget=SimpleNamespace(advance=charged.append))
     assert len(set(breakeven.CELLS)) == 6
-    assert len(released) == 70 and len(report["trials"]) == 30
-    assert sum(r["order"][0] == "text" for r in report["trials"]) == 15
+    assert released == [1, 2, 3] and arms[0] == arms[2] != arms[1]
+    assert calls == [20, 35, 20] and sum(charged) == 30
+    assert [b["calls"] for b in report["blocks"]] == calls
+    assert [r["order"] for r in report["trials"]] == [arms[:2]] * 15 + [arms[1:]] * 15
     assert report["thermal_parity_pass"] is passes
-    assert pauses == ([30] if cools else [])
+    assert report["cooldown"] is cools
     assert report["p95_ratio"] == pytest.approx(0.25)
     assert report["stats"]["text"]["p95"] == pytest.approx([factor, factor, 4 * factor])
     with pytest.raises(ValueError):

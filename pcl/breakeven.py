@@ -200,31 +200,35 @@ def run_trials(
     telemetry,
     repetitions,
     seed,
-    cooldown=time.sleep,
     budget=None,
 ):
     if repetitions < 30:
         raise ValueError("G-SYS-0 requires at least 30 timed trials")
-    rng = random.Random(seed)
-    trials = []
-    orders = [i % 2 for i in range(repetitions)]
-    rng.shuffle(orders)
-    for i in range(repetitions + 5):
-        order = ["oracle", "text"]
-        if rng.randrange(2) if i < 5 else orders[i - 5]:
-            order.reverse()
-        sample = single_cache_trial(build, measure, order, release)
-        if i >= 5:
-            trials.append(dict(order=order, samples=sample, **telemetry()))
+    first, middle = random.Random(seed).sample(["oracle", "text"], 2)
+    split = repetitions // 2
+    trials = [dict(order=[], samples={}) for _ in range(repetitions)]
+    blocks = []
+    for arm, start, stop in ((first, 0, split), (middle, 0, repetitions),
+                             (first, split, repetitions)):
+        engine = build(arm)
+        try:
+            for _ in range(5):
+                measure(engine)
+            for row in trials[start:stop]:
+                row["samples"][arm] = measure(engine)
+                row["order"].append(arm)
+            blocks.append(dict(arm=arm, trial_start=start, trial_stop=stop, **telemetry()))
             if budget is not None:
-                budget.advance()
-    stats = {arm: summarize([r["samples"][arm] for r in trials]) for arm in order}
+                budget.advance((stop - start) / 2)
+        finally:
+            del engine
+            release()
+    stats = {arm: summarize([r["samples"][arm] for r in trials]) for arm in (first, middle)}
     drift = max(s["thermal_ratio"] for s in stats.values())
-    if drift > 1.10:
-        cooldown(30)
     ratio = stats["oracle"]["p95"][2] / stats["text"]["p95"][2]
     return dict(
         trials=trials,
+        blocks=blocks,
         stats=stats,
         cooldown=drift > 1.10,
         p95_ratio=ratio,
@@ -323,6 +327,7 @@ def run_phase3(out, repetitions):
         "pass": False,
         "columns": ["ttft_s", "tpot_s", "e2e_s"],
     }
+    cooldown_pending = False
     for name in MODELS.values():
         cap = vram_cap(name)
         free, total = torch.cuda.mem_get_info()
@@ -336,6 +341,8 @@ def run_phase3(out, repetitions):
         )
         release_cache()
         for idx, (batch, length, output) in enumerate(CELLS):
+            if cooldown_pending:
+                time.sleep(30)
             common = torch.randint(100, 16000, (batch, length + 48), device="cuda")
 
             def build(arm):
@@ -347,29 +354,23 @@ def run_phase3(out, repetitions):
             cell = dict(batch=batch, length=length, output=output)
             try:
 
-                def run_cell(trial_budget):
-                    return run_trials(
+                cell.update(
+                    run_trials(
                         build,
                         lambda e: trace(e, output)[output],
                         release_cache,
                         telemetry,
                         repetitions,
                         7 + idx,
-                        budget=trial_budget,
+                        budget=budget,
                     )
-
-                cell.update(run_cell(budget))
-                if not cell["thermal_parity_pass"]:
-                    cell["first_attempt"] = dict(
-                        stats=cell["stats"], trials=cell["trials"]
-                    )
-                    cell.update(run_cell(None))
-                    budget.advance(0)
+                )
             except torch.OutOfMemoryError:
                 cell.update(error="out_of_memory", passes=False)
             cell["peak_reserved_bytes"] = torch.cuda.max_memory_reserved()
             cell["passes"] &= cell["peak_reserved_bytes"] <= cap
             cells.append(cell)
+            cooldown_pending = cell.get("cooldown", False)
             write_json(out, report)
             common = None
             release_cache()

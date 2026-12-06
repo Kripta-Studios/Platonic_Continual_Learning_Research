@@ -399,27 +399,20 @@ def test_finalize_extends_only_temporary_ledger(tmp_path, monkeypatch):
 
 
 def test_system_rescores_raw_trials():
-    from pcl.breakeven import CELLS
+    from pcl.breakeven import CELLS, run_trials
 
     models = {}
     for model in ("qwen", "qwen17"):
         cells = []
-        for batch, length, output in CELLS:
-            trials = [
-                dict(
-                    order=("text", "oracle") if i % 2 else ("oracle", "text"),
-                    samples=dict(text=(1.0, 0.1, 2.0), oracle=(0.5, 0.05, 1.0)),
-                )
-                for i in range(30)
-            ]
+        for seed, (batch, length, output) in enumerate(CELLS):
+            samples = dict(text=(1.0, 0.1, 2.0), oracle=(0.5, 0.05, 1.0))
+            result = run_trials(str, samples.__getitem__, lambda: None, dict, 30, seed)
             cells.append(
                 dict(
                     batch=batch,
                     length=length,
                     output=output,
-                    trials=trials,
-                    passes=True,
-                    p95_ratio=0.5,
+                    **result,
                     peak_reserved_bytes=128,
                 )
             )
