@@ -22,7 +22,9 @@ from .reader import checkpoint_identity, digest, write_json
 from .stream import digest as dataset_digest
 
 
-def questions(path):
+def questions(path, *, phase3=False):
+    if phase3 and "qqp" in (part.casefold() for part in Path(path).parts) and Path(path).name.casefold().startswith("validation"):
+        raise ValueError("Phase 3 excludes QQP validation")
     a = pq.read_table(path, columns=["question1", "question2"]).to_pydict()
     pool = sorted(
         {q.strip() for column in a.values() for q in column if q and 3 <= len(q.split()) <= 32}

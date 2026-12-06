@@ -1,7 +1,7 @@
 """Descriptive geometry on the E2 bootstrap subjects; no fitted evaluation data."""
 import argparse
-from dataclasses import dataclass
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -36,8 +36,13 @@ class Whitening:
     def inverse(self, matrix):
         return (matrix.to(self.axes) * self.scales) @ self.axes.T + self.center
 
+    def truncated(self, rank):
+        if rank < 1:
+            raise ValueError("Positive anchor rank required")
+        return Whitening(self.center, self.axes[:, :rank], self.scales[:rank])
+
     @classmethod
-    def fit(cls, matrix, rank, shrinkage):
+    def fit(cls, matrix, rank, shrinkage, *, adaptive=True):
         if matrix.ndim != 2 or len(matrix) < 2 or rank < 1 or not 0 < shrinkage <= 1:
             raise ValueError("Invalid whitening data, rank or shrinkage")
         x = matrix.detach().double()
@@ -47,6 +52,9 @@ class Whitening:
         if not rank:
             raise ValueError("Whitening needs nonconstant anchors")
         variance = s.square() / (len(x) - 1)
+        if adaptive:
+            floor = shrinkage * variance.sum() / x.size(1)
+            rank = min(rank, int((variance >= floor).sum()))
         scales = ((1 - shrinkage) * variance[:rank] + shrinkage * variance.sum() / x.size(1)).sqrt()
         return cls(center, axes[:rank].T, scales)
 

@@ -4,6 +4,8 @@ import argparse
 import gc
 import gzip
 import json
+import random
+import sys
 from pathlib import Path
 
 import torch
@@ -15,7 +17,8 @@ from .hardware_gate import sparse_loss
 from .models import Encoder
 from .oaks_pilot import ROOT, accepted, load_worlds, read
 from .protocol import SEEDS
-from .reader import Reader, checkpoint_identity, write_json
+from .reader import Reader, checkpoint_identity, derange, write_json
+from .reader_gate import score_answer
 from .stream import digest
 
 
@@ -105,27 +108,29 @@ def training_loss(reader, rows, slots):
 
 
 @torch.inference_mode()
-def predict(model, reader, states, rows, arm):
+def predict(model, reader, states, rows, arm, batch_size=16):
     out = []
-    for i in range(0, len(rows), 16):
-        chunk = rows[i : i + 16]
-        if arm == "text":
-            generations = reader.generate(chunk, "text")
+    donors = derange(rows, random.Random(7)) if arm in ("shuffled", "deranged") else None
+    for i in range(0, len(rows), batch_size):
+        chunk = rows[i : i + batch_size]
+        if arm in ("text", "empty"):
+            generations = reader.generate(chunk, arm)
         else:
-            slots = prefix(model, states, chunk)
-            if arm == "shuffled":
-                slots = slots.roll(1, 0)
+            sources = [rows[j] for j in donors[i:i+len(chunk)]] if donors is not None else chunk
+            slots = prefix(model, states, sources)
             generations = reader.generate(chunk, "latent", nn.Identity(), slots)
         for r, g in zip(chunk, generations, strict=True):
-            prediction = g["completion"].strip()
+            score = score_answer(g["completion"], r["answer"])
+            prediction = score["prediction"]
             correct = (
-                accepted(prediction, r["aliases"]) if "aliases" in r else prediction == r["answer"]
+                accepted(prediction, r["aliases"]) if "aliases" in r else score["correct_casefold"]
             )
             out.append(
                 {
                     "item": r["item"],
                     "swapped": r.get("swapped"),
-                    "prediction": prediction,
+                    **score,
+                    "completion": g["completion"],
                     "answer": r.get("aliases", r["answer"]),
                     "correct": correct,
                 }
@@ -229,6 +234,10 @@ def run(folder, work):
 
 
 if __name__ == "__main__":
+    if any(flag in sys.argv for flag in ("--ep32", "--ep33", "--v2")):
+        from .qcam_v2 import main
+        main()
+        sys.exit(0)
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--folder", type=Path, required=True)
     p.add_argument("--work", type=Path, default=Path("runs/phase2-qcam"))

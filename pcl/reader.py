@@ -136,7 +136,8 @@ class Reader:
     def parts(self, row, evidence, training):
         statement = row["statement"] if evidence == "text" else MARK if evidence == "latent" else ""
         answer = row["answer"] if training else None
-        key = (row["question"], statement, answer)
+        thinking = getattr(self, "thinking", False)
+        key = (row["question"], statement, answer, thinking)
         if key in self.parts_cache:
             return self.parts_cache[key]
         prompt = self.tokenizer.apply_chat_template(
@@ -145,7 +146,7 @@ class Reader:
                 "Reply with only the exact answer from the evidence. "
                 "Do not add punctuation or explanation."
             )}],
-            tokenize=False, add_generation_prompt=True, enable_thinking=False,
+            tokenize=False, add_generation_prompt=True, enable_thinking=thinking,
         )
         before, after = prompt.split(MARK) if evidence == "latent" else (prompt, "")
         encode = lambda s: self.tokenizer.encode(s, add_special_tokens=False)
@@ -213,9 +214,10 @@ class Reader:
             chunk = rows[start:start + batch_size]
             prefix = None if projector is None else projector(vectors[start:start + batch_size])
             embed, mask, _ = self.batch(chunk, evidence, prefix)
+            limit = 256 if getattr(self, "thinking", False) else MAX_NEW
             ids = self.decoder.generate(
                 inputs_embeds=embed, attention_mask=mask, do_sample=False,
-                max_new_tokens=MAX_NEW, use_cache=True, pad_token_id=self.pad,
+                max_new_tokens=limit, use_cache=True, pad_token_id=self.pad,
             )
             for sequence in ids.tolist():
                 stop = next((i for i, token in enumerate(sequence) if token in self.stops), None)
@@ -223,7 +225,7 @@ class Reader:
                 results.append({
                     "condition": evidence, "completion": raw,
                     "first_token": sequence[0] if sequence else None,
-                    "generated_ids": sequence, "truncated": stop is None and len(sequence) == MAX_NEW,
+                    "generated_ids": sequence, "truncated": stop is None and len(sequence) == limit,
                 })
         return results
 
@@ -233,35 +235,53 @@ class Reader:
                 for row, generation in zip(rows, generations)]
 
     def fingerprint(self):
-        h = hashlib.sha256()
-        for name, param in self.decoder.named_parameters():
-            h.update(name.encode())
-            h.update(param.detach().cpu().contiguous().view(torch.uint8).numpy())
-        return h.hexdigest()
+        return fingerprint(self.decoder)
+
+
+def fingerprint(module):
+    h = hashlib.sha256()
+    for name, param in module.named_parameters():
+        h.update(name.encode())
+        h.update(param.detach().cpu().contiguous().view(torch.uint8).numpy())
+    return h.hexdigest()
 
 
 def derange(rows, rng):
     n = len(rows)
     candidates = []
     for row in rows:
+        pair = row.get("pair_id", row.get("item", row["subject"]))
         possible = [j for j, donor in enumerate(rows)
-                    if row["subject"] != donor["subject"] and row["answer"] != donor["answer"]]
+                    if pair != donor.get("pair_id", donor.get("item", donor["subject"]))
+                    and row["subject"] != donor["subject"] and row["answer"] != donor["answer"]]
         rng.shuffle(possible)
         candidates.append(possible)
     owner = {}
 
-    def match(i, seen):
-        for j in candidates[i]:
-            if j in seen:
-                continue
-            seen.add(j)
-            if j not in owner or match(owner[j], seen):
-                owner[j] = i
-                return True
-        return False
-
     for i in range(n):
-        if not match(i, set()):
+        # Iterative augmenting paths also handle panels above Python's recursion limit.
+        path = [(i, iter(candidates[i]))]
+        seen, previous = set(), {}
+        while path:
+            target, edges = path[-1]
+            donor = next(edges, None)
+            if donor is None:
+                path.pop()
+                continue
+            if donor in seen:
+                continue
+            seen.add(donor)
+            if donor in owner:
+                occupied = owner[donor]
+                previous[occupied] = target, donor
+                path.append((occupied, iter(candidates[occupied])))
+                continue
+            owner[donor] = target
+            while target != i:
+                target, donor = previous[target]
+                owner[donor] = target
+            break
+        else:
             raise RuntimeError("Could not match distinct-answer donors")
     result = [None] * n
     for donor, recipient in owner.items():
@@ -269,12 +289,12 @@ def derange(rows, rng):
     return result
 
 
-def train(reader, vectors, rows, out, arm, stage, conditioning):
-    torch.manual_seed(SEED)
+def train(reader, vectors, rows, out, arm, stage, conditioning, *, seed=SEED):
+    torch.manual_seed(seed)
     projector = Projector(vectors.shape[-1], reader.embeddings.embedding_dim).to(reader.device)
     projector.condition(vectors, conditioning)
     opt = torch.optim.AdamW(projector.parameters(), lr=0.001, weight_decay=0.01)
-    order = torch.Generator().manual_seed(SEED)
+    order = torch.Generator().manual_seed(seed)
     updates = 100 if stage == "p0" else 200
     schedule = torch.cat([
         torch.randperm(len(rows), generator=order) for _ in range((8 * updates + len(rows) - 1) // len(rows))
@@ -422,6 +442,9 @@ def reload_check(reader, out, arm, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    if "--gate-0b" in sys.argv:
+        from .reader_gate import main as gate_main
+        return gate_main()
     parser.add_argument("--stage", choices=("p0", "e2"), required=True)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--p0", type=Path, default=Path("results/p0"))

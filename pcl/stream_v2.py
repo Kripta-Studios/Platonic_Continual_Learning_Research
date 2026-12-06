@@ -226,10 +226,20 @@ def run(out, device="cuda", noise_kind="omission"):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--phase3", action="store_true")
+    p.add_argument("--k-witness", type=int, default=1)
+    p.add_argument("--calibrate-n", type=int, default=128)
+    p.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
     p.add_argument("--device", default="cuda")
     p.add_argument("--longstream-only", action="store_true")
     p.add_argument("--noise-kind", choices=("omission", "misbinding"), default="omission")
     args = p.parse_args()
+    if args.phase3:
+        from .stream_v3 import run as run_phase3
+        from .natural_extractor import run_from_stream
+        run_phase3(args.out, args.calibrate_n, 256, args.seeds, args.k_witness, args.device)
+        run_from_stream(args.out / "natural_worlds.jsonl.gz", args.out, args.device)
+        raise SystemExit(0)
     if not args.longstream_only:
         run(args.out, args.device, args.noise_kind)
     if args.noise_kind == "misbinding" and not args.longstream_only:

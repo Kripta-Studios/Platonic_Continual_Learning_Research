@@ -25,13 +25,50 @@ def diagnostics(values, indices, mappings=None, center=False):
     }
 
 
-def run(device):
-    path = Path("results/e2/facts.jsonl")
-    rows = [json.loads(line) for line in path.read_text().splitlines()]
+def split_subjects(rows):
     train = [i for i, r in enumerate(rows) if r["split"] == "bootstrap"]
     shuffle = torch.randperm(len(train), generator=torch.Generator().manual_seed(7)).tolist()
     fit, val = [train[i] for i in shuffle[:384]], [train[i] for i in shuffle[384:]]
     test = [i for i, r in enumerate(rows) if r["split"] == "evaluation" and r["version"] == 0]
+    subjects = [{rows[i]["subject"] for i in part} for part in (fit, val, test)]
+    if any(a & b for a, b in combinations(subjects, 2)):
+        raise ValueError("Geometry partitions share subjects")
+    return fit, val, test
+
+
+def cpu_diag(rank_cap, e2=Path("results/e2")):
+    if not 1 <= rank_cap <= 58:
+        raise ValueError("JEPA diagnostic requires a rank cap between 1 and 58")
+    rows = [json.loads(line) for line in (e2 / "facts.jsonl").read_text().splitlines()]
+    fit, val, test = split_subjects(rows)
+    data = torch.load(e2 / "jepa-vectors.pt", weights_only=True, map_location="cpu")
+    if data["ids"] != [row["id"] for row in rows]:
+        raise ValueError("Cached vectors do not match fact IDs")
+    values = data["vectors"].double()
+    whitener = Whitening.fit(values[fit], rank_cap, 0.1)
+    fit_var, test_var = (whitener.transform(values[idx]).var(0).sum().item() for idx in (fit, test))
+    return {
+        "arm": "jepa",
+        "role": "stress",
+        "rank": len(whitener.scales),
+        "rank_cap": rank_cap,
+        "shrinkage": 0.1,
+        "n_fit": len(fit),
+        "n_validation": len(val),
+        "n_test": len(test),
+        "fit_var": fit_var,
+        "test_var": test_var,
+        "variance_ratio": test_var / fit_var,
+        "passed": test_var <= 2 * fit_var,
+        "device": "cpu",
+        "vectors_sha256": digest(e2 / "jepa-vectors.pt"),
+    }
+
+
+def run(device):
+    path = Path("results/e2/facts.jsonl")
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    fit, val, test = split_subjects(rows)
     values, padding = {}, {}
     for name in ("jepa", "mpnet", "minilm"):
         encoder = Encoder(name, device, max_length=512)
@@ -89,8 +126,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--device", default="cuda")
+    p.add_argument("--cpu-diag", action="store_true")
+    p.add_argument("--rank-cap", type=int, default=58)
     args = p.parse_args()
     torch.set_num_threads(2)
-    report = run(args.device)
+    report = cpu_diag(args.rank_cap) if args.cpu_diag else run(args.device)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     write_json(args.out, report)

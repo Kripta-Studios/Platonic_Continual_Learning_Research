@@ -32,7 +32,9 @@ def clock():
 @torch.inference_mode()
 def cache_blocks(reader, prefix, block=128):
     n = len(prefix) // block
-    ids = torch.tensor(prefix[: n * block], device="cuda").reshape(n, block)
+    if n < 1:
+        raise ValueError("Block cache requires at least one full block")
+    ids = torch.tensor(prefix[: n * block], device=reader.device).reshape(n, block)
     keys = []
 
     def capture(module, inputs, output):
@@ -54,13 +56,14 @@ def cache_blocks(reader, prefix, block=128):
 @torch.inference_mode()
 def restore(engine, blocks):
     n, h, l, d = blocks[0][0].shape
-    positions = torch.arange(n * l, device="cuda").reshape(n, l)
+    device = engine.cache.layers[0].keys.device
+    positions = torch.arange(n * l, device=device).reshape(n, l)
     cos, sin = engine.reader.decoder.model.rotary_emb(engine.cache.layers[0].keys, positions)
     for layer, (k, v) in zip(engine.cache.layers, blocks, strict=True):
-        k = k.to("cuda")
+        k = k.to(device)
         k = rotation(k, cos, sin)
         layer.keys[:, :, : n * l].copy_(k.transpose(0, 1).reshape(1, h, n * l, d))
-        layer.values[:, :, : n * l].copy_(v.to("cuda").transpose(0, 1).reshape(1, h, n * l, d))
+        layer.values[:, :, : n * l].copy_(v.to(device).transpose(0, 1).reshape(1, h, n * l, d))
         layer.cumulative_length.fill_(n * l)
 
 
@@ -79,7 +82,7 @@ class SelectedPositions:
 def blend(engine, prefix):
     """Rank positions by layer-one value drift, then recompute them with causal attention."""
     model = engine.reader.decoder.model
-    ids = torch.tensor([prefix], device="cuda")
+    ids = torch.tensor([prefix], device=engine.reader.device)
     positions = torch.arange(len(prefix), device=ids.device)
     hidden = model.embed_tokens(ids)
     pos_emb = model.rotary_emb(hidden, positions[None, :])

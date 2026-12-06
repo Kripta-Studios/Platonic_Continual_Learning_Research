@@ -31,13 +31,14 @@ def main():
     if "hardware_latency_pass" not in report:
         raise ValueError("Incomplete hardware grid")
     hardware = json.loads((FOLDER / "hardware-gate.json").read_bytes())
+    binding = None
     if hardware["pass"]:
         binding = json.loads((FOLDER / "binding-gate.json").read_bytes())
         report["local_adapter_checkpoints"] = {
             f"runs/phase2-qcam/binding-{seed}.pt": sha(ROOT / f"runs/phase2-qcam/binding-{seed}.pt")
             for seed in binding["seeds"]
         }
-    if not hardware["pass"] or not binding["pass"]:
+    if not hardware["pass"] or binding is None or not binding["pass"]:
         report["kv_gate"] = json.loads((FOLDER / "kv.json").read_bytes())["gate"]
     else:
         report["g1_gate"] = json.loads((FOLDER / "longstream-gate.json").read_bytes())["pass"]

@@ -6,7 +6,7 @@ from .reader import COLORS
 from .stream_v2 import NAMES
 
 
-def examples(split, count, seed):
+def examples(split, count, seed, regime=None):
     rng = random.Random(seed)
     if split not in ("train", "test"):
         raise ValueError(split)
@@ -18,8 +18,12 @@ def examples(split, count, seed):
         target = rng.choice((a, b))
         order = rng.randrange(2)
         for swapped, (x, y) in enumerate(((c, d), (d, c))):
-            if split == "train":
+            if split == "train" or regime == "A":
                 facts = [f"The color of {a} is {x}.", f"The color of {b} is {y}."]
+                if regime == "B" and i % 3 == 1:
+                    facts = [f"{a} was assigned {x}.", f"{b} was assigned {y}."]
+                elif regime == "B" and i % 3 == 2:
+                    facts = [f"{a}'s color is {x}.", f"{b}'s color is {y}."]
                 question = f"What color is assigned to {target}?"
             elif i % 2:
                 facts = [f"{x.title()} designates {a}.", f"{y.title()} designates {b}."]
@@ -35,6 +39,8 @@ def examples(split, count, seed):
             rows.append(
                 {
                     "item": i,
+                    "subject": target,
+                    "pair_id": i,
                     "swapped": swapped,
                     "statement": " ".join(facts),
                     "question": question,

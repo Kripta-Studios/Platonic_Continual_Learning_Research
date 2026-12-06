@@ -13,6 +13,15 @@ from .models import Encoder
 from .reader import Projector, Reader, checkpoint_identity, facts
 
 
+def vram_cap(decoder):
+    return {"qwen": 15 * 2**29, "qwen17": 8 * 2**30}[decoder]
+
+
+def select_microbatch(probes, decoder):
+    eligible = [p["batch"] for p in probes if 0 < p.get("peak_reserved", 0) <= vram_cap(decoder)]
+    return max(eligible, default=None)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)

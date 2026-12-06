@@ -46,12 +46,31 @@ def verify_migration(folder, experiment):
         assert r["seed"] in (7, 17, 29) and not s[r["seed"]]
         s[r["seed"]] = 1
         s.update(hit=sum(r["hits"][:512]), native=sum(r["native"][:512]), post=sum(r["hits"][512:]))
+        if "rank_at_10" in r:
+            ranks = r["rank_at_10"]
+            if len(ranks) != 768 or any(type(n) != int or not 0 <= n <= 10 for n in ranks):
+                raise ValueError("Invalid top-ten rank panel")
+            if [int(0 < n <= 5) for n in ranks] != r["hits"]:
+                raise ValueError("R@5 disagrees with stored ranks")
+            s["rank_rows"] += 1
+            for prefix, samples in (("", ranks[:512]), ("post_write_", ranks[512:])):
+                for k in (1, 5, 10):
+                    s[prefix + f"r{k}"] += sum(0 < n <= k for n in samples)
+                s[prefix + "mrr10"] += sum(1 / n for n in samples if n)
     assert summaries.keys() == idx.keys()
     for key, s in summaries.items():
         cell = idx[key]
         assert all(s[seed] for seed in (7, 17, 29))
         assert cell["r5"] == s["hit"] / 1536 and cell["native_r5"] == s["native"] / 1536
         assert cell["post_write_r5"] == s["post"] / 768
+        if s["rank_rows"] or "r1" in cell:
+            if s["rank_rows"] != 3:
+                raise ValueError("Missing complete retrieval ranks for a seed")
+            for prefix, size in (("", 1536), ("post_write_", 768)):
+                for name in ("r1", "r5", "r10", "mrr10"):
+                    metric = prefix + name
+                    if abs(cell[metric] - s[metric] / size) > 1e-12:
+                        raise ValueError(f"Incorrect {metric} in migration summary")
     return idx
 
 
