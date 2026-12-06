@@ -244,8 +244,9 @@ def run(
         "cells": [],
     }
     transforms = {
-        k: Whitening.fit(v[:1024], 58 if corpus and k == "jepa" else 64, 0.1, adaptive=bool(corpus))
+        k: Whitening.fit(v[:1024], 64, 0.1, adaptive=bool(corpus))
         for k, v in arms.items()
+        if not corpus or k != "jepa"
     }
     graphs = (
         {} if corpus else {k: spectral(w.transform(arms[k][:1024])) for k, w in transforms.items()}
@@ -271,6 +272,9 @@ def run(
         else gzip.open(out / f"{experiment}-paired.jsonl.gz", "wt", encoding="utf-8")
     ) as log:
         for src, dst in directions:
+            jepa_stress = corpus and "jepa" in (src, dst)
+            if jepa_stress and experiment != "migration":
+                continue
             x, y = arms[src][:1024], arms[dst][:1024]
             oldbank = normalize(arms[dst][1024:11024].float())
             oldquery = arms[dst][11024:]
@@ -294,8 +298,10 @@ def run(
                     native_by_metric[name].append(
                         top_ranks(scores, ids, historical=not corpus).numpy()
                     )
-                for n in (0, 5, 10, 50, 300):
-                    if geodesic and n:
+                for n in ((5, 10, 50, 300) if jepa_stress else (0, 5, 10, 50, 300)):
+                    if jepa_stress:
+                        maps = {"zero_prior_ridge": fit(x[perm[:n]], y[perm[:n]])}
+                    elif geodesic and n:
                         maps = {
                             "geodesic": geodesic_map(
                                 x[perm[:n]],

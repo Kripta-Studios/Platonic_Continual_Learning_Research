@@ -317,6 +317,61 @@ def test_acquisition_is_closed_offline(tmp_path):
         acquire_external_v3.acquire(tmp_path / "external_manifest.json")
 
 
+@pytest.mark.parametrize("replay_ok,paws_ok", [(True, True), (False, True), (True, False)])
+def test_diag_data_gate_is_independent_of_whitening(tmp_path, monkeypatch, replay_ok, paws_ok):
+    from pcl import migration_data, phase2_geometry
+
+    reference = dict(source="a", target="b", method="ridge", anchors=5, metric="csls",
+                     r5=1.0, post_write_r5=1.0)
+    cells = [dict(reference, r5=float(replay_ok))]
+    parity = dict(reference="results/phase2/migration.json", values_checked=2,
+                  identical=1 + int(replay_ok), max_absolute_error=float(not replay_ok),
+                  passed=replay_ok)
+    historical = tmp_path / "results/phase2"
+    historical.mkdir(parents=True)
+    write_json(historical / "migration.json", {"cells": [reference]})
+    write_json(tmp_path / "diag-migration-replay.json", dict(parity, cells=cells))
+    jepa = dict(rank=58, variance_ratio=2.1520, passed=False)
+    paws = {"passed": paws_ok}
+    write_json(tmp_path / "diag-jepa.json", jepa)
+    write_json(tmp_path / "paws-audit.json", paws)
+    monkeypatch.setattr(verify_phase3, "ROOT", tmp_path)
+    monkeypatch.setattr(phase2_geometry, "cpu_diag", lambda *args: jepa)
+    monkeypatch.setattr(migration_data, "paws_audit", lambda: paws)
+    diag = verify_phase3.verify_diag(tmp_path)
+    assert diag["jepa"]["passed"] is diag["jepa_whitening_pass"] is False
+    assert diag["data_pass"] is (replay_ok and paws_ok)
+
+
+@pytest.mark.parametrize("qcam", [None, "qcam-v2.json", "qcam-longstream.json"])
+def test_reader_outcome_03_only_blocks_qcam(tmp_path, monkeypatch, qcam):
+    from pcl import stream_v3
+    from scripts import verify_phase3_migration
+
+    source = b"fixture"
+    (tmp_path / "pre_run_source.zip").write_bytes(source)
+    write_json(tmp_path / "lock_state.json", dict(exploratory=False, protocol_sha256="p",
+               pre_run_source_sha256=hashlib.sha256(source).hexdigest()))
+    monkeypatch.setattr(lock_phase3, "snapshot", lambda _: (source, "p"))
+    monkeypatch.setattr(verify_phase3, "verify_diag", lambda *a, **kw: {"data_pass": True})
+    write_json(tmp_path / "sys0-breakeven.json", {})
+    monkeypatch.setattr(verify_phase3, "check_system", lambda _: True)
+    monkeypatch.setattr(verify_phase3, "verify_reader0", lambda *a: {"target_decoder": None})
+    if qcam:
+        (tmp_path / qcam).touch()
+        with pytest.raises(ValueError, match="Q-CAM"):
+            verify_phase3.verify(tmp_path)
+        return
+    monkeypatch.setattr(verify_phase3_migration, "verify_migration", lambda _: True)
+    monkeypatch.setattr(stream_v3, "verify_temporal",
+                        lambda _: {"G-TEMP-v3": True, "G-EXTRACT-v3": True})
+    (tmp_path / "external_manifest.json").touch()
+    monkeypatch.setattr(verify_phase3, "audit_contrasts", lambda _: {"E1": {}})
+    report = verify_phase3.verify(tmp_path)
+    assert report["G-READER-0"]["target_decoder"] is None
+    assert report["G-MIG-v3"] and report["G-TEMP-v3"] and report["G-EXT-v3"] == {"E1": {}}
+
+
 def test_finalize_extends_only_temporary_ledger(tmp_path, monkeypatch):
     folder = tmp_path / "results/phase3"
     ledger = folder.parent / "SHA256SUMS"

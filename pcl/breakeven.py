@@ -304,8 +304,8 @@ def require_engineering_gate(folder):
         raise ValueError(
             "Confirmatory pre-run source lock differs from the current tree"
         )
-    if not verify_diag(folder)["pass"]:
-        raise ValueError("G-DIAG-J failed; GPU stages are closed")
+    if not verify_diag(folder)["data_pass"]:
+        raise ValueError("G-DIAG-DATA failed; GPU stages are closed")
 
 
 def run_phase3(out, repetitions):

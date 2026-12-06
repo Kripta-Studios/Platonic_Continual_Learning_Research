@@ -49,11 +49,13 @@ def panels(folder, selection_digest):
             for (src, dst), n, method, metric, seed in product(
                 DIRECTIONS, (5, 10, 50, 300), methods, ("csls", "cosine"), SEEDS
             )
+            if "jepa" not in (src, dst) or method == "zero_prior_ridge"
         }
         if experiment in ("migration", "migration-legacy"):
             expected.update(
                 (src, dst, 0, "untrained", metric, seed)
                 for (src, dst), metric, seed in product(DIRECTIONS, ("csls", "cosine"), SEEDS)
+                if "jepa" not in (src, dst)
             )
         path = folder / corpus / (experiment + "-paired.jsonl.gz")
         for r in rows(path):

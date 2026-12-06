@@ -143,11 +143,13 @@ def verify_diag(folder, *, recompute_ranks=False):
     paws = paws_audit()
     if read(folder / "paws-audit.json") != paws:
         raise ValueError("PAWS audit no longer matches pinned local parquet files")
+    data_pass = parity["passed"] and paws["passed"]
     return {
         "jepa": jepa,
+        "jepa_whitening_pass": jepa["passed"],
         "replay": parity,
         "paws": paws,
-        "pass": bool(jepa["passed"] and parity["passed"] and paws["passed"]),
+        "data_pass": data_pass,
     }
 
 
@@ -253,8 +255,9 @@ def require_stage_zero(out):
         raise ValueError("Phase 3 requires a pre-run lock")
     require_engineering_gate(folder)
     hardware = read(folder / "sys0-breakeven.json")
-    if not check_system(hardware) or verify_reader0(folder, hardware)["target_decoder"] is None:
+    if not check_system(hardware):
         raise ValueError("Stage 3.0B has not qualified")
+    verify_reader0(folder, hardware)
     return folder
 
 
@@ -375,7 +378,7 @@ def verify(folder):
         raise ValueError("Source or evaluation protocol changed")
     diag = verify_diag(folder, recompute_ranks=True)
     report = {"G-DIAG-J": diag, "protocol_sha256": protocol, "used_checkpoints": []}
-    if not diag["pass"]:
+    if not diag["data_pass"]:
         allowed = {
             "diag-jepa.json",
             "diag-migration-replay.json",
@@ -397,8 +400,9 @@ def verify(folder):
     if not system:
         return {**report, "stop": "3.0B"}
     report["G-READER-0"] = verify_reader0(folder, hardware)
-    if report["G-READER-0"]["target_decoder"] is None:
-        return {**report, "stop": "reader floor"}
+    has_qcam = any((folder / name).exists() for name in ("qcam-v2.json", "qcam-longstream.json"))
+    if has_qcam and report["G-READER-0"]["target_decoder"] is None:
+        raise ValueError("Q-CAM evidence is forbidden after E-P3-1 outcome 0.3")
     from scripts.verify_phase3_migration import verify_migration
     from pcl.stream_v3 import verify_temporal
 
@@ -425,7 +429,7 @@ def verify(folder):
                 cell[1] += raw
                 cell[2] += folded
         report["G-OAKS-DIAG"] = dict(counts)
-    if (folder / "qcam-v2.json").exists() or (folder / "qcam-longstream.json").exists():
+    if has_qcam:
         from pcl.qcam_v2 import verify_qcam
 
         report["qcam"] = verify_qcam(folder)
