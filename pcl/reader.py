@@ -167,7 +167,8 @@ class ExactDecodeGraph:
                     logits = decoder(input_ids=self.token, position_ids=self.position,
                                      attention_mask={"full_attention": None}, use_cache=False,
                                      logits_to_keep=1).logits
-                    self.result = logits[:, -1].argmax(-1, keepdim=True)
+                    self.logits = logits[:, -1]
+                    self.result = self.logits.argmax(-1, keepdim=True)
                 except BaseException:
                     if recording is not None:
                         try:
@@ -283,6 +284,68 @@ class Reader:
         logits = self.decoder.lm_head(hidden[:, :-1][selected]).float()
         return F.cross_entropy(logits, labels[:, 1:][selected])
 
+    def _greedy(self, model_inputs, mask, limit, *, fixed_steps=False, return_scores=False):
+        positions = (mask.long().cumsum(-1) - 1).masked_fill(mask == 0, 0)
+        if mask.is_cuda and getattr(self, "_decode_graph", None) is not None:
+            if self._decode_graph.batch != mask.size(0):
+                self._decode_graph = None
+                torch.cuda.empty_cache()
+        output = self.decoder(
+            **model_inputs, attention_mask=mask, position_ids=positions,
+            use_cache=True, logits_to_keep=1,
+        )
+        active = torch.ones((mask.size(0), 1), dtype=torch.bool, device=mask.device)
+        stops = mask.new_tensor(sorted(self.stops))
+        position = positions[:, -1:]
+        # The single query can attend to all nonpadding keys. Retain the SDPA
+        # no-mask fast path for uniform lengths, as in create_causal_mask.
+        decode_mask = mask
+        if mask.is_cuda:
+            padded = bool((mask[:, 0] == 0).any())
+            full_mask = F.pad(mask.bool(), (0, limit), value=True)
+        tokens = []
+        logits = output.logits[:, -1]
+        scores = []
+        next_tok = logits.argmax(-1, keepdim=True)
+        for step in range(limit):
+            if return_scores:
+                # The graph reuses its output buffer on the next replay. HF
+                # normalizes FP32 scores jointly over the full generated trace.
+                scores.append(logits.to(dtype=torch.float32, copy=True))
+            if not fixed_steps:
+                next_tok = next_tok.masked_fill(~active, self.pad)
+                active &= ~(next_tok == stops).any(dim=-1, keepdim=True)
+            tokens.append(next_tok)
+            if step + 1 == limit or (not fixed_steps and not active.any()):
+                break
+            position = position + 1
+            if mask.is_cuda:
+                if getattr(self, "_decode_graph", None) is None:
+                    self._decode_graph = ExactDecodeGraph(self.decoder, mask.size(0), mask.device)
+                attention_mask = None
+                if padded:
+                    attention_mask = full_mask[:, None, None, :mask.size(1) + step + 1]
+                next_tok = self._decode_graph.decode(
+                    next_tok, position, output.past_key_values, attention_mask
+                )
+                logits = self._decode_graph.logits
+                continue
+            decode_mask = torch.cat((decode_mask, torch.ones_like(next_tok)), dim=-1)
+            output = self.decoder(
+                input_ids=next_tok, past_key_values=output.past_key_values,
+                attention_mask=decode_mask, position_ids=position, use_cache=True, logits_to_keep=1,
+            )
+            logits = output.logits[:, -1]
+            next_tok = logits.argmax(-1, keepdim=True)
+        return torch.cat(tokens, dim=1), scores
+
+    @torch.inference_mode()
+    def complete_tokens(self, inputs, max_new_tokens):
+        tokens, scores = self._greedy({"input_ids": inputs.input_ids}, inputs.attention_mask,
+                                      max_new_tokens, return_scores=True)
+        logp = self.decoder.compute_transition_scores(tokens, scores, normalize_logits=True)
+        return self.tokenizer.decode(tokens[0], skip_special_tokens=True), float(logp[0].mean())
+
     @torch.inference_mode()
     def generate(self, rows, evidence, projector=None, vectors=None, batch_size=32,
                  *, fixed_output_tokens=None):
@@ -297,52 +360,9 @@ class Reader:
                 limit = fixed_output_tokens
                 if limit < 1:
                     raise ValueError("fixed_output_tokens must be positive")
-            positions = (mask.long().cumsum(-1) - 1).masked_fill(mask == 0, 0)
-            if mask.is_cuda and getattr(self, "_decode_graph", None) is not None:
-                if self._decode_graph.batch != len(chunk):
-                    self._decode_graph = None
-                    torch.cuda.empty_cache()
-            output = self.decoder(
-                inputs_embeds=embed, attention_mask=mask, position_ids=positions,
-                use_cache=True, logits_to_keep=1,
-            )
-            active = torch.ones((len(chunk), 1), dtype=torch.bool, device=mask.device)
-            stops = mask.new_tensor(sorted(self.stops))
-            position = positions[:, -1:]
-            # The single query can attend to all nonpadding keys. Retain the SDPA
-            # no-mask fast path for uniform lengths, as in create_causal_mask.
-            decode_mask = mask
-            if mask.is_cuda:
-                padded = bool((mask[:, 0] == 0).any())
-                full_mask = F.pad(mask.bool(), (0, limit), value=True)
-            tokens = []
-            next_tok = output.logits[:, -1].argmax(-1, keepdim=True)
-            for step in range(limit):
-                if fixed_output_tokens is None:
-                    next_tok = next_tok.masked_fill(~active, self.pad)
-                    active &= ~(next_tok == stops).any(dim=-1, keepdim=True)
-                tokens.append(next_tok)
-                if step + 1 == limit or (fixed_output_tokens is None and not active.any()):
-                    break
-                position = position + 1
-                if mask.is_cuda:
-                    if getattr(self, "_decode_graph", None) is None:
-                        self._decode_graph = ExactDecodeGraph(self.decoder, len(chunk), mask.device)
-                    attention_mask = None
-                    if padded:
-                        attention_mask = full_mask[:, None, None, :mask.size(1) + step + 1]
-                    next_tok = self._decode_graph.decode(
-                        next_tok, position, output.past_key_values, attention_mask
-                    )
-                    continue
-                decode_mask = torch.cat((decode_mask, torch.ones_like(next_tok)), dim=-1)
-                output = self.decoder(
-                    input_ids=next_tok, past_key_values=output.past_key_values,
-                    attention_mask=decode_mask, position_ids=position, use_cache=True, logits_to_keep=1,
-                )
-                next_tok = output.logits[:, -1].argmax(-1, keepdim=True)
-            del output
-            for sequence in torch.cat(tokens, dim=1).tolist():
+            tokens, _ = self._greedy({"inputs_embeds": embed}, mask, limit,
+                                     fixed_steps=fixed_output_tokens is not None)
+            for sequence in tokens.tolist():
                 stop = next((i for i, token in enumerate(sequence) if token in self.stops), None)
                 raw = self.tokenizer.decode(sequence[:stop], skip_special_tokens=False)
                 results.append({
@@ -356,6 +376,53 @@ class Reader:
         generations = self.generate(rows, evidence, projector, vectors, batch_size)
         return [{**row, **generation, "correct": generation["completion"].strip() == row["answer"]}
                 for row, generation in zip(rows, generations)]
+
+    @torch.inference_mode()
+    def generate_flat(self, rows, batch_size=16):
+        """Group flat queries while retaining the singleton BF16 kernel shapes."""
+        if self.device.type != "cuda":
+            return self.generate(rows, "text", batch_size=1)
+        results = []
+        for start in range(0, len(rows), batch_size):
+            chunk = rows[start:start + batch_size]
+            embeddings, mask, _ = self.batch(chunk, "text")
+            caches, next_tokens, positions = [], [], []
+            lengths = mask.sum(1).tolist()
+            for i, length in enumerate(lengths):
+                position = torch.arange(length, device=self.device).view(1, -1)
+                output = self.decoder(
+                    inputs_embeds=embeddings[i:i + 1, -length:],
+                    attention_mask=mask[i:i + 1, -length:], position_ids=position,
+                    use_cache=True, logits_to_keep=1,
+                )
+                caches.append(output.past_key_values)
+                next_tokens.append(output.logits[:, -1].argmax(-1, keepdim=True))
+                positions.append(position[:, -1:])
+            del output
+            sequences = [[] for _ in chunk]
+            active = list(range(len(chunk)))
+            for step in range(MAX_NEW):
+                # One device-to-host transfer tests EOS for the entire batch.
+                ids = torch.cat([next_tokens[i] for i in active]).flatten().tolist()
+                for i, token in zip(active, ids, strict=True):
+                    sequences[i].append(token)
+                active = [i for i in active if sequences[i][-1] not in self.stops]
+                if not active or step + 1 == MAX_NEW:
+                    break
+                graph = getattr(self, "_decode_graph", None)
+                if graph is None or graph.batch != 1:
+                    self._decode_graph = ExactDecodeGraph(self.decoder, 1, self.device)
+                for i in active:
+                    positions[i] = positions[i] + 1
+                    next_tokens[i] = self._decode_graph.decode(
+                        next_tokens[i], positions[i], caches[i], None
+                    )
+            for sequence in sequences:
+                stopped = sequence[-1] in self.stops
+                raw = self.tokenizer.decode(sequence[:-1] if stopped else sequence, skip_special_tokens=False)
+                results.append(dict(condition="text", completion=raw, first_token=sequence[0],
+                                    generated_ids=sequence, truncated=not stopped))
+        return results
 
     def fingerprint(self):
         return fingerprint(self.decoder)

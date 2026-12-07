@@ -3,8 +3,8 @@
 import argparse
 from collections import Counter, defaultdict
 from dataclasses import asdict, replace
-from functools import lru_cache
 import gzip
+from itertools import islice
 import json
 from pathlib import Path
 import random
@@ -210,6 +210,38 @@ def second_witness(c):
     return phrases[c.relation]
 
 
+def _perturb(claim, rng, probability, kind, wrong_entity, k, rho):
+    if kind not in {"omission", "misbinding"}:
+        raise ValueError("Unknown noise kind")
+    losses = witness_losses(rng, probability, k, rho)
+    if kind == "omission" and all(losses):
+        return None
+    if kind == "misbinding" and all(losses):
+        claim = replace(claim, subject=wrong_entity)
+    if kind == "omission" and k == 2:
+        # Both witnesses describe one event: keep the surviving text without
+        # double-counting the underlying event in count/compare queries.
+        statement = second_witness(claim)
+        if losses[0]:
+            claim = replace(claim, text=statement)
+        elif not losses[1]:
+            claim = replace(claim, text=claim.text + "\n" + statement)
+    return claim
+
+
+def _ground_pair(claim, context):
+    statement = json.dumps(
+        [
+            claim.subject,
+            claim.relation,
+            claim.value,
+            "assert" if claim.value is not None else "retract",
+        ],
+        ensure_ascii=False,
+    )
+    return statement, context + "\n" + claim.text
+
+
 def inject(
     store,
     claim,
@@ -225,43 +257,24 @@ def inject(
     rho=0,
     sensor=False,
 ):
-    if kind not in {"omission", "misbinding"}:
-        raise ValueError("Unknown noise kind")
-    losses = witness_losses(rng, probability, k, rho)
-    if kind == "omission" and all(losses):
+    noisy = _perturb(claim, rng, probability, kind, wrong_entity, k, rho)
+    _ingest(store, claim, noisy, model, context, linker, sensor)
+
+
+def _ingest(store, original, claim, model, context, linker, sensor):
+    if claim is None:
         if not sensor:
             entities = (
-                [claim.subject]
+                [original.subject]
                 if linker is None
-                else linker.mentions(claim.text, claim.observed)
+                else linker.mentions(original.text, original.observed)
             )
             if linker is not None and not entities:
-                entities = linker.mentions(context, claim.observed)
-            store.mark_gap(claim.observed, claim.valid, entities, claim.text)
+                entities = linker.mentions(context, original.observed)
+            store.mark_gap(original.observed, original.valid, entities, original.text)
         return
-    if kind == "misbinding" and all(losses):
-        claim = replace(claim, subject=wrong_entity)
-    if kind == "omission" and k == 2:
-        # Both witnesses describe one event: keep the surviving text without
-        # double-counting the underlying event in count/compare queries.
-        statement = second_witness(claim)
-        if losses[0]:
-            claim = replace(claim, text=statement)
-        elif not losses[1]:
-            claim = replace(claim, text=claim.text + "\n" + statement)
     if model is not None:
-        statement = json.dumps(
-            [
-                claim.subject,
-                claim.relation,
-                claim.value,
-                "assert" if claim.value is not None else "retract",
-            ],
-            ensure_ascii=False,
-        )
-        claim = replace(
-            claim, grounding=model.ground(statement, context + "\n" + claim.text)
-        )
+        claim = replace(claim, grounding=model.ground(*_ground_pair(claim, context)))
     store.add(claim)
     if linker is not None and claim.value is not None:
         active = store.values(
@@ -367,36 +380,29 @@ def support_row(search, q, baseline):
     )
 
 
-def evaluate_world(w, model, schema, probability, kind, threshold, k=1, rho=0):
+def _observations(w, probability, kind, k, rho):
     rng = random.Random(f"{w['seed']}:{w['item']}:{kind}")
-    store = BeliefStore(schema[0], tau_overwrite=threshold, detect_conflicts=True)
-    baseline = BeliefStore(schema[0])
-    linker = EntityLinker(model.vector, model.link_threshold)
     history = []
     for record in w["turns"]:
         claim = Claim(**record)
         wrong = w["turns"][1]["value"]
         if wrong == claim.subject:
             wrong = w["turns"][0]["subject"]
-        state = rng.getstate()
-        inject(
-            baseline, claim, rng, probability, kind, wrong, sensor=True, k=k, rho=rho
-        )
-        rng.setstate(state)
-        inject(
-            store,
+        yield (
             claim,
-            rng,
-            probability,
-            kind,
-            wrong,
-            model=model,
-            context="\n".join(history[-2:]),
-            linker=linker,
-            k=k,
-            rho=rho,
+            _perturb(claim, rng, probability, kind, wrong, k, rho),
+            "\n".join(history[-2:]),
         )
         history.append(claim.text)
+
+
+def _world_rows(w, model, schema, probability, kind, threshold, k, rho, observations):
+    store = BeliefStore(schema[0], tau_overwrite=threshold, detect_conflicts=True)
+    baseline = BeliefStore(schema[0])
+    linker = EntityLinker(model.vector, model.link_threshold)
+    for original, claim, context in observations:
+        _ingest(baseline, original, claim, None, context, None, True)
+        _ingest(store, original, claim, model, context, linker, False)
     search = NaturalTemporalSearch(store, linker, model, schema[1])
     rows = []
     for q in w["queries"]:
@@ -426,17 +432,61 @@ def evaluate_world(w, model, schema, probability, kind, threshold, k=1, rho=0):
                 **{key: w[key] for key in ("seed", "world", "item", "split")},
             )
         )
-    available = [r for r in rows if r["available"]]
-    pmi = (
-        contextual_pmi(
-            model.reader, [dict(r, answer=str(r["answer"])) for r in available]
-        )
-        if available
-        else []
-    )
-    for row in rows:
-        row["pmi"] = pmi.pop(0) if row["available"] else 0.0
     return rows
+
+
+def _fill_pmi(reader, rows, cache):
+    pending = {}
+    for r in rows:
+        if r["available"]:
+            key = (r["question"], r["statement"], str(r["answer"]))
+            if key not in cache:
+                pending[key] = dict(r, answer=key[2])
+    if pending:
+        values = contextual_pmi(reader, list(pending.values()), batch_size=32)
+        cache.update(zip(pending, values, strict=True))
+    for row in rows:
+        row["pmi"] = (
+            cache[row["question"], row["statement"], str(row["answer"])]
+            if row["available"]
+            else 0.0
+        )
+
+
+def evaluate_world(w, model, schema, probability, kind, threshold, k=1, rho=0):
+    observations = _observations(w, probability, kind, k, rho)
+    rows = _world_rows(
+        w, model, schema, probability, kind, threshold, k, rho, observations
+    )
+    _fill_pmi(model.reader, rows, {})
+    return rows
+
+
+def _panel_rows(specs, model, schema, threshold):
+    specs = iter(specs)
+    cache = {}
+    while chunk := list(islice(specs, 32)):
+        observations = [list(_observations(*spec)) for spec in chunk]
+        model.precache_ground(
+            (
+                _ground_pair(claim, context)
+                for group in observations
+                for _, claim, context in group
+                if claim is not None
+            ),
+            batch_size=32,
+        )
+        rows = []
+        for (w, probability, kind, k, rho), group in zip(
+            chunk, observations, strict=True
+        ):
+            rows.extend(
+                _world_rows(
+                    w, model, schema, probability, kind, threshold, k, rho, group
+                )
+            )
+        _fill_pmi(model.reader, rows, cache)
+        yield from rows
 
 
 def primary_summary(rows):
@@ -721,6 +771,17 @@ def verify_temporal(folder):
     return {"G-TEMP-v3": temp["pass"], "G-EXTRACT-v3": extracted["pass"]}
 
 
+def _write_extraction_rows(pending, reader, cache, tau_pmi, log):
+    _fill_pmi(
+        reader, [candidate for _, candidate in pending if candidate is not None], cache
+    )
+    for row, candidate in pending:
+        if candidate is not None and candidate["pmi"] >= tau_pmi:
+            row["prediction"] = candidate["answer"]
+        log.write(json.dumps(row) + "\n")
+    pending.clear()
+
+
 def evaluate_extractor(worlds, model, out, support_dir):
     """Score only after ingestion. The extractor sees turn text and observation index."""
     from .natural_extractor import NaturalExtractor
@@ -737,7 +798,7 @@ def evaluate_extractor(worlds, model, out, support_dir):
     )
     replay_gate.alpha = settings["alpha"]
     floor = replay_gate.threshold()
-    rows = []
+    pending, pmi_cache = [], {}
     import torch
 
     on_cuda = model.reader.device.type == "cuda"
@@ -784,8 +845,9 @@ def evaluate_extractor(worlds, model, out, support_dir):
                 search = NaturalTemporalSearch(
                     store, linker, model, settings["symmetric"]
                 )
+                flat_prompts, world_rows = [], []
                 for q in w["queries"]:
-                    pred = None
+                    candidate = None
                     try:
                         relations = {
                             c.relation
@@ -795,11 +857,7 @@ def evaluate_extractor(worlds, model, out, support_dir):
                         plan = model.plan(q["question"], relations)
                         r = support_row(search, dict(q, plan=plan), None)
                         if r["available"] and r["margin"] >= floor:
-                            (pmi,) = contextual_pmi(
-                                model.reader, [dict(r, answer=str(r["answer"]))]
-                            )
-                            if pmi >= config.tau_pmi:
-                                pred = r["answer"]
+                            candidate = r
                     except (KeyError, ValueError, TypeError, AttributeError):
                         pass
                     # Matched frozen-reader flat retrieval, without a bitemporal state.
@@ -810,14 +868,9 @@ def evaluate_extractor(worlds, model, out, support_dir):
                         key=lambda s: float(np.dot(qvec, linker.vector(s))),
                         reverse=True,
                     )[:3]
-                    (raw,) = model.reader.generate(
-                        [dict(question=q["question"], statement="\n".join(top))], "text"
+                    flat_prompts.append(
+                        dict(question=q["question"], statement="\n".join(top))
                     )
-                    comparison = raw["completion"].strip()
-                    if comparison.casefold() == "unknown":
-                        comparison = None
-                    elif comparison.isdecimal():
-                        comparison = int(comparison)
                     row = dict(
                         k=1,
                         stratum=q["stratum"],
@@ -825,12 +878,24 @@ def evaluate_extractor(worlds, model, out, support_dir):
                         item=w["item"],
                         noise=noise,
                         noise_kind="omission",
-                        prediction=pred,
+                        prediction=None,
                         truth=q["truth"],
-                        baseline=comparison,
                     )
-                    rows.append(row)
-                    log.write(json.dumps(row) + "\n")
+                    world_rows.append((row, candidate))
+                completions = model.reader.generate_flat(flat_prompts, batch_size=16)
+                for (row, candidate), raw in zip(world_rows, completions, strict=True):
+                    comparison = raw["completion"].strip()
+                    if comparison.casefold() == "unknown":
+                        comparison = None
+                    elif comparison.isdecimal():
+                        comparison = int(comparison)
+                    row["baseline"] = comparison
+                    pending.append((row, candidate))
+            if len(pending) >= 128:
+                _write_extraction_rows(
+                    pending, model.reader, pmi_cache, config.tau_pmi, log
+                )
+        _write_extraction_rows(pending, model.reader, pmi_cache, config.tau_pmi, log)
     peak_bytes = torch.cuda.max_memory_reserved() if on_cuda else None
     write_json(out / "extract-v3-hardware.json", dict(peak_reserved_bytes=peak_bytes))
     temp, extracted = temporal_reports(support_dir, out)
@@ -849,16 +914,21 @@ def run(out, cal_n=128, test_n=256, seeds=SEEDS, k=1, device="cuda"):
     require_stage_zero(out)
     out.mkdir(parents=True, exist_ok=True)
     model = FrozenLanguageModel(device)
-    model.ground = lru_cache(32768)(model.ground)
     cal = list(partition(seeds[0], True, cal_n))
     model.link_threshold = calibrate_links(cal, model.vector)
     schema = relation_schema(cal)
-    calibration = []
-    for w in cal:
-        # Noise assignment is independent of test and includes mixed negative cases.
-        level = (0, 0.1, 0.25)[w["item"] % 3]
-        kind = ("omission", "misbinding")[w["item"] % 2]
-        calibration.extend(evaluate_world(w, model, schema, level, kind, 0.0))
+    # Noise assignment is independent of test and includes mixed negative cases.
+    cal_specs = (
+        (
+            w,
+            (0, 0.1, 0.25)[w["item"] % 3],
+            ("omission", "misbinding")[w["item"] % 2],
+            1,
+            0,
+        )
+        for w in cal
+    )
+    calibration = list(_panel_rows(cal_specs, model, schema, threshold=0.0))
     config, gate = calibrate(calibration, seeds[0])
     config.save(out / "support-frozen.json")
     config = FrozenSupport.load(out / "support-frozen.json", config.digest())
@@ -880,40 +950,26 @@ def run(out, cal_n=128, test_n=256, seeds=SEEDS, k=1, device="cuda"):
     ):
         for w in cal:
             natural.write(json.dumps(w) + "\n")
-        for seed in seeds:
-            for w in partition(seed, False, test_n):
-                natural.write(json.dumps(w) + "\n")
-                for kind in ("omission", "misbinding"):
-                    for noise in (0, 0.1, 0.25):
-                        for row in evaluate_world(
-                            w, model, schema, noise, kind, config.tau_overwrite
-                        ):
-                            row["prediction"] = (
-                                row["answer"]
-                                if row["pmi"] >= config.tau_pmi
-                                and row["margin"] >= margin_floor
-                                else None
-                            )
-                            log.write(json.dumps(row) + "\n")
-                for noise in (0.1, 0.25):
-                    for rho in (0.0, 0.5):
-                        for row in evaluate_world(
-                            w,
-                            model,
-                            schema,
-                            noise,
-                            "omission",
-                            config.tau_overwrite,
-                            k=2,
-                            rho=rho,
-                        ):
-                            row["prediction"] = (
-                                row["answer"]
-                                if row["pmi"] >= config.tau_pmi
-                                and row["margin"] >= margin_floor
-                                else None
-                            )
-                            secondary.write(json.dumps(row) + "\n")
+
+        def test_specs():
+            for seed in seeds:
+                for w in partition(seed, False, test_n):
+                    natural.write(json.dumps(w) + "\n")
+                    for kind in ("omission", "misbinding"):
+                        for noise in (0, 0.1, 0.25):
+                            yield w, noise, kind, 1, 0
+                    for noise in (0.1, 0.25):
+                        for rho in (0.0, 0.5):
+                            yield w, noise, "omission", 2, rho
+
+        for row in _panel_rows(test_specs(), model, schema, config.tau_overwrite):
+            row["prediction"] = (
+                row["answer"]
+                if row["pmi"] >= config.tau_pmi and row["margin"] >= margin_floor
+                else None
+            )
+            target = log if row["k"] == 1 else secondary
+            target.write(json.dumps(row) + "\n")
     temp, _ = temporal_reports(out)
     write_json(out / "temp-v3.json", temp)
 

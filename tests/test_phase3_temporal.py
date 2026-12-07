@@ -231,7 +231,8 @@ def test_stream_v3_gap_separation():
 def test_contextual_pmi_against_unknown(monkeypatch):
     calls = []
 
-    def score(reader, rows, evidence):
+    def score(reader, rows, evidence, *, batch_size):
+        assert batch_size == 32
         calls.append((rows[0]["answer"], evidence))
         return [
             -0.1

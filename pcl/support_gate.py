@@ -6,7 +6,7 @@ import hashlib
 import gzip
 import json
 import random
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -99,27 +99,83 @@ def calibrate(rows, seed, alpha=0.05):
     return config, gate
 
 
-def contextual_pmi(reader, rows):
-    yes, empty = scores(reader, rows, "text"), scores(reader, rows, "empty")
-    unknown = scores(reader, [dict(r, answer="Unknown") for r in rows], "text")
+def contextual_pmi(reader, rows, batch_size=32):
+    yes = scores(reader, rows, "text", batch_size=batch_size)
+    empty = scores(reader, rows, "empty", batch_size=batch_size)
+    unknown = scores(reader, [dict(r, answer="Unknown") for r in rows], "text",
+                     batch_size=batch_size)
     return [a - max(b, u) for a, b, u in zip(yes, empty, unknown, strict=True)]
 
 
 @torch.inference_mode()
-def scores(reader, rows, evidence):
-    results = []
-    for i in range(0, len(rows), 16):
-        x, mask, labels = reader.batch(rows[i : i + 16], evidence, training=True)
-        position = (mask.cumsum(1) - 1).clamp_min(0)
-        hidden = reader.decoder.model(
-            inputs_embeds=x, attention_mask=mask, position_ids=position, use_cache=False
-        ).last_hidden_state
-        for states, target in zip(hidden, labels):
-            valid = target[1:] != -100
-            logits = reader.decoder.lm_head(states[:-1][valid]).float()
-            results.append(
-                float(logits.log_softmax(-1).gather(1, target[1:][valid, None]).sum())
-            )
+def _scalar_graph_hidden(reader, x):
+    """Replay the singleton kernels for a batch of equal-length, unpadded rows."""
+    width = x.shape[1]
+    if not hasattr(reader, "_score_graphs"):
+        reader._score_graphs = {}
+        reader._score_pool = torch.cuda.graph_pool_handle()
+    if width not in reader._score_graphs:
+        source = x[:1].clone()
+        position = torch.arange(width, device=x.device)[None, :]
+        output = torch.empty_like(source)
+        # A singleton prefill with all-one attention_mask dispatches causal SDPA
+        # with no explicit mask. Supply that prepared mask during graph capture.
+        def forward():
+            return reader.decoder.model(inputs_embeds=source, position_ids=position,
+                                        attention_mask={"full_attention": None},
+                                        use_cache=False).last_hidden_state
+
+        forward()
+        graph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(graph, pool=reader._score_pool):
+            output.copy_(forward())
+        reader._score_graphs[width] = graph, source, position, output
+    graph, source, _, output = reader._score_graphs[width]
+    hidden = torch.empty_like(x)
+    for row, destination in zip(x, hidden, strict=True):
+        source[0].copy_(row)
+        graph.replay()
+        destination.copy_(output[0])
+    return hidden
+
+
+@torch.inference_mode()
+def scores(reader, rows, evidence, *, batch_size=None):
+    if batch_size is not None and batch_size < 1:
+        raise ValueError("batch_size must be positive")
+    groups = defaultdict(list)
+    for i, row in enumerate(rows):
+        # Match the unpadded causal-attention path of each individual row.
+        width = (
+            sum(map(len, reader.parts(row, evidence, True)))
+            if batch_size is not None and batch_size > 1
+            else 0
+        )
+        groups[width].append(i)
+    # Older phases use the original padded batches of sixteen in input order.
+    size = 16 if batch_size is None else batch_size
+    results = [None] * len(rows)
+    batches = (group[i:i + size] for group in groups.values()
+               for i in range(0, len(group), size))
+    for indices in batches:
+        x, mask, labels = reader.batch([rows[i] for i in indices], evidence, training=True)
+        if x.is_cuda and batch_size is not None and batch_size > 1:
+            hidden = _scalar_graph_hidden(reader, x)
+        else:
+            position = (mask.cumsum(1) - 1).clamp_min(0)
+            hidden = reader.decoder.model(
+                inputs_embeds=x, attention_mask=mask, position_ids=position, use_cache=False
+            ).last_hidden_state
+        values = []
+        for i, states, target in zip(indices, hidden, labels, strict=True):
+            n = len(reader.parts(rows[i], evidence, True)[2])
+            logits = reader.decoder.lm_head(states[-n - 1:-1]).float()
+            values.append(logits.log_softmax(-1).gather(1, target[-n:, None]).sum())
+        for i, value in zip(indices, torch.stack(values).tolist(), strict=True):
+            results[i] = value
+        if (batch_size and x.is_cuda
+                and torch.cuda.max_memory_reserved(x.device) > 7.5 * 2**30):
+            raise RuntimeError("Frozen scoring exceeded the 7.5 GiB VRAM envelope")
     return results
 
 
