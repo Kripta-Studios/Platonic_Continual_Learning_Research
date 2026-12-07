@@ -15,6 +15,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 import transformers
+from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from pcl.models import Encoder, RELEASES, checkpoint
@@ -117,6 +118,81 @@ class Projector(nn.Sequential):
         self.load_state_dict(state)
 
 
+class ExactDecodeGraph:
+    """Capture fixed-shape Qwen layers, keeping native attention at the exact KV length."""
+
+    def __init__(self, decoder, batch, device):
+        self.batch = batch
+        self.token = torch.zeros((batch, 1), dtype=torch.long, device=device)
+        self.position = torch.zeros_like(self.token)
+        self.graphs = []
+        self.layers = []
+        self.native = ALL_ATTENTION_FUNCTIONS[decoder.config._attn_implementation]
+        pool = torch.cuda.graph_pool_handle()
+        recording = None
+
+        def begin():
+            nonlocal recording
+            graph = torch.cuda.CUDAGraph()
+            graph.capture_begin(pool=pool)
+            recording = graph
+            self.graphs.append(graph)
+
+        def end():
+            nonlocal recording
+            graph, recording = recording, None
+            graph.capture_end()
+
+        def boundary(module, query, key, value, attention_mask, **kwargs):
+            end()
+            dest = torch.empty_like(query.transpose(1, 2), memory_format=torch.contiguous_format)
+            self.layers.append((module, query, key, value, dest))
+            begin()
+            return dest, None
+
+        # Each replay supplies the actual KV cache to native attention between
+        # graphs. Capturing attention at a padded static capacity changes BF16
+        # reductions and can change the greedy answer. The registry entry only
+        # exists during capture and uses an instance-specific key.
+        stream = torch.cuda.Stream(device=device)
+        stream.wait_stream(torch.cuda.current_stream(device))
+        name = f"pcl_capture_{id(self)}"
+        original = decoder.config._attn_implementation
+        ALL_ATTENTION_FUNCTIONS[name] = boundary
+        try:
+            decoder.config._attn_implementation = name
+            with torch.cuda.stream(stream):
+                begin()
+                try:
+                    logits = decoder(input_ids=self.token, position_ids=self.position,
+                                     attention_mask={"full_attention": None}, use_cache=False,
+                                     logits_to_keep=1).logits
+                    self.result = logits[:, -1].argmax(-1, keepdim=True)
+                except BaseException:
+                    if recording is not None:
+                        try:
+                            end()
+                        except RuntimeError:
+                            pass  # An invalidated CUDA capture can also fail to end.
+                    raise
+                end()
+        finally:
+            decoder.config._attn_implementation = original
+            del ALL_ATTENTION_FUNCTIONS[name]
+        torch.cuda.current_stream(device).wait_stream(stream)
+
+    def decode(self, token, position, cache, mask):
+        self.token.copy_(token)
+        self.position.copy_(position)
+        for i, (module, query, key, value, dest) in enumerate(self.layers):
+            self.graphs[i].replay()
+            k, v = cache.update(key, value, i)
+            result, _ = self.native(module, query, k, v, mask, scaling=module.scaling)
+            dest.copy_(result)
+        self.graphs[-1].replay()
+        return self.result.clone()
+
+
 class Reader:
     def __init__(self, device, decoder="qwen"):
         path = checkpoint(decoder)
@@ -216,19 +292,57 @@ class Reader:
             prefix = None if projector is None else projector(vectors[start:start + batch_size])
             embed, mask, _ = self.batch(chunk, evidence, prefix)
             limit = 256 if getattr(self, "thinking", False) else MAX_NEW
-            generation_options = {}
             if fixed_output_tokens is not None:
                 # Time the registered number of steps; still score up to the first EOS.
                 limit = fixed_output_tokens
-                generation_options["eos_token_id"] = None
-            ids = self.decoder.generate(
-                inputs_embeds=embed, attention_mask=mask, do_sample=False,
-                max_new_tokens=limit, use_cache=True, pad_token_id=self.pad,
-                **generation_options,
+                if limit < 1:
+                    raise ValueError("fixed_output_tokens must be positive")
+            positions = (mask.long().cumsum(-1) - 1).masked_fill(mask == 0, 0)
+            if mask.is_cuda and getattr(self, "_decode_graph", None) is not None:
+                if self._decode_graph.batch != len(chunk):
+                    self._decode_graph = None
+                    torch.cuda.empty_cache()
+            output = self.decoder(
+                inputs_embeds=embed, attention_mask=mask, position_ids=positions,
+                use_cache=True, logits_to_keep=1,
             )
-            if fixed_output_tokens is not None and ids.shape[1] != fixed_output_tokens:
-                raise ValueError("Generation did not match registered latency cell")
-            for sequence in ids.tolist():
+            active = torch.ones((len(chunk), 1), dtype=torch.bool, device=mask.device)
+            stops = mask.new_tensor(sorted(self.stops))
+            position = positions[:, -1:]
+            # The single query can attend to all nonpadding keys. Retain the SDPA
+            # no-mask fast path for uniform lengths, as in create_causal_mask.
+            decode_mask = mask
+            if mask.is_cuda:
+                padded = bool((mask[:, 0] == 0).any())
+                full_mask = F.pad(mask.bool(), (0, limit), value=True)
+            tokens = []
+            next_tok = output.logits[:, -1].argmax(-1, keepdim=True)
+            for step in range(limit):
+                if fixed_output_tokens is None:
+                    next_tok = next_tok.masked_fill(~active, self.pad)
+                    active &= ~(next_tok == stops).any(dim=-1, keepdim=True)
+                tokens.append(next_tok)
+                if step + 1 == limit or (fixed_output_tokens is None and not active.any()):
+                    break
+                position = position + 1
+                if mask.is_cuda:
+                    if getattr(self, "_decode_graph", None) is None:
+                        self._decode_graph = ExactDecodeGraph(self.decoder, len(chunk), mask.device)
+                    attention_mask = None
+                    if padded:
+                        attention_mask = full_mask[:, None, None, :mask.size(1) + step + 1]
+                    next_tok = self._decode_graph.decode(
+                        next_tok, position, output.past_key_values, attention_mask
+                    )
+                    continue
+                decode_mask = torch.cat((decode_mask, torch.ones_like(next_tok)), dim=-1)
+                output = self.decoder(
+                    input_ids=next_tok, past_key_values=output.past_key_values,
+                    attention_mask=decode_mask, position_ids=position, use_cache=True, logits_to_keep=1,
+                )
+                next_tok = output.logits[:, -1].argmax(-1, keepdim=True)
+            del output
+            for sequence in torch.cat(tokens, dim=1).tolist():
                 stop = next((i for i, token in enumerate(sequence) if token in self.stops), None)
                 raw = self.tokenizer.decode(sequence[:stop], skip_special_tokens=False)
                 results.append({

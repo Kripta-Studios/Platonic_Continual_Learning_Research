@@ -17,6 +17,10 @@ from .reader import Reader, write_json
 from .stream_v2 import long_passages, world
 
 MODELS = {"qwen3-0.6b": "qwen", "qwen3-1.7b": "qwen17"}
+BATCH_SIZES = {
+    "qwen": {"binding": 64, "selective-300": 32, "longstream-1024": 16, "longstream-2048": 8},
+    "qwen17": {"binding": 32, "selective-300": 16, "longstream-1024": 8, "longstream-2048": 4},
+}
 
 
 def score_answer(raw, gold, thinking=False):
@@ -148,6 +152,100 @@ def reader_choice(cells, hardware):
     )
 
 
+def evaluate_cell(reader, rows, dataset, decoder, arm, thinking, file, budget):
+    items = []
+    # Empty prompts and retrieved passages have the same length budget on either stream.
+    prompt_size = {
+        "empty": "binding", "selective-300": "selective-300", "selective-1000": "longstream-1024",
+    }.get(arm, dataset)
+    batch_size = BATCH_SIZES[decoder][prompt_size]
+    torch.cuda.reset_peak_memory_stats()
+    start = 0
+    while start < len(rows):
+        chunk = rows[start:start + batch_size]
+        torch.cuda.synchronize()
+        started = time.perf_counter()
+        prompts = chunk
+        if arm.startswith("selective-"):
+            token_budget = int(arm.split("-")[1])
+            prompts = [
+                dict(row, statement=selective_text(row, reader.tokenizer, token_budget))
+                for row in chunk
+            ]
+        try:
+            generations = reader.generate(
+                prompts, "empty" if arm == "empty" else "text", batch_size=batch_size
+            )
+        except torch.cuda.OutOfMemoryError:
+            if len(chunk) == 1:
+                raise
+            batch_size = len(chunk) // 2
+            print(f"{decoder} {dataset} {arm}: retrying with batch size {batch_size}", flush=True)
+            continue
+        torch.cuda.synchronize()
+        elapsed = (time.perf_counter() - started) / len(chunk)
+        for row, prompt, gen in zip(chunk, prompts, generations, strict=True):
+            score = score_answer(gen["completion"], row["answer"], thinking)
+            item = dict(
+                decoder=decoder,
+                dataset=dataset,
+                thinking=thinking,
+                arm=arm,
+                item=row["item"],
+                swapped=row.get("swapped"),
+                **gen,
+                **score,
+                error=failure_category(row, score),
+                seconds=elapsed,
+                gold=row["answer"],
+            )
+            if arm.startswith("selective-"):
+                evidence = prompt["statement"]
+                item["retrieval_tokens"] = len(
+                    reader.tokenizer.encode(
+                        evidence, add_special_tokens=False
+                    )
+                )
+                item["support_recall"] = float(
+                    np.mean(
+                        [
+                            row["sentences"][j] in evidence
+                            for j in row["evidence"]
+                        ]
+                    )
+                )
+            file.write(json.dumps(item) + "\n")
+            items.append(item)
+        file.flush()
+        budget.advance(len(chunk))
+        start += len(chunk)
+    peak = torch.cuda.max_memory_reserved()
+    if peak > vram_cap(decoder):
+        raise RuntimeError("Gate 0B exceeded the decoder memory limit")
+    cell = dict(
+        decoder=decoder,
+        dataset=dataset,
+        arm=arm,
+        thinking=thinking,
+        n=len(items),
+        peak_reserved_bytes=peak,
+        p95_s=float(np.quantile([r["seconds"] for r in items], 0.95)),
+        accuracy=float(np.mean([r["correct_casefold"] for r in items])),
+        raw_accuracy=float(np.mean([r["correct_raw"] for r in items])),
+        parity_accuracy={
+            str(p): float(np.mean([r["correct_casefold"] for r in items if r["item"] % 2 == p]))
+            for p in (0, 1)
+        },
+    )
+    if arm.startswith("selective-"):
+        cell["support_recall"] = float(
+            np.mean([r["support_recall"] for r in items])
+        )
+    print(f"{decoder} {dataset} thinking={thinking} {arm}: "
+          f"{len(items)} rows, {peak} peak reserved bytes", flush=True)
+    return cell
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gate-0b", action="store_true", required=True)
@@ -196,97 +294,9 @@ def main():
                         if is_binding
                         else ("empty", "text", "selective-300", "selective-1000")
                     ):
-                        items = []
-                        torch.cuda.reset_peak_memory_stats()
-                        for row in rows:
-                            torch.cuda.synchronize()
-                            start = time.perf_counter()
-                            evidence = (
-                                selective_text(
-                                    row, reader.tokenizer, int(arm.split("-")[1])
-                                )
-                                if arm.startswith("selective-")
-                                else row["statement"]
-                            )
-                            (gen,) = reader.generate(
-                                [dict(row, statement=evidence)],
-                                "empty" if arm == "empty" else "text",
-                            )
-                            torch.cuda.synchronize()
-                            elapsed = time.perf_counter() - start
-                            score = score_answer(
-                                gen["completion"], row["answer"], thinking
-                            )
-                            item = dict(
-                                decoder=decoder,
-                                dataset=dataset,
-                                thinking=thinking,
-                                arm=arm,
-                                item=row["item"],
-                                swapped=row.get("swapped"),
-                                **gen,
-                                **score,
-                                error=failure_category(row, score),
-                                seconds=elapsed,
-                                gold=row["answer"],
-                            )
-                            if arm.startswith("selective-"):
-                                item["retrieval_tokens"] = len(
-                                    reader.tokenizer.encode(
-                                        evidence, add_special_tokens=False
-                                    )
-                                )
-                                item["support_recall"] = float(
-                                    np.mean(
-                                        [
-                                            row["sentences"][j] in evidence
-                                            for j in row["evidence"]
-                                        ]
-                                    )
-                                )
-                            file.write(json.dumps(item) + "\n")
-                            budget.advance()
-                            items.append(item)
-                        peak = torch.cuda.max_memory_reserved()
-                        if peak > cap:
-                            raise RuntimeError(
-                                "Gate 0B exceeded the decoder memory limit"
-                            )
                         report["cells"].append(
-                            dict(
-                                decoder=decoder,
-                                dataset=dataset,
-                                arm=arm,
-                                thinking=thinking,
-                                n=len(items),
-                                peak_reserved_bytes=peak,
-                                p95_s=float(
-                                    np.quantile([r["seconds"] for r in items], 0.95)
-                                ),
-                                accuracy=float(
-                                    np.mean([r["correct_casefold"] for r in items])
-                                ),
-                                raw_accuracy=float(
-                                    np.mean([r["correct_raw"] for r in items])
-                                ),
-                                parity_accuracy={
-                                    str(p): float(
-                                        np.mean(
-                                            [
-                                                r["correct_casefold"]
-                                                for r in items
-                                                if r["item"] % 2 == p
-                                            ]
-                                        )
-                                    )
-                                    for p in (0, 1)
-                                },
-                            )
+                            evaluate_cell(reader, rows, dataset, decoder, arm, thinking, file, budget)
                         )
-                        if arm.startswith("selective-"):
-                            report["cells"][-1]["support_recall"] = float(
-                                np.mean([r["support_recall"] for r in items])
-                            )
             if before != reader.fingerprint():
                 raise RuntimeError("Decoder changed during text-only inference")
             del reader
