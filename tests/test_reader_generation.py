@@ -56,8 +56,24 @@ def test_greedy_matches_generate_with_left_padding_and_staggered_stops(fixed, mo
     assert reference[1] == ([6, 7, 8, 9, 10, 11] if fixed else [6, 0, 0, 0])
 
 
+def test_reader_budget_for_full_registered_grid(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    budget = reader_gate.reader_budget()
+    assert budget.stage == "reader0"
+    assert budget.units == 6144 + 16 * 6144
+    assert budget.limit == 5400
+    # At exactly half the weighted work, 3375 seconds projects to the 6750-second limit.
+    budget.started = 0
+    budget.clock = lambda: 3375
+    budget.advance(budget.units // 2)
+    budget.clock = lambda: 3376
+    with pytest.raises(RuntimeError, match="125%"):
+        budget.advance(1)
+
+
 @pytest.mark.parametrize("initial_size", [2, 4], ids=["normal", "oom-retry"])
-def test_gate_batches_rows_and_charges_mean_time(monkeypatch, initial_size):
+@pytest.mark.parametrize("thinking,units_per_row", [(False, 1), (True, 16)])
+def test_gate_batches_rows_and_charges_mean_time(monkeypatch, initial_size, thinking, units_per_row):
     decoder, dataset = "qwen17", "longstream-2048"
     monkeypatch.setitem(reader_gate.BATCH_SIZES[decoder], "selective-300", initial_size)
     reader = SimpleNamespace(tokenizer=SimpleNamespace(encode=lambda text, **kw: text.split()))
@@ -69,24 +85,25 @@ def test_gate_batches_rows_and_charges_mean_time(monkeypatch, initial_size):
         assert all(r["statement"] == r["sentences"][0] for r in chunk)
         if len(chunk) > 2:
             raise torch.cuda.OutOfMemoryError("batch too large")
-        return [{"completion": r["answer"]} for r in chunk]
+        prefix = "<think></think>" if thinking else ""
+        return [{"completion": prefix + r["answer"]} for r in chunk]
 
     reader.generate = generate
     rows = [dict(item=i, answer=str(i), subject=f"subject{i}", statement="full text",
                  sentences=[f"support {i}"], evidence=[0]) for i in range(5)]
     monkeypatch.setattr(reader_gate, "selective_text", lambda row, tok, k: row["sentences"][0])
-    times = iter(([0.] if initial_size == 4 else []) + [1., 3., 4., 10., 11., 16.])
+    times = iter([0.] + ([0.] if initial_size == 4 else []) + [1., 3., 4., 10., 11., 16., 16.])
     monkeypatch.setattr(reader_gate, "time", SimpleNamespace(perf_counter=lambda: next(times)))
     for name in ("synchronize", "reset_peak_memory_stats", "max_memory_reserved"):
         monkeypatch.setattr(torch.cuda, name, lambda: 1024)
     file = io.StringIO()
-    cell = reader_gate.evaluate_cell(reader, rows, dataset, decoder, "selective-300", False,
+    cell = reader_gate.evaluate_cell(reader, rows, dataset, decoder, "selective-300", thinking,
                                      file, SimpleNamespace(advance=charges.append))
     records = [json.loads(line) for line in file.getvalue().splitlines()]
     failed_attempt = [[0, 1, 2, 3]] if initial_size == 4 else []
     assert batches == failed_attempt + [[0, 1], [2, 3], [4]]
     assert [r["item"] for r in records] == list(range(5))
-    assert charges == [2, 2, 1]
+    assert charges == [2 * units_per_row, 2 * units_per_row, units_per_row]
     assert [r["seconds"] for r in records] == [1, 1, 3, 3, 5]
     assert [r["gold"] for r in records] == [str(i) for i in range(5)]
     assert all(r["retrieval_tokens"] == 2 and r["support_recall"] == 1 for r in records)

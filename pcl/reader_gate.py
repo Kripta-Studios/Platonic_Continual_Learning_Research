@@ -17,6 +17,7 @@ from .reader import Reader, write_json
 from .stream_v2 import long_passages, world
 
 MODELS = {"qwen3-0.6b": "qwen", "qwen3-1.7b": "qwen17"}
+BUDGET_UNITS_PER_ROW = {False: 1, True: 16}
 BATCH_SIZES = {
     "qwen": {"binding": 64, "selective-300": 32, "longstream-1024": 16, "longstream-2048": 8},
     "qwen17": {"binding": 32, "selective-300": 16, "longstream-1024": 8, "longstream-2048": 4},
@@ -153,6 +154,7 @@ def reader_choice(cells, hardware):
 
 
 def evaluate_cell(reader, rows, dataset, decoder, arm, thinking, file, budget):
+    cell_started = time.perf_counter()
     items = []
     # Empty prompts and retrieved passages have the same length budget on either stream.
     prompt_size = {
@@ -217,7 +219,7 @@ def evaluate_cell(reader, rows, dataset, decoder, arm, thinking, file, budget):
             file.write(json.dumps(item) + "\n")
             items.append(item)
         file.flush()
-        budget.advance(len(chunk))
+        budget.advance(len(chunk) * BUDGET_UNITS_PER_ROW[thinking])
         start += len(chunk)
     peak = torch.cuda.max_memory_reserved()
     if peak > vram_cap(decoder):
@@ -242,8 +244,16 @@ def evaluate_cell(reader, rows, dataset, decoder, arm, thinking, file, budget):
             np.mean([r["support_recall"] for r in items])
         )
     print(f"{decoder} {dataset} thinking={thinking} {arm}: "
-          f"{len(items)} rows, {peak} peak reserved bytes", flush=True)
+          f"{len(items)} rows, raw_accuracy={cell['raw_accuracy']}, accuracy={cell['accuracy']}, "
+          f"{time.perf_counter() - cell_started:.2f} s, {peak} peak reserved bytes", flush=True)
     return cell
+
+
+def reader_budget():
+    from .breakeven import StageBudget
+
+    rows_per_thinking_mode = len(MODELS) * (2 * 512 + 2 * 4 * 256)
+    return StageBudget("reader0", 1.5, rows_per_thinking_mode * sum(BUDGET_UNITS_PER_ROW.values()))
 
 
 def main():
@@ -262,7 +272,7 @@ def main():
     parser.add_argument("--selective-ktok", default="300,1000", choices=["300,1000"])
     args = parser.parse_args()
     out = args.out if args.out.suffix == ".json" else args.out / "reader0-ep31.json"
-    from .breakeven import StageBudget, require_engineering_gate
+    from .breakeven import require_engineering_gate
     from scripts.verify_phase3 import check_system_integrity
 
     require_engineering_gate(out.parent)
@@ -271,7 +281,7 @@ def main():
         raise ValueError("G-SYS-0-integrity must pass before reader evaluation")
     out.parent.mkdir(parents=True, exist_ok=True)
     report = {"cells": [], "decoder_sha256": {}}
-    budget = StageBudget("reader0", 0.5, 2 * 2 * (2 * 512 + 2 * 4 * 256))
+    budget = reader_budget()
     with gzip.open(out.with_suffix(".jsonl.gz"), "xt", encoding="utf-8") as file:
         for decoder in MODELS.values():
             cap = vram_cap(decoder)
