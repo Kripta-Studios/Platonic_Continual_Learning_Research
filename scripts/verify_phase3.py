@@ -252,6 +252,7 @@ def verify_reader0(folder, hardware):
             if ds == "binding"
             else ("text", "empty", "selective-300", "selective-1000")
         )
+        if not (think and arm == "empty")
     }
     if set(ids) != design or counts:
         raise ValueError("Missing or unregistered reader cells")

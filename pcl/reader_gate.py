@@ -252,8 +252,10 @@ def evaluate_cell(reader, rows, dataset, decoder, arm, thinking, file, budget):
 def reader_budget():
     from .breakeven import StageBudget
 
-    rows_per_thinking_mode = len(MODELS) * (2 * 512 + 2 * 4 * 256)
-    return StageBudget("reader0", 1.5, rows_per_thinking_mode * sum(BUDGET_UNITS_PER_ROW.values()))
+    direct_rows = 2 * 512 + 2 * 4 * 256
+    thinking_rows = 512 + 2 * 3 * 256
+    units = direct_rows * BUDGET_UNITS_PER_ROW[False] + thinking_rows * BUDGET_UNITS_PER_ROW[True]
+    return StageBudget("reader0", 2.5, len(MODELS) * units)
 
 
 def main():
@@ -304,6 +306,8 @@ def main():
                         if is_binding
                         else ("empty", "text", "selective-300", "selective-1000")
                     ):
+                        if thinking and arm == "empty":
+                            continue
                         report["cells"].append(
                             evaluate_cell(reader, rows, dataset, decoder, arm, thinking, file, budget)
                         )

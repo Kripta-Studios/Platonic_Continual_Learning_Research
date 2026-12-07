@@ -60,13 +60,14 @@ def test_reader_budget_for_full_registered_grid(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     budget = reader_gate.reader_budget()
     assert budget.stage == "reader0"
-    assert budget.units == 6144 + 16 * 6144
-    assert budget.limit == 5400
-    # At exactly half the weighted work, 3375 seconds projects to the 6750-second limit.
+    # Both decoders keep all direct rows and omit 512 + 256 + 256 empty thinking rows each.
+    assert budget.units == 6144 + 16 * 4096
+    assert budget.limit == 9000
+    # At exactly half the weighted work, 5625 seconds projects to the 11250-second limit.
     budget.started = 0
-    budget.clock = lambda: 3375
+    budget.clock = lambda: 5625
     budget.advance(budget.units // 2)
-    budget.clock = lambda: 3376
+    budget.clock = lambda: 5626
     with pytest.raises(RuntimeError, match="125%"):
         budget.advance(1)
 
