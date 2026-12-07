@@ -11,6 +11,23 @@
 
 ## Alcance y resumen de presupuesto (`<= 16,00 GPU-hr`)
 
+### Enmienda operativa de reanudación de 3.1B · 7 de diciembre de 2026
+
+Para la continuación desde `381ab25`, esta enmienda sustituye las asignaciones históricas de 0,30 GPU-h a G-TEMP y 2,30 GPU-h a 3.1B en el plan y en la tabla inferior. La regla de decisión sigue requiriendo los informes completos y el replay de las observaciones pareadas.
+
+| Flujo | Tope acumulado |
+|---|---:|
+| G-TEMP-v3, incluidos intentos y piloto | 5,10 GPU-h |
+| G-EXTRACT-v3 | 1,50 GPU-h |
+| G-OAKS-DIAG | 0,50 GPU-h |
+| Etapa 3.1B | 7,10 GPU-h |
+
+El piloto de ingeniería utilizó los primeros ocho mundos del orden registrado para la semilla 7, las seis condiciones primarias y las cuatro de sensibilidad. Se contaron 960 filas sin evaluar puertas ni conservar predicciones. La preparación tomó 11,172 s y el bloque 133,687 s. La proyección conservadora para 96 bloques en frío es 12.833,952 s. Se añaden los dos intentos previos (1.080 s y 1.081,51 s), el piloto completo (144,859 s), la preparación y un margen del 25 % sobre el tiempo de bloques. El tope redondeado es de 18.360 s. [Medición del piloto](../results/exploratory/phase3/temp-resume-timing-381ab25.json)
+
+La corrida oficial reutiliza los tres archivos de calibración del bloqueo anterior después de comprobar sus SHA-256 y reproducir los 128 mundos de calibración. Se guardan bloques completos de ocho mundos, vinculados al bloqueo vigente y a la calibración. Cada reanudación comprueba los bloques antes de incorporarlos. Las trazas parciales anteriores quedan archivadas. El ensamblado requiere las tres semillas, 256 mundos por semilla y las 92.160 observaciones. El tiempo de los intentos se acumula en el diario de ejecución. La proyección se revisa al completar el primer bloque que alcance el 10 % y al cerrar la primera semilla, con el criterio de aborto del 125 %.
+
+El límite de cartera sigue en 16,00 GPU-h. En la rama fijada por el lector, 3.2 y 3.3B están cerradas. Las asignaciones máximas de la rama suman 15,95 GPU-h (0,85 + 3,50 + 7,10 + 4,50). Esta suma representa asignaciones, no una medición retrospectiva del consumo. Cualquier ejecución futura de 3.3A queda sujeta al saldo real de cartera y a sus dos puertas temporales.
+
 Este documento constituye el manual operativo unificado, la especificación de pruebas y reproducibilidad, y el árbol de decisiones transversales de la **Fase 3** de `Platonic_Continual_Learning_Research`. Todo experimento confirmatorio queda serializado a través de la **Etapa 3.0** (`0,85 GPU-hr`), sujeto a los tres cortafuegos de integridad (**Trampa A**: prohibición de etiquetar controladores simbólicos/léxicos como memoria latente; **Trampa B**: `0,00 GPU-hr` en hipótesis ya falsadas; **Trampa C**: congelación `pre_run_source.zip` + `protocol_sha256` antes de inferencia de prueba) y acotado a un techo estricto de **`<= 16,00 GPU-hr`** sin préstamo de presupuesto entre etapas:
 
 | Etapa | Flujo y puertas asociadas | Prerrequisitos obligatorios | Tope de etapa (GPU-hr) | Acumulado (GPU-hr) | Disparo de aborto (`> 125 %`) |

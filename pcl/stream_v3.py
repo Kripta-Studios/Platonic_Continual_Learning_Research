@@ -6,8 +6,12 @@ from dataclasses import asdict, replace
 import gzip
 from itertools import islice
 import json
+import os
 from pathlib import Path
 import random
+import shutil
+import tempfile
+import time
 
 import numpy as np
 
@@ -18,6 +22,7 @@ from .reader import write_json
 from .stream_v2 import NAMES
 from .support_gate import FrozenSupport, calibrate, contextual_pmi
 from .temporal_search import NaturalTemporalSearch
+from . import temporal_checkpoints as checkpoints
 
 
 def world(index, calibration=False):
@@ -462,9 +467,10 @@ def evaluate_world(w, model, schema, probability, kind, threshold, k=1, rho=0):
     return rows
 
 
-def _panel_rows(specs, model, schema, threshold):
+def _panel_rows(specs, model, schema, threshold, cache=None):
     specs = iter(specs)
-    cache = {}
+    if cache is None:
+        cache = {}
     while chunk := list(islice(specs, 32)):
         observations = [list(_observations(*spec)) for spec in chunk]
         model.precache_ground(
@@ -501,7 +507,7 @@ def primary_summary(rows):
     for (kind, noise), panel in grouped.items():
         validate_panel(panel)
         for r in panel:
-            key = f"{kind}/{noise}/{r['stratum']}"
+            key = f"{kind}/{float(noise)}/{r['stratum']}"
             c = counts.setdefault(key, Counter())
             c.update(
                 n=1,
@@ -903,20 +909,7 @@ def evaluate_extractor(worlds, model, out, support_dir):
     write_json(out / "extract-v3.json", extracted)
 
 
-def run(out, cal_n=128, test_n=256, seeds=SEEDS, k=1, device="cuda"):
-    from .natural_extractor import FrozenLanguageModel
-    from scripts.verify_phase3 import require_stage_zero
-
-    if tuple(seeds) != SEEDS or cal_n != 128 or test_n != 256 or k != 1:
-        raise ValueError(
-            "Primary design requires 128 Cal, 256 test, three registered seeds and k=1"
-        )
-    require_stage_zero(out)
-    out.mkdir(parents=True, exist_ok=True)
-    model = FrozenLanguageModel(device)
-    cal = list(partition(seeds[0], True, cal_n))
-    model.link_threshold = calibrate_links(cal, model.vector)
-    schema = relation_schema(cal)
+def _fit_temporal_calibration(out, model, cal, schema):
     # Noise assignment is independent of test and includes mixed negative cases.
     cal_specs = (
         (
@@ -929,7 +922,7 @@ def run(out, cal_n=128, test_n=256, seeds=SEEDS, k=1, device="cuda"):
         for w in cal
     )
     calibration = list(_panel_rows(cal_specs, model, schema, threshold=0.0))
-    config, gate = calibrate(calibration, seeds[0])
+    config, gate = calibrate(calibration, SEEDS[0])
     config.save(out / "support-frozen.json")
     config = FrozenSupport.load(out / "support-frozen.json", config.digest())
     with gzip.open(
@@ -940,38 +933,112 @@ def run(out, cal_n=128, test_n=256, seeds=SEEDS, k=1, device="cuda"):
     write_json(
         out / "support-calibration.json", _calibration_state(config, gate, schema)
     )
-    margin_floor = gate.threshold()
-    with (
-        gzip.open(out / "temp-v3-paired.jsonl.gz", "wt", encoding="utf-8") as log,
-        gzip.open(out / "natural_worlds.jsonl.gz", "wt", encoding="utf-8") as natural,
-        gzip.open(
-            out / "temp-v3-sensitivity.jsonl.gz", "wt", encoding="utf-8"
-        ) as secondary,
-    ):
-        for w in cal:
-            natural.write(json.dumps(w) + "\n")
 
-        def test_specs():
-            for seed in seeds:
-                for w in partition(seed, False, test_n):
-                    natural.write(json.dumps(w) + "\n")
-                    for kind in ("omission", "misbinding"):
-                        for noise in (0, 0.1, 0.25):
-                            yield w, noise, kind, 1, 0
-                    for noise in (0.1, 0.25):
-                        for rho in (0.0, 0.5):
-                            yield w, noise, "omission", 2, rho
 
-        for row in _panel_rows(test_specs(), model, schema, config.tau_overwrite):
-            row["prediction"] = (
-                row["answer"]
-                if row["pmi"] >= config.tau_pmi and row["margin"] >= margin_floor
-                else None
-            )
-            target = log if row["k"] == 1 else secondary
-            target.write(json.dumps(row) + "\n")
-    temp, _ = temporal_reports(out)
-    write_json(out / "temp-v3.json", temp)
+def _test_rows(worlds, model, schema, config, floor, pmi_cache):
+    rows = _panel_rows(
+        checkpoints.test_specs(worlds), model, schema, config.tau_overwrite, pmi_cache
+    )
+    for row in rows:
+        row["prediction"] = (
+            row["answer"] if row["pmi"] >= config.tau_pmi and row["margin"] >= floor else None
+        )
+        yield row
+
+
+def _blocks(work, seeds, test_n):
+    for seed in seeds:
+        worlds = iter(partition(seed, False, test_n))
+        for offset in range(0, test_n, checkpoints.BLOCK_SIZE):
+            path = work / f"seed-{seed}-offset-{offset:03d}.jsonl.gz"
+            yield path, list(islice(worlds, checkpoints.BLOCK_SIZE)), offset
+
+
+def _assemble_temporal(out, work, seeds, test_n, cal, identity):
+    # Publish the report last; a retry rebuilds each final log from complete blocks.
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        stage = Path(tmp)
+        names = ("temp-v3-paired.jsonl.gz", "temp-v3-sensitivity.jsonl.gz", "natural_worlds.jsonl.gz")
+        with (
+            gzip.open(stage / names[0], "wt", encoding="utf-8") as primary,
+            gzip.open(stage / names[1], "wt", encoding="utf-8") as secondary,
+            gzip.open(stage / names[2], "wt", encoding="utf-8") as natural,
+        ):
+            for world in cal:
+                natural.write(json.dumps(world) + "\n")
+            for path, worlds, _ in _blocks(work, seeds, test_n):
+                rows = checkpoints.load_block(path, worlds, identity)
+                for world in worlds:
+                    natural.write(json.dumps(world) + "\n")
+                for row in rows:
+                    target = primary if row["k"] == 1 else secondary
+                    target.write(json.dumps(row) + "\n")
+        for name in checkpoints.PREVIOUS_CAL:
+            shutil.copyfile(out / name, stage / name)
+        temp, _ = temporal_reports(stage)
+        write_json(stage / "temp-v3.json", temp)
+        for name in (*names, "temp-v3.json"):
+            os.replace(stage / name, out / name)
+
+
+def run(out, cal_n=128, test_n=256, seeds=SEEDS, k=1, device="cuda"):
+    from .natural_extractor import FrozenLanguageModel
+    from scripts.lock_phase3 import sha
+    from scripts.verify_phase3 import require_stage_zero
+
+    if tuple(seeds) != SEEDS or cal_n != 128 or test_n != 256 or k != 1:
+        raise ValueError(
+            "Primary design requires 128 Cal, 256 test, three registered seeds and k=1"
+        )
+    folder = require_stage_zero(out)
+    lock = json.loads((folder / "lock_state.json").read_bytes())
+    work = checkpoints.directory(out, lock, device)
+    out.mkdir(parents=True, exist_ok=True)
+    cal = list(partition(seeds[0], True, cal_n))
+    schema = relation_schema(cal)
+    model = None
+
+    def get_model():
+        nonlocal model
+        if model is None:
+            model = FrozenLanguageModel(device)
+            model.link_threshold = calibrate_links(cal, model.vector)
+        return model
+
+    if (work / "calibration.zip").is_file():
+        hashes = checkpoints.restore_calibration(out, work)
+    elif any((out / name).exists() for name in checkpoints.PREVIOUS_CAL):
+        hashes = {name: sha(out / name) for name in checkpoints.PREVIOUS_CAL}
+        if device != "cuda" or hashes != checkpoints.PREVIOUS_CAL:
+            raise ValueError("Existing calibration has no matching checkpoint or approved import")
+        _replay_calibration(out)
+        hashes = checkpoints.publish_calibration(out, out, work)
+    else:
+        with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+            stage = Path(tmp)
+            _fit_temporal_calibration(stage, get_model(), cal, schema)
+            _replay_calibration(stage)
+            hashes = checkpoints.publish_calibration(stage, out, work)
+
+    config, gate = _replay_calibration(out)
+    identity = dict(lock=lock, device=str(device), calibration=hashes)
+    pmi_cache = {}
+    for path, worlds, offset in _blocks(work, seeds, test_n):
+        if path.exists():
+            rows = checkpoints.load_block(path, worlds, identity)
+            for row in rows:
+                if row["available"]:
+                    key = (row["question"], row["statement"], str(row["answer"]))
+                    pmi_cache[key] = row["pmi"]
+            continue
+        active = get_model()
+        start = time.perf_counter()
+        rows = list(_test_rows(worlds, active, schema, config, gate.threshold(), pmi_cache))
+        checkpoints.save_block(path, rows, worlds, identity, time.perf_counter() - start)
+        print(f"G-TEMP seed={worlds[0]['seed']} worlds={offset + len(worlds)}/{test_n} "
+              f"block_seconds={time.perf_counter() - start:.2f}", flush=True)
+
+    _assemble_temporal(out, work, seeds, test_n, cal, identity)
 
 
 if __name__ == "__main__":
