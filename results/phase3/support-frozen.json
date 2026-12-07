@@ -1,0 +1,8 @@
+{
+  "scalars": {
+    "tau_overwrite": 35.20830426642868,
+    "tau_pmi": 44.60009081364351,
+    "alpha_target": 0.05
+  },
+  "scalars_sha256": "cdce676526ba11ddeeea1816c0b6b9cf1280ffe29c2522d81d9eea2ed68563bd"
+}

@@ -1,0 +1,74 @@
+{
+  "policy": {
+    "budget_seconds": 18360.0,
+    "prior_seconds": 2161.51,
+    "pilot_seconds": 144.859,
+    "output": "C:\\Users\\\u00c1lvaro Schwiedop\\Desktop\\KriptaStudios\\Platonic_Continual_Learning_Research\\results\\phase3",
+    "lock_sha256": "4e32cafef47dd7aa3fe6ac62f2d75343cd3d3af8b98cefc17ed6435bb4aadf1a",
+    "pythonhashseed": 0
+  },
+  "attempts": [
+    {
+      "start_utc": "2026-12-07T18:12:06.435593+00:00",
+      "command": [
+        "C:\\Users\\\u00c1lvaro Schwiedop\\Desktop\\KriptaStudios\\marine-echo-jepa\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "pcl.stream_v2",
+        "--phase3",
+        "--k-witness",
+        "1",
+        "--calibrate-n",
+        "128",
+        "--seeds",
+        "7",
+        "17",
+        "29",
+        "--out",
+        "C:\\Users\\\u00c1lvaro Schwiedop\\Desktop\\KriptaStudios\\Platonic_Continual_Learning_Research\\results\\phase3"
+      ],
+      "status": "interrupted",
+      "charged_seconds": 275.4219999999914
+    },
+    {
+      "start_utc": "2026-12-07T18:17:39.683878+00:00",
+      "command": [
+        "C:\\Users\\\u00c1lvaro Schwiedop\\Desktop\\KriptaStudios\\marine-echo-jepa\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "pcl.stream_v2",
+        "--phase3",
+        "--k-witness",
+        "1",
+        "--calibrate-n",
+        "128",
+        "--seeds",
+        "7",
+        "17",
+        "29",
+        "--out",
+        "C:\\Users\\\u00c1lvaro Schwiedop\\Desktop\\KriptaStudios\\Platonic_Continual_Learning_Research\\results\\phase3"
+      ],
+      "status": "complete",
+      "charged_seconds": 4169.141000000003,
+      "returncode": 0,
+      "end_utc": "2026-12-07T19:27:08.830362+00:00"
+    }
+  ],
+  "projections": {
+    "80": {
+      "worlds": 80,
+      "block_seconds": 1064.5344974999316,
+      "charged_seconds": 3438.056999999995,
+      "projected_seconds": 12593.053678499407,
+      "stop": false
+    },
+    "256": {
+      "worlds": 256,
+      "block_seconds": 3082.199192400032,
+      "charged_seconds": 5461.024999999989,
+      "projected_seconds": 11625.423384800053,
+      "stop": false
+    }
+  }
+}

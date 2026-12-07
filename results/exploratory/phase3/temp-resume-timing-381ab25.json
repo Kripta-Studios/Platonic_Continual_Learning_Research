@@ -1,0 +1,9 @@
+{
+  "seed": 7,
+  "worlds": 8,
+  "rows": 960,
+  "setup_seconds": 11.171999999991385,
+  "block_seconds": 133.68700000000536,
+  "total_seconds": 144.85899999999674,
+  "peak_reserved_bytes": 4133486592
+}

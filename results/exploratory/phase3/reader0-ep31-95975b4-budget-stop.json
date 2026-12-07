@@ -1,0 +1,14 @@
+{
+  "stage": "reader0",
+  "reason": "external wall-time limit",
+  "budget_s": 1800,
+  "observed_reader_process_wall_s": 1795.589,
+  "interrupt_requested_at_s": 1791.012,
+  "synchronized_completed_row_seconds": 1761.5654253998073,
+  "completed_rows": 1044,
+  "planned_rows": 12288,
+  "trace_file": "reader0-ep31-95975b4-partial.jsonl.gz",
+  "trace_sha256": "47b27e1ceffba2dea681a7a7abe014f16e273a76020cb2022db131daf554a09a",
+  "pre_run_commit": "95975b40699451a756ebc353ef3a6f353cd8be46",
+  "pre_run_source_sha256": "b8ddfc667e190aa7da5f37861f558464e62012593c795248e3d92fb2bd7bc62a"
+}

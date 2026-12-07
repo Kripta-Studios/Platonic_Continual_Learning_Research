@@ -1,0 +1,537 @@
+{
+  "cells": [
+    {
+      "decoder": "qwen",
+      "dataset": "binding",
+      "arm": "empty",
+      "thinking": false,
+      "n": 512,
+      "peak_reserved_bytes": 1809842176,
+      "p95_s": 0.015553684374935983,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "binding",
+      "arm": "text",
+      "thinking": false,
+      "n": 512,
+      "peak_reserved_bytes": 2080374784,
+      "p95_s": 0.008105576562229544,
+      "accuracy": 0.8046875,
+      "raw_accuracy": 0.5,
+      "parity_accuracy": {
+        "0": 1.0,
+        "1": 0.609375
+      }
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "binding",
+      "arm": "text",
+      "thinking": true,
+      "n": 512,
+      "peak_reserved_bytes": 5746196480,
+      "p95_s": 0.2583753750000142,
+      "accuracy": 1.0,
+      "raw_accuracy": 0.5,
+      "parity_accuracy": {
+        "0": 1.0,
+        "1": 1.0
+      }
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-1024",
+      "arm": "empty",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 5746196480,
+      "p95_s": 0.020532564062705205,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-1024",
+      "arm": "text",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 5746196480,
+      "p95_s": 0.19839155625049898,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-1024",
+      "arm": "selective-300",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 4336910336,
+      "p95_s": 0.13586805312479555,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.44062500000000004
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-1024",
+      "arm": "selective-1000",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 4448059392,
+      "p95_s": 0.25913759374998335,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.95078125
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-1024",
+      "arm": "text",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 4968153088,
+      "p95_s": 1.8687091500014503,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-1024",
+      "arm": "selective-300",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 4968153088,
+      "p95_s": 0.9183966062500986,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.44062500000000004
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-1024",
+      "arm": "selective-1000",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 4836032512,
+      "p95_s": 1.9511653125009616,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.95078125
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-2048",
+      "arm": "empty",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 4836032512,
+      "p95_s": 0.01824711874996865,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-2048",
+      "arm": "text",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 3995074560,
+      "p95_s": 0.4829725249983312,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-2048",
+      "arm": "selective-300",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 3995074560,
+      "p95_s": 0.2130652249998093,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.32421875000000006
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-2048",
+      "arm": "selective-1000",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 4448059392,
+      "p95_s": 0.3132683999992878,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.5914062499999999
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-2048",
+      "arm": "text",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 4661968896,
+      "p95_s": 3.9196672625002975,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-2048",
+      "arm": "selective-300",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 4911529984,
+      "p95_s": 0.9429483624999193,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.32421875000000006
+    },
+    {
+      "decoder": "qwen",
+      "dataset": "longstream-2048",
+      "arm": "selective-1000",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 4911529984,
+      "p95_s": 2.2538551124998776,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.5914062499999999
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "binding",
+      "arm": "empty",
+      "thinking": false,
+      "n": 512,
+      "peak_reserved_bytes": 4062183424,
+      "p95_s": 0.02952000625009532,
+      "accuracy": 0.083984375,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.1484375,
+        "1": 0.01953125
+      }
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "binding",
+      "arm": "text",
+      "thinking": false,
+      "n": 512,
+      "peak_reserved_bytes": 4162846720,
+      "p95_s": 0.020849568750236358,
+      "accuracy": 0.994140625,
+      "raw_accuracy": 0.5,
+      "parity_accuracy": {
+        "0": 1.0,
+        "1": 0.98828125
+      }
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "binding",
+      "arm": "text",
+      "thinking": true,
+      "n": 512,
+      "peak_reserved_bytes": 4162846720,
+      "p95_s": 0.038207834374588856,
+      "accuracy": 0.98046875,
+      "raw_accuracy": 0.494140625,
+      "parity_accuracy": {
+        "0": 1.0,
+        "1": 0.9609375
+      }
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-1024",
+      "arm": "empty",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 4162846720,
+      "p95_s": 0.04088343750026979,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-1024",
+      "arm": "text",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 5326766080,
+      "p95_s": 0.364208837498154,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-1024",
+      "arm": "selective-300",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 5326766080,
+      "p95_s": 0.15664432500125258,
+      "accuracy": 0.0078125,
+      "raw_accuracy": 0.0078125,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.015625
+      },
+      "support_recall": 0.44062500000000004
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-1024",
+      "arm": "selective-1000",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 5553258496,
+      "p95_s": 0.4283722875006788,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.95078125
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-1024",
+      "arm": "text",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 6138363904,
+      "p95_s": 2.7348339749987645,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-1024",
+      "arm": "selective-300",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 6138363904,
+      "p95_s": 1.331064631249319,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.44062500000000004
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-1024",
+      "arm": "selective-1000",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 5651824640,
+      "p95_s": 2.800224824997713,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.95078125
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-2048",
+      "arm": "empty",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 5643436032,
+      "p95_s": 0.035438312500446045,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-2048",
+      "arm": "text",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 5515509760,
+      "p95_s": 0.8069934250015649,
+      "accuracy": 0.00390625,
+      "raw_accuracy": 0.00390625,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0078125
+      }
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-2048",
+      "arm": "selective-300",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 5515509760,
+      "p95_s": 0.3100880062502256,
+      "accuracy": 0.0078125,
+      "raw_accuracy": 0.0078125,
+      "parity_accuracy": {
+        "0": 0.0078125,
+        "1": 0.0078125
+      },
+      "support_recall": 0.32421875000000006
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-2048",
+      "arm": "selective-1000",
+      "thinking": false,
+      "n": 256,
+      "peak_reserved_bytes": 5521801216,
+      "p95_s": 0.4211432874981256,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.5914062499999999
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-2048",
+      "arm": "text",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 5765070848,
+      "p95_s": 5.722438874996442,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      }
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-2048",
+      "arm": "selective-300",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 5765070848,
+      "p95_s": 2.05339101249956,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.32421875000000006
+    },
+    {
+      "decoder": "qwen17",
+      "dataset": "longstream-2048",
+      "arm": "selective-1000",
+      "thinking": true,
+      "n": 256,
+      "peak_reserved_bytes": 5790236672,
+      "p95_s": 6.0458160624984885,
+      "accuracy": 0.0,
+      "raw_accuracy": 0.0,
+      "parity_accuracy": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "support_recall": 0.5914062499999999
+    }
+  ],
+  "decoder_sha256": {
+    "qwen": "3713f4c18955d0297dee4cd6beae6cc50bc67a3a41cd3620357ab0e7a805abbb",
+    "qwen17": "4fb0feb9f4149c52f96cdc7f1e8fa91f22c5957ae5472fc1b93b413d60fb10bd"
+  },
+  "outcome": "0.3",
+  "target_decoder": null,
+  "target_decoder_ghw_pass": false
+}

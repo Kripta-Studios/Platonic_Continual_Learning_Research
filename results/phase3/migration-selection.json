@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    "procrustes",
+    "wip"
+  ],
+  "cluster_sha256": "79e4944dea2d0899b7f65eef85987bce99100a5f36213782c25a48889b1ebb14",
+  "corpus": "paws",
+  "fit_clusters": 512,
+  "r5_counts": {
+    "procrustes": [
+      288,
+      292,
+      309
+    ],
+    "wip": [
+      81,
+      73,
+      79
+    ]
+  },
+  "seeds": [
+    7,
+    17,
+    29
+  ],
+  "selected": "procrustes",
+  "validation_clusters": 512
+}

@@ -1,0 +1,1026 @@
+[
+  {
+    "stream": "OAKSB04",
+    "question": "Where is Danvion?",
+    "tick": 11,
+    "qid": "OAKSB04_q001",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "Where is Marinth?",
+    "tick": 44,
+    "qid": "OAKSB04_q002",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "Where is Danvion?",
+    "tick": 13,
+    "qid": "OAKSB04_q001",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "Where is Joralen?",
+    "tick": 5,
+    "qid": "OAKSB04_q003",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "How many unique people have visited Copper Apron Kitchen?",
+    "tick": 40,
+    "qid": "OAKSB04_q019",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "How many times has Marinth moved?",
+    "tick": 57,
+    "qid": "OAKSB04_q010",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "How many total times has Kickspire Football been dropped?",
+    "tick": 5,
+    "qid": "OAKSB04_q030",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "How many unique people have dropped Kickspire Football?",
+    "tick": 16,
+    "qid": "OAKSB04_q031",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "Where was Marinth the last time Danvion moved to the Driftstone Hallway?",
+    "tick": 3,
+    "qid": "OAKSB04_q045",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "Where was Marinth the last time Danvion moved to the Driftstone Hallway?",
+    "tick": 51,
+    "qid": "OAKSB04_q045",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "Where was Danvion the last time Serava moved to the Copper Quill Office?",
+    "tick": 3,
+    "qid": "OAKSB04_q038",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "Where was Serava the last time Danvion moved to the Copper Quill Office?",
+    "tick": 46,
+    "qid": "OAKSB04_q036",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "Which location did Serava visit more often, Copper Quill Office or Latticewood Garden?",
+    "tick": 7,
+    "qid": "OAKSB04_q084",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "Which location did Serava visit more often, Copper Apron Kitchen or Larkhaven Bedroom?",
+    "tick": 16,
+    "qid": "OAKSB04_q078",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "Which location did Serava visit more often, Larkhaven Bedroom or Latticewood Garden?",
+    "tick": 50,
+    "qid": "OAKSB04_q082",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB04",
+    "question": "Which location did Joralen visit more often, Larkhaven Bedroom or Moondrop Bathroom?",
+    "tick": 7,
+    "qid": "OAKSB04_q071",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Where is Marinth?",
+    "tick": 41,
+    "qid": "OAKSB05_q002",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Where is Danvion?",
+    "tick": 39,
+    "qid": "OAKSB05_q001",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Where is Marinth?",
+    "tick": 31,
+    "qid": "OAKSB05_q002",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Who last acquire Amberquill Apple?",
+    "tick": 51,
+    "qid": "OAKSB05_q004",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "How many unique people have visited Copper Apron Kitchen?",
+    "tick": 46,
+    "qid": "OAKSB05_q016",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "How many unique objects has Marinth picked up?",
+    "tick": 6,
+    "qid": "OAKSB05_q022",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "How many times has Marinth moved to Copper Quill Office?",
+    "tick": 16,
+    "qid": "OAKSB05_q019",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "How many unique people have dropped Kickspire Football?",
+    "tick": 4,
+    "qid": "OAKSB05_q029",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Where was Marinth the last time Serava moved to the Larkhaven Bedroom?",
+    "tick": 52,
+    "qid": "OAKSB05_q059",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Who most recently traveled directly from Larkhaven Bedroom to Moondrop Bathroom?",
+    "tick": 24,
+    "qid": "OAKSB05_q043",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Where was Marinth the last time Serava moved to the Latticewood Garden?",
+    "tick": 36,
+    "qid": "OAKSB05_q058",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Where was Serava the last time Joralen moved to the Driftstone Hallway?",
+    "tick": 62,
+    "qid": "OAKSB05_q051",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Which location did Marinth visit more often, Driftstone Hallway or Copper Apron Kitchen?",
+    "tick": 48,
+    "qid": "OAKSB05_q092",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Who dropped more objects, Joralen or Marinth?",
+    "tick": 62,
+    "qid": "OAKSB05_q101",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Which location did Marinth visit more often, Driftstone Hallway or Copper Quill Office?",
+    "tick": 1,
+    "qid": "OAKSB05_q095",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB05",
+    "question": "Which location did Joralen visit more often, Driftstone Hallway or Copper Apron Kitchen?",
+    "tick": 1,
+    "qid": "OAKSB05_q072",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Who last acquire Amberquill Apple?",
+    "tick": 59,
+    "qid": "OAKSB06_q006",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Where is Joralen?",
+    "tick": 36,
+    "qid": "OAKSB06_q003",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Who last acquire Foster Street Coffee?",
+    "tick": 30,
+    "qid": "OAKSB06_q004",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Who last acquire Foster Street Coffee?",
+    "tick": 53,
+    "qid": "OAKSB06_q004",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "How many times has Serava dropped Amberquill Apple?",
+    "tick": 32,
+    "qid": "OAKSB06_q033",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "How many times has Serava moved?",
+    "tick": 47,
+    "qid": "OAKSB06_q012",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "How many times has Serava dropped Amberquill Apple?",
+    "tick": 11,
+    "qid": "OAKSB06_q033",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "How many times has Serava moved to Copper Quill Office?",
+    "tick": 10,
+    "qid": "OAKSB06_q013",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Where was Marinth the last time Joralen moved to the Copper Apron Kitchen?",
+    "tick": 27,
+    "qid": "OAKSB06_q064",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Who most recently traveled directly from Larkhaven Bedroom to Copper Quill Office?",
+    "tick": 49,
+    "qid": "OAKSB06_q046",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Who most recently traveled directly from Copper Quill Office to Driftstone Hallway?",
+    "tick": 38,
+    "qid": "OAKSB06_q040",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Where was Joralen the last time Marinth moved to the Moondrop Bathroom?",
+    "tick": 53,
+    "qid": "OAKSB06_q067",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Which location did Serava visit more often, Copper Quill Office or Copper Apron Kitchen?",
+    "tick": 8,
+    "qid": "OAKSB06_q084",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Which location did Serava visit more often, Larkhaven Bedroom or Copper Apron Kitchen?",
+    "tick": 43,
+    "qid": "OAKSB06_q079",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Which location did Serava visit more often, Moondrop Bathroom or Copper Apron Kitchen?",
+    "tick": 45,
+    "qid": "OAKSB06_q083",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB06",
+    "question": "Who picked up a greater number of objects, Marinth or Joralen?",
+    "tick": 17,
+    "qid": "OAKSB06_q103",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Who last acquire Amberquill Apple?",
+    "tick": 43,
+    "qid": "OAKSB07_q005",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Where is Danvion?",
+    "tick": 13,
+    "qid": "OAKSB07_q001",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Where is Marinth?",
+    "tick": 40,
+    "qid": "OAKSB07_q002",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Where is Danvion?",
+    "tick": 53,
+    "qid": "OAKSB07_q001",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "How many total times has Amberquill Apple been dropped?",
+    "tick": 44,
+    "qid": "OAKSB07_q034",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "How many times has Danvion moved to Larkhaven Bedroom?",
+    "tick": 1,
+    "qid": "OAKSB07_q014",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "How many times has Danvion moved?",
+    "tick": 32,
+    "qid": "OAKSB07_q010",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "How many times has Marinth moved?",
+    "tick": 6,
+    "qid": "OAKSB07_q008",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Who most recently traveled directly from Copper Apron Kitchen to Moondrop Bathroom?",
+    "tick": 62,
+    "qid": "OAKSB07_q039",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Who most recently traveled directly from Moondrop Bathroom to Driftstone Hallway?",
+    "tick": 57,
+    "qid": "OAKSB07_q042",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Where was Marinth the last time Danvion moved to the Copper Quill Office?",
+    "tick": 33,
+    "qid": "OAKSB07_q053",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Where was Marinth the last time Joralen moved to the Latticewood Garden?",
+    "tick": 17,
+    "qid": "OAKSB07_q054",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Which location did Serava visit more often, Copper Apron Kitchen or Larkhaven Bedroom?",
+    "tick": 38,
+    "qid": "OAKSB07_q075",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Who picked up a greater number of objects, Serava or Joralen?",
+    "tick": 49,
+    "qid": "OAKSB07_q088",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Who dropped more objects, Danvion or Serava?",
+    "tick": 53,
+    "qid": "OAKSB07_q090",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB07",
+    "question": "Who dropped more objects, Marinth or Joralen?",
+    "tick": 51,
+    "qid": "OAKSB07_q089",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Where is Joralen?",
+    "tick": 61,
+    "qid": "OAKSB08_q003",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Who last dropped Kickspire Football?",
+    "tick": 39,
+    "qid": "OAKSB08_q004",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Where is Joralen?",
+    "tick": 27,
+    "qid": "OAKSB08_q003",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Who last dropped Kickspire Football?",
+    "tick": 10,
+    "qid": "OAKSB08_q004",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "How many unique people have held Foster Street Coffee?",
+    "tick": 33,
+    "qid": "OAKSB08_q025",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "How many times has Joralen moved?",
+    "tick": 11,
+    "qid": "OAKSB08_q011",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "How many times has Serava dropped Amberquill Apple?",
+    "tick": 32,
+    "qid": "OAKSB08_q026",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "How many times has Serava moved?",
+    "tick": 56,
+    "qid": "OAKSB08_q014",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Where was Danvion the last time Serava moved to the Driftstone Hallway?",
+    "tick": 42,
+    "qid": "OAKSB08_q041",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Where was Danvion the last time Serava moved to the Copper Quill Office?",
+    "tick": 14,
+    "qid": "OAKSB08_q040",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Where was Joralen the last time Danvion moved to the Driftstone Hallway?",
+    "tick": 43,
+    "qid": "OAKSB08_q050",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Where was Serava the last time Joralen moved to the Moondrop Bathroom?",
+    "tick": 28,
+    "qid": "OAKSB08_q038",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Which location did Marinth visit more often, Latticewood Garden or Larkhaven Bedroom?",
+    "tick": 5,
+    "qid": "OAKSB08_q078",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Which location did Serava visit more often, Larkhaven Bedroom or Latticewood Garden?",
+    "tick": 52,
+    "qid": "OAKSB08_q068",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Which location did Marinth visit more often, Copper Apron Kitchen or Latticewood Garden?",
+    "tick": 55,
+    "qid": "OAKSB08_q076",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB08",
+    "question": "Who picked up a greater number of objects, Joralen or Serava?",
+    "tick": 35,
+    "qid": "OAKSB08_q084",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Who last acquire Foster Street Coffee?",
+    "tick": 0,
+    "qid": "OAKSB09_q004",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Where is Serava?",
+    "tick": 38,
+    "qid": "OAKSB09_q000",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Who last dropped Foster Street Coffee?",
+    "tick": 46,
+    "qid": "OAKSB09_q007",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Where is Serava?",
+    "tick": 11,
+    "qid": "OAKSB09_q000",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "How many unique objects has Joralen dropped?",
+    "tick": 1,
+    "qid": "OAKSB09_q032",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "How many times has Joralen moved to Driftstone Hallway?",
+    "tick": 0,
+    "qid": "OAKSB09_q010",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "How many times has Joralen picked up Amberquill Apple?",
+    "tick": 16,
+    "qid": "OAKSB09_q026",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "How many total times has Amberquill Apple been picked up?",
+    "tick": 60,
+    "qid": "OAKSB09_q029",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Who most recently traveled directly from Copper Apron Kitchen to Driftstone Hallway?",
+    "tick": 2,
+    "qid": "OAKSB09_q038",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Where was Joralen the last time Serava moved to the Larkhaven Bedroom?",
+    "tick": 63,
+    "qid": "OAKSB09_q067",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Where was Serava the last time Marinth moved to the Moondrop Bathroom?",
+    "tick": 14,
+    "qid": "OAKSB09_q049",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Where was Marinth the last time Joralen moved to the Larkhaven Bedroom?",
+    "tick": 37,
+    "qid": "OAKSB09_q065",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Which location did Serava visit more often, Larkhaven Bedroom or Copper Quill Office?",
+    "tick": 37,
+    "qid": "OAKSB09_q089",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Which location did Danvion visit more often, Latticewood Garden or Driftstone Hallway?",
+    "tick": 60,
+    "qid": "OAKSB09_q105",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Which location did Marinth visit more often, Latticewood Garden or Driftstone Hallway?",
+    "tick": 8,
+    "qid": "OAKSB09_q093",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB09",
+    "question": "Which location did Serava visit more often, Moondrop Bathroom or Larkhaven Bedroom?",
+    "tick": 13,
+    "qid": "OAKSB09_q085",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Who last dropped Amberquill Apple?",
+    "tick": 17,
+    "qid": "OAKSB10_q008",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Who last acquire Kickspire Football?",
+    "tick": 55,
+    "qid": "OAKSB10_q005",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Who last acquire Foster Street Coffee?",
+    "tick": 37,
+    "qid": "OAKSB10_q004",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Where is Marinth?",
+    "tick": 52,
+    "qid": "OAKSB10_q002",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "How many unique objects has Danvion dropped?",
+    "tick": 14,
+    "qid": "OAKSB10_q031",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "How many unique people have dropped Kickspire Football?",
+    "tick": 10,
+    "qid": "OAKSB10_q034",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "How many times has Serava moved?",
+    "tick": 54,
+    "qid": "OAKSB10_q018",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "How many times has Marinth moved?",
+    "tick": 60,
+    "qid": "OAKSB10_q015",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Who most recently traveled directly from Driftstone Hallway to Copper Apron Kitchen?",
+    "tick": 27,
+    "qid": "OAKSB10_q038",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Where was Serava the last time Danvion moved to the Copper Quill Office?",
+    "tick": 56,
+    "qid": "OAKSB10_q043",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Where was Serava the last time Danvion moved to the Driftstone Hallway?",
+    "tick": 59,
+    "qid": "OAKSB10_q042",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Where was Serava the last time Danvion moved to the Copper Quill Office?",
+    "tick": 32,
+    "qid": "OAKSB10_q043",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Who picked up a greater number of objects, Danvion or Serava?",
+    "tick": 59,
+    "qid": "OAKSB10_q100",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Which location did Danvion visit more often, Latticewood Garden or Driftstone Hallway?",
+    "tick": 41,
+    "qid": "OAKSB10_q073",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Which location did Marinth visit more often, Latticewood Garden or Copper Quill Office?",
+    "tick": 61,
+    "qid": "OAKSB10_q087",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB10",
+    "question": "Which location did Marinth visit more often, Larkhaven Bedroom or Copper Apron Kitchen?",
+    "tick": 20,
+    "qid": "OAKSB10_q082",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Where is Joralen?",
+    "tick": 14,
+    "qid": "OAKSB11_q003",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Where is Danvion?",
+    "tick": 49,
+    "qid": "OAKSB11_q001",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Where is Serava?",
+    "tick": 21,
+    "qid": "OAKSB11_q000",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Where is Joralen?",
+    "tick": 45,
+    "qid": "OAKSB11_q003",
+    "family": "simple_facts",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "How many total times has Amberquill Apple been picked up?",
+    "tick": 55,
+    "qid": "OAKSB11_q028",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "How many unique people have visited Latticewood Garden?",
+    "tick": 51,
+    "qid": "OAKSB11_q017",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "How many total times has Amberquill Apple been picked up?",
+    "tick": 26,
+    "qid": "OAKSB11_q028",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "How many times has Marinth moved?",
+    "tick": 12,
+    "qid": "OAKSB11_q008",
+    "family": "counting_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Where was Danvion the last time Serava moved to the Copper Apron Kitchen?",
+    "tick": 8,
+    "qid": "OAKSB11_q054",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Who most recently traveled directly from Larkhaven Bedroom to Moondrop Bathroom?",
+    "tick": 8,
+    "qid": "OAKSB11_q047",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Where was Serava the last time Danvion moved to the Larkhaven Bedroom?",
+    "tick": 57,
+    "qid": "OAKSB11_q048",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Where was Serava the last time Joralen moved to the Latticewood Garden?",
+    "tick": 63,
+    "qid": "OAKSB11_q052",
+    "family": "bridge_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Which location did Serava visit more often, Copper Apron Kitchen or Driftstone Hallway?",
+    "tick": 56,
+    "qid": "OAKSB11_q087",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Who dropped more objects, Marinth or Serava?",
+    "tick": 45,
+    "qid": "OAKSB11_q106",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Which location did Serava visit more often, Copper Quill Office or Moondrop Bathroom?",
+    "tick": 51,
+    "qid": "OAKSB11_q090",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  },
+  {
+    "stream": "OAKSB11",
+    "question": "Which location did Danvion visit more often, Moondrop Bathroom or Copper Quill Office?",
+    "tick": 6,
+    "qid": "OAKSB11_q098",
+    "family": "comparison_fact",
+    "cohort": "disjoint"
+  }
+]

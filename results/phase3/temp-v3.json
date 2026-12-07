@@ -1,0 +1,553 @@
+{
+  "counts": {
+    "omission/0.0/alias": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.0/replace": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.0/two_hop": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.0/delayed": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.0/historical": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.0/count": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.0/compare": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.0/retracted": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.0/unknown": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.0/symmetric": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.0/stable20": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.0/stable50": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/alias": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/replace": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/two_hop": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/delayed": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/historical": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/count": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/compare": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/retracted": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/unknown": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/symmetric": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/stable20": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.1/stable50": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/alias": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/replace": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/two_hop": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/delayed": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/historical": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/count": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/compare": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/retracted": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/unknown": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/symmetric": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/stable20": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "omission/0.25/stable50": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/alias": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/replace": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/two_hop": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/delayed": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/historical": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/count": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/compare": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/retracted": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/unknown": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/symmetric": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/stable20": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.0/stable50": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/alias": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/replace": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/two_hop": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/delayed": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/historical": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/count": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/compare": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/retracted": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/unknown": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/symmetric": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/stable20": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.1/stable50": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/alias": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/replace": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/two_hop": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/delayed": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/historical": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/count": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/compare": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/retracted": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/unknown": {
+      "n": 768,
+      "correct": 768,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/symmetric": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/stable20": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    },
+    "misbinding/0.25/stable50": {
+      "n": 768,
+      "correct": 0,
+      "answered": 0,
+      "correct_answered": 0,
+      "false_accept": 0
+    }
+  },
+  "support_sha256": "cdce676526ba11ddeeea1816c0b6b9cf1280ffe29c2522d81d9eea2ed68563bd",
+  "k": 1,
+  "measured_worlds": 256,
+  "thresholds": {
+    "clean": false,
+    "omission": false,
+    "misbinding": false,
+    "stable_symmetric": false
+  },
+  "contrasts": [
+    {
+      "difference": -0.78515625,
+      "ci95": [
+        -0.8151041666666665,
+        -0.75390625
+      ],
+      "p": 9.999000099990002e-05,
+      "units": 256,
+      "draws": 10000,
+      "p_holm": 0.00039996000399960006
+    },
+    {
+      "difference": 0.16276041666666666,
+      "ci95": [
+        0.13802083333333331,
+        0.1875
+      ],
+      "p": 9.999000099990002e-05,
+      "units": 256,
+      "draws": 10000,
+      "p_holm": 0.00039996000399960006
+    },
+    {
+      "difference": -0.77734375,
+      "ci95": [
+        -0.7981770833333334,
+        -0.7552083333333334
+      ],
+      "p": 9.999000099990002e-05,
+      "units": 256,
+      "draws": 10000,
+      "p_holm": 0.00039996000399960006
+    }
+  ],
+  "pass": false
+}

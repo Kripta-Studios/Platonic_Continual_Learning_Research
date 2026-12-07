@@ -1,0 +1,16 @@
+{
+  "arm": "jepa",
+  "role": "stress",
+  "rank": 58,
+  "rank_cap": 58,
+  "shrinkage": 0.1,
+  "n_fit": 384,
+  "n_validation": 128,
+  "n_test": 256,
+  "fit_var": 48.67506339483278,
+  "test_var": 104.75014810506183,
+  "variance_ratio": 2.1520290021066892,
+  "passed": false,
+  "device": "cpu",
+  "vectors_sha256": "c165d3ae01aafa28df0e610fc59114e9608f63d833a2df9c8374153b85e62888"
+}

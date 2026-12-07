@@ -1,0 +1,27 @@
+{
+  "policy": {
+    "prior_seconds": 0,
+    "pilot_seconds": 0,
+    "budget_seconds": 1800,
+    "lock_commit": "88b1b28ad44f946d064040e2bb8e64293fba5aaf"
+  },
+  "attempts": [
+    {
+      "start_utc": "2026-12-07T19:30:26.063504+00:00",
+      "command": [
+        "C:\\Users\\\u00c1lvaro Schwiedop\\Desktop\\KriptaStudios\\marine-echo-jepa\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "pcl.oaks_phase2",
+        "--phase3-diag",
+        "--phase3-same",
+        "--out",
+        "results\\phase3\\oaks-diag.json"
+      ],
+      "status": "failed",
+      "charged_seconds": 334.7809999999881,
+      "returncode": 1,
+      "end_utc": "2026-12-07T19:36:00.834897+00:00"
+    }
+  ]
+}

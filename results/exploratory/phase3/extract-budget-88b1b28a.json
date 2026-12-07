@@ -1,0 +1,27 @@
+{
+  "policy": {
+    "prior_seconds": 0,
+    "pilot_seconds": 0,
+    "budget_seconds": 5400,
+    "lock_commit": "88b1b28ad44f946d064040e2bb8e64293fba5aaf"
+  },
+  "attempts": [
+    {
+      "start_utc": "2026-12-07T19:29:36.850496+00:00",
+      "command": [
+        "C:\\Users\\\u00c1lvaro Schwiedop\\Desktop\\KriptaStudios\\marine-echo-jepa\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "pcl.natural_extractor",
+        "--stream",
+        "results\\phase3\\natural_worlds.jsonl.gz",
+        "--out",
+        "results\\phase3"
+      ],
+      "status": "complete",
+      "charged_seconds": 46.01600000000326,
+      "returncode": 0,
+      "end_utc": "2026-12-07T19:30:22.866949+00:00"
+    }
+  ]
+}

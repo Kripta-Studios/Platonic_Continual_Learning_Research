@@ -1,0 +1,267 @@
+{
+  "G-DIAG-J": {
+    "data_pass": true,
+    "jepa": {
+      "arm": "jepa",
+      "device": "cpu",
+      "fit_var": 48.67506339483277,
+      "n_fit": 384,
+      "n_test": 256,
+      "n_validation": 128,
+      "passed": false,
+      "rank": 58,
+      "rank_cap": 58,
+      "role": "stress",
+      "shrinkage": 0.1,
+      "test_var": 104.75014810506171,
+      "variance_ratio": 2.1520290021066875,
+      "vectors_sha256": "c165d3ae01aafa28df0e610fc59114e9608f63d833a2df9c8374153b85e62888"
+    },
+    "jepa_whitening_pass": false,
+    "paws": {
+      "bank_sha256": "2ba637bb1cedc8b3178a79becbda258f7ae29c92abc837beb7d9de42183a6786",
+      "calibration_clusters": 1024,
+      "documents": 10000,
+      "negative_only_sentences": 939,
+      "negative_pairs": 4464,
+      "pairs": 8000,
+      "passed": true,
+      "paws_file_sha256": "ae342ff12bb84b84b95f468abf5db6cb7c7bd578271299fe9c99be75b8132f4d",
+      "positive_clusters": 2228,
+      "positive_pairs": 3536,
+      "post_change_clusters": 256,
+      "pre_change_clusters": 512,
+      "qqp_file_sha256": "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71",
+      "qqp_overlap": 0,
+      "qqp_phase2_qualified": 72747,
+      "qqp_unique_normalized": 73305,
+      "reserve_clusters": 436
+    },
+    "replay": {
+      "identical": 672,
+      "max_absolute_error": 0.0,
+      "passed": true,
+      "reference": "results/phase2/migration.json",
+      "values_checked": 672
+    }
+  },
+  "G-EXTRACT-v3": false,
+  "G-MIG-v3": {
+    "contrasts": {
+      "A1": {
+        "p": 9.999000099990002e-05,
+        "p_holm": 0.00039996000399960006,
+        "parts": [
+          {
+            "ci95": [
+              -0.6553719075520832,
+              -0.59453125
+            ],
+            "corpus": "paws",
+            "difference": -0.6257812499999998,
+            "draws": 10000,
+            "fraction": 0.85,
+            "k": 1,
+            "n": 512,
+            "native": 0.7760416666666666,
+            "observed": 0.033854166666666664,
+            "p": 9.999000099990002e-05
+          },
+          {
+            "ci95": [
+              -0.6839843749999999,
+              -0.6403645833333332
+            ],
+            "corpus": "paws",
+            "difference": -0.6624999999999999,
+            "draws": 10000,
+            "fraction": 0.85,
+            "k": 5,
+            "n": 512,
+            "native": 1.0,
+            "observed": 0.1875,
+            "p": 9.999000099990002e-05
+          }
+        ],
+        "pass": false
+      },
+      "A2": {
+        "p": 9.999000099990002e-05,
+        "p_holm": 0.00039996000399960006,
+        "parts": [
+          {
+            "ci95": [
+              -0.29996826171874996,
+              -0.2219384765625
+            ],
+            "corpus": "paws",
+            "difference": -0.26132812499999997,
+            "draws": 10000,
+            "fraction": 0.95,
+            "k": 1,
+            "n": 512,
+            "native": 0.7760416666666666,
+            "observed": 0.4759114583333333,
+            "p": 9.999000099990002e-05
+          },
+          {
+            "ci95": [
+              -0.09583333333333328,
+              -0.054817708333333284
+            ],
+            "corpus": "paws",
+            "difference": -0.07499999999999996,
+            "draws": 10000,
+            "fraction": 0.95,
+            "k": 5,
+            "n": 512,
+            "native": 1.0,
+            "observed": 0.875,
+            "p": 9.999000099990002e-05
+          },
+          {
+            "ci95": [
+              0.05921223958333334,
+              0.11930338541666667
+            ],
+            "corpus": "factual",
+            "difference": 0.08876953125,
+            "draws": 10000,
+            "fraction": 0.95,
+            "k": 1,
+            "n": 512,
+            "native": 0.056640625,
+            "observed": 0.142578125,
+            "p": 9.999000099990002e-05
+          },
+          {
+            "ci95": [
+              0.12063639322916668,
+              0.19599690755208335
+            ],
+            "corpus": "factual",
+            "difference": 0.15784505208333335,
+            "draws": 10000,
+            "fraction": 0.95,
+            "k": 5,
+            "n": 512,
+            "native": 0.18815104166666666,
+            "observed": 0.3365885416666667,
+            "p": 9.999000099990002e-05
+          }
+        ],
+        "pass": false
+      },
+      "A3": {
+        "ci95": [
+          -0.021484375,
+          0.013671875
+        ],
+        "difference": -0.00390625,
+        "draws": 10000,
+        "method": "procrustes",
+        "n": 512,
+        "p": 0.6723327667233276,
+        "p_holm": 0.6723327667233276,
+        "pass": false
+      },
+      "A4": {
+        "p": 0.00029997000299970003,
+        "p_holm": 0.0005999400059994001,
+        "parts": [
+          {
+            "ci95": [
+              0.023046875000000015,
+              0.0640625
+            ],
+            "corpus": "paws",
+            "difference": 0.04388020833333335,
+            "draws": 10000,
+            "fraction": 0.85,
+            "k": 5,
+            "n": 512,
+            "native": 1.0,
+            "observed": 0.8938802083333334,
+            "p": 0.00029997000299970003
+          },
+          {
+            "ci95": [
+              -0.18600341796874997,
+              -0.10559733072916669
+            ],
+            "corpus": "factual",
+            "difference": -0.14573567708333335,
+            "draws": 10000,
+            "fraction": 0.85,
+            "k": 5,
+            "n": 512,
+            "native": 0.4303385416666667,
+            "observed": 0.22005208333333334,
+            "p": 9.999000099990002e-05
+          }
+        ],
+        "pass": false
+      }
+    },
+    "directions": {
+      "jepa/mpnet": {
+        "eligible": false,
+        "r1": 0.0859375
+      },
+      "minilm/mpnet": {
+        "eligible": false,
+        "r1": 0.08984375
+      },
+      "mpnet/minilm": {
+        "eligible": false,
+        "r1": 0.142578125
+      }
+    },
+    "pass": false
+  },
+  "G-READER-0": {
+    "outcome": "0.3",
+    "target_decoder": null,
+    "target_decoder_ghw_pass": false
+  },
+  "G-SYS-0": false,
+  "G-SYS-0-integrity": true,
+  "G-TEMP-v3": false,
+  "checkpoints": {
+    "jepa": {
+      "revision": "c93499dfd07fc19c03469074216d9ae26f409f39"
+    },
+    "minilm": {
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "mpnet": {
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130"
+    },
+    "qwen": {
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "qwen17": {
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    }
+  },
+  "exploratory": false,
+  "post_run_source_sha256": "943c5747b017cfb30ad4dd557f70085a20d93de07d194a0c2a93e2516e0d433f",
+  "pre_run_commit": "88b1b28ad44f946d064040e2bb8e64293fba5aaf",
+  "pre_run_source_sha256": "943c5747b017cfb30ad4dd557f70085a20d93de07d194a0c2a93e2516e0d433f",
+  "protocol_sha256": "5c3751449c2969aefcd3753cbdc29341239a4dae28471d151a22e4697bf45f92",
+  "used_checkpoints": [
+    "qwen",
+    "qwen17",
+    "mpnet",
+    "minilm",
+    "jepa"
+  ],
+  "versions": {
+    "numpy": "2.5.3",
+    "pyarrow": "25.0.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.17.0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "pairs": 8000,
+  "positive_pairs": 3536,
+  "negative_pairs": 4464,
+  "positive_clusters": 2228,
+  "negative_only_sentences": 939,
+  "calibration_clusters": 1024,
+  "pre_change_clusters": 512,
+  "post_change_clusters": 256,
+  "reserve_clusters": 436,
+  "documents": 10000,
+  "qqp_unique_normalized": 73305,
+  "qqp_phase2_qualified": 72747,
+  "qqp_file_sha256": "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71",
+  "qqp_overlap": 0,
+  "paws_file_sha256": "ae342ff12bb84b84b95f468abf5db6cb7c7bd578271299fe9c99be75b8132f4d",
+  "bank_sha256": "2ba637bb1cedc8b3178a79becbda258f7ae29c92abc837beb7d9de42183a6786",
+  "passed": true
+}
