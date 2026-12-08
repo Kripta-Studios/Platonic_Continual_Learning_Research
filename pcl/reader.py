@@ -348,13 +348,17 @@ class Reader:
 
     @torch.inference_mode()
     def generate(self, rows, evidence, projector=None, vectors=None, batch_size=32,
-                 *, fixed_output_tokens=None):
+                 *, fixed_output_tokens=None, max_new_tokens=None):
         results = []
         for start in range(0, len(rows), batch_size):
             chunk = rows[start:start + batch_size]
             prefix = None if projector is None else projector(vectors[start:start + batch_size])
             embed, mask, _ = self.batch(chunk, evidence, prefix)
             limit = 256 if getattr(self, "thinking", False) else MAX_NEW
+            if max_new_tokens is not None:
+                if max_new_tokens < 1:
+                    raise ValueError("max_new_tokens must be positive")
+                limit = max_new_tokens
             if fixed_output_tokens is not None:
                 # Time the registered number of steps; still score up to the first EOS.
                 limit = fixed_output_tokens

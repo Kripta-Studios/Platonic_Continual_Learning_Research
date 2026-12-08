@@ -1,0 +1,52 @@
+{
+  "scalars": {
+    "tau_admit": -14.181547354364655,
+    "tau_conflict": 0.0,
+    "link_threshold": 0.8263347759842873,
+    "tau_ground_by_op": {
+      "lookup": -2.827249570393823,
+      "multi_hop": 3.5055308027026433,
+      "count_compare": 16.89452667663071
+    },
+    "tau_pmi_by_op": {
+      "lookup": 23.72950740814209,
+      "multi_hop": 4.251079559326172,
+      "count_compare": -0.4668578952550888
+    },
+    "tau_margin_by_op": {
+      "lookup": 0.0705170292714001,
+      "multi_hop": 0.9617435674641754,
+      "count_compare": 0.9998999641716628
+    },
+    "cumulative": [
+      "visit"
+    ],
+    "symmetric": [
+      "collaborates"
+    ]
+  },
+  "support_sha256": "4a91dc1e4eccc12ae98989d9416a583ea84fc08f3d64584834b196b061c52ad5",
+  "cal_ingest_stats": {
+    "clean_count": 3044,
+    "misbound_count": 156,
+    "clean_quantiles": {
+      "0.005": -13.926283277178072,
+      "0.01": -11.3873218934777,
+      "0.05": -3.4598335551264503,
+      "0.5": 20.28168250749085,
+      "0.95": 45.57796578834029
+    },
+    "misbound_quantiles": {
+      "0.05": -50.30554999282386,
+      "0.5": -28.84793704619434,
+      "0.9": 6.258862302994467,
+      "0.95": 12.41938504705403,
+      "0.99": 26.826447452401812
+    },
+    "selected_tau_admit": -14.181547354364655,
+    "clean_tpr_at_tau": 0.9950722733245729,
+    "misbound_rejection_at_tau": 0.7884615384615384
+  },
+  "cal_emit_rows": 768,
+  "decoder_sha256": "4fb0feb9f4149c52f96cdc7f1e8fa91f22c5957ae5472fc1b93b413d60fb10bd"
+}
